@@ -17,17 +17,27 @@
 \begin{document}
 \maketitle
 
+\noindent\fbox{\parbox{0.97\linewidth}{\textbf{Correction (2026-11-29, v1.1).}
+This note dates from March 2026. Its lower-bound claims are withdrawn. The
+theorem below is stated here as an upper bound,
+$M_n \le 32 \cdot 3^{n-4}$ for $n \in \{5, 6, 7, 8\}$, with equality at
+$n = 5$ only. The bound $M_5 \ge 96$ rests on a complete SAT search
+(\texttt{probes/satlab/verify\_small\_n\_lower\_bounds.py}) and not on the
+argument outlined in this note, which was never completed into a proof.
+Valid systems with product $32 \cdot 3^{n-4}$ are now also known at $n = 9$
+and $n = 10$. See \texttt{CORRECTION.md} at the root of the repository.}}
+
 \section{Summary}
 
 \begin{theorem}
 For $n \in \{5, 6, 7, 8\}$,
 \[
-  M_n = 32 \cdot 3^{n-4},
+  M_n \le 32 \cdot 3^{n-4},
 \]
-where $M_n$ is the minimum product $\prod_{i=0}^{n-1} m_i$ over all valid self-stabilizing token ring systems with $n$ processors.
+where $M_n$ is the minimum product $\prod_{i=0}^{n-1} m_i$ over all valid self-stabilizing token ring systems with $n$ processors. Equality holds at $n = 5$.
 \end{theorem}
 
-The optimum is achieved by systems with exactly 3 binary processors ($m_i = 2$), 1 quaternary processor ($m_i = 4$), and $n-4$ ternary processors ($m_i = 3$).
+The bound is achieved by systems with exactly 3 binary processors ($m_i = 2$), 1 quaternary processor ($m_i = 4$), and $n-4$ ternary processors ($m_i = 3$).
 
 \begin{conjecture}
 The same formula $M_n = 32 \cdot 3^{n-4}$ holds for all $n \ge 5$.
@@ -52,11 +62,11 @@ $n$ & Product & State counts & Good cycle length \\
 \end{tabular}
 \end{center}
 
-All four values are \textbf{exact}: every smaller product has been ruled out by the lower bound proof described below.
+The value at $n = 5$ is exact. The values at $n = 6, 7, 8$ are upper bounds.
 
-\subsection*{Lower bound}
+\subsection*{Lower bound (withdrawn)}
 
-The proof that no valid system exists with product $< 32 \cdot 3^{n-4}$ has three cases:
+This outline is withdrawn; see the correction on the first page. It is kept for the record. The intended proof that no valid system exists with product $< 32 \cdot 3^{n-4}$ has three cases:
 
 \medskip\noindent\textbf{Case 1} ($\le 2$ binary processors). The minimum product is $4 \cdot 3^{n-2} = 36 \cdot 3^{n-4} > 32 \cdot 3^{n-4}$. Arithmetic.
 
@@ -75,11 +85,11 @@ Two structural lemmas close the argument:
 
 \section{Verification}
 
-Two self-contained Python scripts (Python 3.8+, no dependencies) reproduce the complete proof:
+Two Python scripts (Python 3.8+, no dependencies) accompany this note. The first verifies the witnesses. The second (\texttt{probes/gpt/verify\_lower\_bound.py} in the repository) checks the cases of the withdrawn lower-bound outline on the cycles it enumerates; its output is not a proof of a lower bound:
 
 \begin{itemize}
 \item \texttt{verify\_witnesses.py} --- verifies the upper bound (all 5 Dijkstra properties for each witness)
-\item \texttt{verify\_lower\_bound.py} --- verifies the lower bound (all 3 cases + Escape Lemma, ${\sim}55$ seconds)
+\item \texttt{verify\_lower\_bound.py} --- runs the checks of the withdrawn lower-bound outline (all 3 cases + Escape Lemma, ${\sim}55$ seconds)
 \end{itemize}
 
 \begin{verbatim}
@@ -249,11 +259,11 @@ All four witnesses share the same structure: 3 binary processors in a consecutiv
 
 \subsection*{Upper bound}
 
-The witnesses above, verified by \texttt{verify\_witnesses.py}, establish $M_n \le 32 \cdot 3^{n-4}$ for $n = 5, 6, 7, 8$. We conjecture the same architecture achieves $M_n = 32 \cdot 3^{n-4}$ for all $n \ge 9$; explicit witnesses for $n \ge 9$ have not yet been constructed.
+The witnesses above, verified by \texttt{verify\_witnesses.py}, establish $M_n \le 32 \cdot 3^{n-4}$ for $n = 5, 6, 7, 8$. We conjecture the same architecture achieves $M_n = 32 \cdot 3^{n-4}$ for all $n \ge 9$. Valid systems with this product are now known at $n = 9$ and $n = 10$ (added in v1.1).
 
-\subsection*{Lower bound}
+\subsection*{Lower bound (withdrawn)}
 
-We show no valid system exists with product $< 32 \cdot 3^{n-4}$. Any such system has $m_i \ge 2$ for all~$i$ and at least 3 binary processors (Case~1 eliminates $\le 2$). The three cases:
+This outline is withdrawn; see the correction on the first page. The intended argument is that no valid system exists with product $< 32 \cdot 3^{n-4}$. Any such system has $m_i \ge 2$ for all~$i$ and at least 3 binary processors (Case~1 eliminates $\le 2$). The three cases:
 
 \medskip\noindent\textbf{Case 1.} If $\le 2$ processors are binary, the product is at least $4 \cdot 3^{n-2} = 36 \cdot 3^{n-4} > 32 \cdot 3^{n-4}$.
 
@@ -285,7 +295,7 @@ Mixed binary+quaternary systems & 3{,}372/3{,}372 \\
 \end{tabular}
 \end{center}
 
-The complete proof is reproduced by running:
+The two scripts are run with:
 \begin{verbatim}
 python3 verify_witnesses.py && python3 verify_lower_bound.py
 \end{verbatim}

@@ -153,3 +153,22 @@ python3 docs/m5rel/smt_relaxed_n5_n6.py --ms 2,2,2,3,4 --verify --quiet
 
 Runtimes on the session machine: prod 32/48/64 UNSAT in < 2 min each;
 prod 72/80 UNKNOWN at 10 min; prod 96 (at-threshold) SAT in 14 s.
+
+## Addendum, 2026-11-29 (v1.1)
+
+The script takes one ordered state vector per call. The n = 5 runs above were
+made on the sorted vector of each multiset, which covers five of the six
+dihedral classes of state vectors with product below 96. The sixth class is
+(2,2,3,2,3). It was run for v1.1:
+
+```
+python3 docs/m5rel/smt_relaxed_n5_n6.py --ms 2,2,3,2,3 --sym-break
+SMT setup: n=5 ms=[2, 2, 3, 2, 3] N=72 |f|=66 total_vars=570
+  result: unsat (2.4s)
+```
+
+With this run all six classes are UNSAT under the relaxed convention. At n = 6
+only sorted vectors were run, so no n = 6 multiset is excluded by the runs in
+section 4. The sweep announced there as "running in background" is reported in
+the paper as UNSAT on {2^4, 3, 4} (about 2170 s) and UNKNOWN on the other five
+vectors; its run log is not archived.

@@ -1,5 +1,11 @@
 # Python–Lean parity runner (strengthening task #3)
 
+Correction 2026-11-29 (v1.1): the labels `M_6=288 sharp`, `M_7=864 sharp`
+and `M_8=2592 sharp` in `parity_runner.py` and `parity_report.json` are
+v1.0 labels. The products at n = 6, 7, 8 are upper bounds. The runner
+checks that the Python and Lean encodings of the stored witnesses agree;
+that check does not depend on the labels. See `../../CORRECTION.md`.
+
 **Target audit gap.** Appendix A.1 of the paper describes three layers
 against Lean `IsValid`-encoding bugs (clause-by-clause docstring
 transcription, dual-path Python re-verification, negative-control
@@ -43,7 +49,7 @@ optional lake build.
 cd docs/parity/
 python3 -u parity_runner.py             # 6 witnesses + CUP-2 tables + per-n verify
 python3 -u parity_runner.py --lake      # also run `lake build LeanMn.SmallN.Defs`
-python3 -u parity_runner.py --skip-cup2 # witness-only (faster, n=4..8 sharp)
+python3 -u parity_runner.py --skip-cup2 # witness-only (faster, n=4..8)
 python3 -u parity_runner.py --cup2-n-max 10 --lake   # full A+ audit
 ```
 

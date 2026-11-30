@@ -6,6 +6,15 @@ geometry: margin=1in
 fontsize: 11pt
 ---
 
+> **Correction 2026-11-29 (v1.1).** This note dates from March 2026. Its
+> summary stated that M_6 = 288 is exact, with all smaller products
+> eliminated by exhaustive search. That search was never completed, and
+> the claim is withdrawn: 288, 864 and 2592 are upper bounds on M_6, M_7
+> and M_8. M_5 = 96 is exact; its lower bound rests on a complete SAT
+> search (`probes/satlab/verify_small_n_lower_bounds.py`). Valid systems
+> with product 32 * 3^(n-4) are now also known at n = 9 and n = 10
+> (`witnesses/` at the repository root). See `../CORRECTION.md`.
+
 # Summary
 
 We exhibit self-stabilizing token ring systems achieving the following state products:
@@ -17,8 +26,7 @@ We exhibit self-stabilizing token ring systems achieving the following state pro
 | 7 | 864 = 2^3 * 3^3 * 4 | (3,2,2,2,3,4,3) | 52 |
 | 8 | 2592 = 2^3 * 3^4 * 4 | (2,2,3,4,3,3,2,3) | 55 |
 
-M_5 = 96 and M_6 = 288 are exact (all smaller products eliminated by exhaustive search).
-M_7 <= 864 and M_8 <= 2592 are upper bounds.
+M_5 = 96 is exact. M_6 <= 288, M_7 <= 864 and M_8 <= 2592 are upper bounds.
 
 Conjecture: M_n = 32 * 3^(n-4) for all n >= 5.
 

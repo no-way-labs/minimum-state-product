@@ -6,6 +6,17 @@ geometry: margin=1in
 fontsize: 11pt
 ---
 
+> **Correction 2026-11-29 (v1.1).** This primer was written for v1.0.
+> Two of its claims are retracted; see [`../CORRECTION.md`](../CORRECTION.md).
+> (1) `M_9 = 8748` and the lower bound `M_n ≥ 4 · 3^(n-2)` for `n ≥ 9` are
+> false. Valid systems exist at `n = 9` with product 7776 and at `n = 10`
+> with product 23328, and there is no phase transition at `n = 9`.
+> (2) The values at `n = 6, 7, 8` are upper bounds only. The exhaustive
+> search that v1.0 cited for their lower bounds was never run. The exact
+> values are `M_3 = 8`, `M_4 = 24` and `M_5 = 96`.
+> Sections 3.1, 3.5, 4, 5, 6, 7.1 and 8 were corrected on that date. The
+> other sections are unchanged.
+
 # Purpose
 
 This primer is the second of a two-document onboarding for Knuth's 1985
@@ -89,21 +100,22 @@ below cut into the gap from above.
 
 ## 3.1 Product formula
 
-For `n ∈ {5, 6, 7, 8}` the exact value is
+For `n ∈ {5, 6, 7, 8}` the best known upper bound is
 
-    M_n = 32 · 3^(n-4).
+    M_n ≤ 32 · 3^(n-4).
 
-The upper bound `≤` is realized by the "3-binary + 1-quaternary +
-ternary fill" family below. The lower bound `≥` was established by
-exhaustive computational elimination of every smaller product; details
-are out of scope here.
+It is realized by the "3-binary + 1-quaternary + ternary fill" family
+below. At `n = 5` the bound is exact: `M_5 = 96`, and the lower bound
+comes from a complete SAT search
+(`probes/satlab/verify_small_n_lower_bounds.py`). At `n = 6, 7, 8` no
+matching lower bound is proved. v1.0 stated all four values as exact.
 
-| `n` | `M_n` | factorization |
-|---|---|---|
-| 5 | 96   | `2^3 · 3  · 4` |
-| 6 | 288  | `2^3 · 3^2 · 4` |
-| 7 | 864  | `2^3 · 3^3 · 4` |
-| 8 | 2592 | `2^3 · 3^4 · 4` |
+| `n` | product | factorization | status |
+|---|---|---|---|
+| 5 | 96   | `2^3 · 3  · 4` | exact |
+| 6 | 288  | `2^3 · 3^2 · 4` | upper bound |
+| 7 | 864  | `2^3 · 3^3 · 4` | upper bound |
+| 8 | 2592 | `2^3 · 3^4 · 4` | upper bound |
 
 Small cases outside this primer's scope: `M_3 = 8` and `M_4 = 16` via
 Gray-code constructions (p2.md §4.1); under central-daemon fairness,
@@ -192,9 +204,8 @@ the wave re-enter the block after traversing the ternary ring. The
 fourth state of the quaternary is not "wasted" — removing it (dropping
 to ternary) breaks the good cycle at every tested placement.
 
-This heuristic is consistent with the fact that the pattern fails at
-`n = 9` (see §4) where the ring is long enough that a single quaternary
-can no longer carry the wave across.
+v1.0 added here that the pattern fails at `n = 9`. That is false: the
+same pattern gives valid systems at `n = 9` and `n = 10` (see §4).
 
 ## 3.6 Lean formalization
 
@@ -215,93 +226,72 @@ No axioms beyond Lean's kernel.
 
 ---
 
-# 4. The phase transition at `n = 9`
+# 4. `n = 9` and `n = 10`: the same product is realized
 
-## 4.1 The `{2^3, 4, 3^5}` multiset fails
+v1.0 of this primer claimed in this section that no valid system exists
+on the multiset `{2^3, 4, 3^5}` at `n = 9`, that `M_9 = 8748`, and that
+the ratio `M_n / M_{n-1}` jumps to `27/8` at `n = 9` (a "phase
+transition"). The three claims are false.
 
-At `n = 9`, the small-n pattern would predict a witness at product
-`32 · 3^5 = 7776`. **No such witness exists.** Every orientation of the
-multiset `(2, 2, 2, 4, 3, 3, 3, 3, 3)` around the ring fails
-verification (56 cyclic orientations, all eliminated by exhaustive
-search). Likewise `(2, 2, 2, 2, 3, 3, 3, 3, 6)` and
-`(2, 2, 2, 2, 2, 3, 3, 3, 9)`: every placement fails. Hence
+## 4.1 The two systems
 
-    M_9 > 7776.
+| `n` | `ms` | product | good-cycle length | firings per processor |
+|---|---|---|---|---|
+| 9  | `(2, 2, 3, 4, 3, 3, 3, 3, 2)`    | `32 · 3^5 = 7776`  | 64 | `[2, 6, 14, 16, 6, 6, 7, 5, 2]` |
+| 10 | `(2, 2, 3, 4, 3, 3, 3, 3, 3, 2)` | `32 · 3^6 = 23328` | 71 | `[2, 6, 14, 16, 6, 6, 9, 7, 3, 2]` |
 
-## 4.2 A counting lemma forces the next product to be `4 · 3^7`
+Both systems use the ingredient list of §3.2: three cyclically
+consecutive binary processors, one quaternary processor separated from
+the binary block by a ternary buffer, and ternary fill elsewhere. Hence
 
-At `n = 9`, a multiset with `≤ 2` binary positions has product
-`≥ 2^2 · 3^7 = 4374` at minimum, and in fact `≥ 4 · 3^7 = 8748` once
-you require the rest to be ternary (the smallest non-binary state count
-is 3 at any non-binary position, and the tightest product among `≤ 2`
-binary multisets is realized by `(2, 3, 3, …, 3, 2)` with `2^2 · 3^7 =
-8748`). A multiset with `≥ 3` binary positions and product `≤ 7776` is
-possible numerically, but exhaustive search rules out every such
-multiset (§4.1).
+    M_9 ≤ 7776   and   M_10 ≤ 23328.
 
-Therefore: at `n = 9`, the smallest `∏ m_i` realized by a valid system
-is at least `8748`, and a witness at exactly `8748` exists (§5). So
+The rule tables are in `witnesses/witness_n9_p7776.json` and
+`witnesses/witness_n10_p23328.json`. `verify_witnesses.py` accepts both
+systems, a second verifier accepts them, and the Lean kernel checks
+their validity in `lean-counterexample/` (see §7).
 
-    M_9 = 4 · 3^7 = 8748.
+## 4.2 Why v1.0 was wrong
 
-## 4.3 The ratio jumps
+The `n = 9` claim rested on a search with a time limit of 600 s per
+orientation (`probes/n9_sweep.py`). An orientation on which the search
+found nothing within the limit was recorded as failing. A timeout is not
+a proof that no system exists.
 
-Comparing adjacent `n`:
+## 4.3 Ratios
 
-| ratio | value |
-|---|---|
-| `M_6 / M_5` | `3` (geometric) |
-| `M_7 / M_6` | `3` (geometric) |
-| `M_8 / M_7` | `3` (geometric) |
-| `M_9 / M_8` | `8748 / 2592 = 27 / 8 ≈ 3.375` (not geometric) |
+The only known ratio of consecutive exact values is `M_5 / M_4 = 4`.
+The upper bounds `32 · 3^{n-4}` for `n ∈ {5, …, 10}` have ratio 3.
+Whether `M_n / M_{n-1} = 3` for any `n ≥ 6` is open.
 
-The jump from `M_8` to `M_9` is strictly larger than 3. The state-product
-growth rate changes from `32 · 3^{n-4}` to `4 · 3^{n-2}` = `(27/8) · 3^{n-3}`
-at `n = 9`. The ratio `M_n / M_{n-1}` returns to 3 from `n = 10` onward,
-conjecturally, because the large-n family (§5) is geometric with ratio 3.
+## 4.4 ARG's LCM constraint
 
-## 4.4 Why the transition?
-
-The small-n witnesses rely on three consecutive binary processors. The
-1985 seminar's quasi-unidirectionality bound says four or more
+The systems of §3 and §4.1 rely on three consecutive binary processors.
+The 1985 seminar's quasi-unidirectionality bound says four or more
 consecutive 2-state processors is outright impossible (p2.md §4.2,
 RFC's observation).
 
-A once-plausible candidate for the mechanism was ARG's 1985 LCM
-constraint (p2.md §4.3), which lower-bounds the LCM of non-binary block
-state counts when non-adjacent 2-state processors are present. That
-attribution has been **ruled out**; see
-[`docs/arg_lcm/paper.md`](arg_lcm/paper.md) for the full dispatch. Two
-observations suffice:
+ARG's 1985 LCM constraint (p2.md §4.3) lower-bounds the LCM of
+non-binary block state counts when non-adjacent 2-state processors are
+present. It says nothing about this family:
 
-1. Every known valid witness at `n ∈ {4..8}` has *adjacent* binaries (a
-   3-consecutive block). ARG's hypothesis requires non-adjacency, so
-   the bound is silent on every valid construction in the family.
+1. Every known valid witness at `n ∈ {4..10}` has *adjacent* binaries.
+   ARG's hypothesis requires non-adjacency, so the bound is silent on
+   every valid construction in the family.
 2. On the *non-adjacent* orientations of `{2^3, 3^{n-4}, 4}` that ARG
-   does cover, the LCM-functional values under all three natural
-   readings are identical or nested between `n = 8` and `n = 9`:
-   `R1 = {12}`, `R2_min = {3}`, `R2_max = {4,12}`, and `R3` nests
-   (`{12,36} ⊆ {36,108} ⊆ {36,108,324}`). No LCM-functional bound can
-   discriminate the phase-transition boundary.
-
-So the correct invariant for the `n = 9` transition must be both
-*adjacent-aware* (applicable to 3-consecutive-binary orientations) and
-*n-aware* (sensitive to ring length in a way ARG-LCM is not). A fully
-analytic derivation is open; candidate directions include palindromic
-entry conflict, shadow-cycle mirror arguments, and good-cycle-length
-vs. product entropy bounds (see `docs/arg_lcm/paper.md §6`).
-
-The operational consequence for a lower-bound prover is that any proof
-must distinguish `n ≤ 8` from `n ≥ 9`: the small-n bound is strictly
-tighter than `4 · 3^{n-2}` (for example, `M_8 = 2592 < 4 · 3^6 = 2916`).
+   does cover, the LCM-functional values are identical or nested
+   between `n = 8` and `n = 9`; see
+   [`docs/arg_lcm/paper.md`](arg_lcm/paper.md), a v1.0 memo that is
+   preserved unedited.
 
 ---
 
-# 5. Large-n regime: `n ≥ 9`, the ternary-strip witness
+# 5. The ternary-strip witness (product `4 · 3^(n-2)`)
 
 ## 5.1 The ternary-strip state vector
 
-For every `n ≥ 3`, a valid system exists at
+For every tested `n` (Lean for `n ∈ {4, …, 10}`, Python for
+`n ∈ {5, …, 18}`), a valid system exists at
 
     ms = (2, 3, 3, …, 3, 2)
 
@@ -334,8 +324,7 @@ privileged processor at successive steps is
     0, 1, 2, …, n-1, n-2, n-3, …, 1, 0, 1, 2, …   (repeating)
 
 with length `3n - 2`. One full lap fires each of the binary endpoints
-once and each of the `n - 2` ternary interior positions three times
-(twice during the sweep through, once during the return), closing
+twice and each of the `n - 2` ternary interior positions three times, closing
 after `3n - 2` steps. More concretely, after three complete laps the
 composed permutation on states returns every processor to its initial
 value — so the bounce closes at period `3n - 2`, not `n - 1` or `2n - 2`.
@@ -345,7 +334,7 @@ Cycle statistics:
 | quantity | value |
 |---|---|
 | good-cycle length | `3n - 2` |
-| good configurations | `n² - 2n + 8` |
+| configurations with exactly one privilege along every execution (the good cycle plus `n² - 5n + 10` bad configurations; v1.0 called this count "good configurations") | `n² - 2n + 8` |
 | worst-case convergence steps | `⌊(3n² - 4n - 11) / 4⌋ = Θ(n²)` |
 | free entries to fix for liveness | `n - 3` |
 
@@ -367,7 +356,8 @@ For `n = 9`, the construction gives
     bad configurations = 8677
     liveness fixes = 6
 
-This is the `M_9 = 8748` witness. The CLB transition tables are
+This system gives `M_9 ≤ 8748`. It is not the best known bound at
+`n = 9`: §4 gives 7776. The CLB transition tables are
 produced by `probes/clb_witness_8748.py`; verification
 is by `probes/clb_verify_8748.py` (and
 `verifier.py:verify_system`).
@@ -392,11 +382,9 @@ For `n ≥ 11`, no Lean upper-bound theorem is provided; the paper
 cites Dijkstra's 1974 classical `M_n ≤ 3^n` construction (p2.md §2,
 "Solution 3") as the fallback universal bound.
 
-At `n ∈ {5, 6, 7, 8}` the `4·3^{n-2}` bound is loose (the small-n
-regime §3 is tighter and Lean-formalized as `upper_bound_small`). At
-`n = 9` it is sharp (`M_9 = 8748` exact, Lean-formalized). At
-`n ≥ 10` it is conjectured sharp but unproved, and Lean-formalized
-only up to `n = 10`.
+At `n ∈ {5, …, 10}` the `4·3^{n-2}` bound is not the best known:
+`32 · 3^{n-4}` is realized (§3, §4). For `11 ≤ n ≤ 18` it is the best
+explicit upper bound. It is not conjectured to be sharp for any `n`.
 
 ## 5.5 Historical looser construction (Sol 3 v1)
 
@@ -459,33 +447,34 @@ such a proof cannot accidentally rule out:
 
 ## 6.1 Targets the LB must match
 
-- **At `n ∈ {5, 6, 7, 8}`**: show that every `ms` with
-  `∏ m_i < 32 · 3^{n-4}` admits no good cycle.
-- **At `n ≥ 9`**: show that every `ms` with `∏ m_i < 4 · 3^{n-2}`
-  admits no good cycle.
+- **Open target, `n ≥ 6`**: show that every `ms` with
+  `∏ m_i < 32 · 3^{n-4}` admits no valid system. This is proved at
+  `n = 5` only. For larger `n` it is a tentative conjecture, and `M_9`
+  could be smaller than 7776.
+- **The v1.0 target at `n ≥ 9`**, `M_n ≥ 4 · 3^{n-2}`, is false.
 
-The large-`n` bound settles Knuth's asymptotic question: combined with
-`M_n ≤ 3^n`, it would give `lim M_n^{1/n} = 3`, resolving both the
-`limsup < 3` and `liminf > 2` questions from p2.md §3.
+A lower bound of the form `M_n ≥ c · 3^n` for all `n` would settle
+Knuth's asymptotic question: combined with `M_n ≤ 3^n`, it would give
+`lim M_n^{1/n} = 3`, resolving both the `limsup < 3` and `liminf > 2`
+questions from p2.md §3.
 
 ## 6.2 Structural features the LB must respect
 
-- Three consecutive binary processors are **compatible** with a good
-  cycle at `n ∈ {5, 6, 7, 8}` but **incompatible** at `n ≥ 9`. Any
-  argument that uniformly blocks three consecutive binaries proves
-  too much.
+- Three consecutive binary processors are **compatible** with a valid
+  system at every `n ∈ {5, …, 10}`. Any argument that blocks three
+  consecutive binaries proves too much.
 - A single quaternary processor separated from a binary block is the
-  "extra state budget" that carries the small-n regime. An LB that
-  ignores quaternary placements will not be tight at `n ∈ {5..8}`.
-- Binary endpoints with a ternary strip between them are the tightest
-  arrangement at `n ≥ 9`. Any LB must allow this shape to survive.
+  "extra state budget" that carries this family. An LB that ignores
+  quaternary placements cannot reach `32 · 3^{n-4}`.
+- Binary endpoints with a ternary strip between them form a valid
+  system at every tested `n`. Any LB must allow this shape to survive.
 - The 1985 seminar's quasi-unidirectionality result (p2.md §4.2) is
   the principal non-computational structural fact currently available
   at the ring level. ARG's 1985 LCM constraint (p2.md §4.3) also
   applies in its stated regime, but is silent on every known valid
   witness (all have adjacent binaries, outside ARG's hypothesis) and
-  cannot discriminate the `n = 9` phase transition on the orientations
-  it does cover; see `docs/arg_lcm/paper.md`. The witnesses above are
+  takes equal or nested values at `n = 8` and `n = 9` on the
+  orientations it does cover; see `docs/arg_lcm/paper.md`. The witnesses above are
   consistent with quasi-unidirectionality and outside ARG's scope.
 
 ## 6.3 What shape the LB obligation takes
@@ -508,17 +497,15 @@ A lower bound at threshold `T` must rule out every finite candidate
 Historical LB progress on this problem has attacked shape (1). The 1985
 seminar's `M_n > 2^n` for `n > 4` uses a bad-cycle construction, a
 member of shape (2). Both shapes are open research territory at the
-`4 · 3^{n-2}` threshold.
+`32 · 3^{n-4}` threshold.
 
 ## 6.4 Useful handholds (not proofs)
 
 - **ARG's binary-count conjecture** (p2.md §4.4): conjecturally no
   valid system has more than a constant number of binary processors
-  for large `n`. The ternary-strip witness saturates this conjecture
-  with exactly two binaries. Proving the large-`n` bound would imply
-  the ARG conjecture with constant `2` at ternary-dense multisets: a
-  multiset `{2^k, 3^{n-k}}` has product `2^k · 3^{n-k}`, which exceeds
-  `4 · 3^{n-2}` iff `2^k · 3^{2-k} ≥ 4`, iff `k ≤ 2`.
+  for large `n`. The ternary-strip witness has two binaries, and the
+  systems of §3 and §4 have three. v1.0 derived the constant `2` from
+  the bound `M_n ≥ 4 · 3^{n-2}`, which is false.
 - **The wave-filter perspective** (p2.md §4.5): Knuth's informal
   intuition is that a valid system filters `k`-waves down to
   `⌈k/2⌉`-waves per lap; the ceiling direction is the hard one. The
@@ -554,7 +541,8 @@ any prior work.
 ```
 cd <repo-root>
 python3 docs/verify_witnesses.py           # n = 4..8 (small-n + w4opt)
-python3 probes/clb_verify_8748.py          # n = 9 (CLB)
+python3 probes/satlab/verify_new_witnesses.py   # n = 9, 10 (product 32·3^(n-4))
+python3 probes/clb_verify_8748.py          # n = 9 (CLB, product 8748)
 python3 probes/clb_inherent_cycles.py      # n = 5..18 (CLB sweep)
 ```
 
@@ -591,10 +579,11 @@ prints no diagnostics on success.
 | `n = 3` | Gray code | `(2, 2, 2)` | 8 | yes, exact | no (out of scope) |
 | `n = 4` (central-daemon) | endpoint-binary + ternary | `(2, 2, 2, 3)` | 24 | yes, exact | yes — `M_4_eq_24` |
 | `n = 4` (Gray code, weak fairness) | Gray code | `(2, 2, 2, 2)` | 16 | yes, exact | no (different model) |
-| `n = 5, 6, 7, 8` | 3 binary + 1 quaternary + ternary | `{2^3, 4, 3^{n-4}}` (various placements) | `32 · 3^{n-4}` | yes, exact | yes — `upper_bound_small` |
-| `n = 9` | endpoint-binary ternary strip | `(2, 3, 3, 3, 3, 3, 3, 3, 2)` | `4 · 3^7 = 8748` | yes, exact | yes — `upper_bound_cert` (via CUP-2) |
-| `n = 10` | endpoint-binary ternary strip | `(2, 3, …, 3, 2)` | `4 · 3^8 = 26244` | conjectured exact | yes — `upper_bound_cert` (via CUP-2) |
-| `n ∈ {11, …, 18}` | endpoint-binary ternary strip (CLB) | `(2, 3, …, 3, 2)` | `4 · 3^{n-2}` | conjectured exact | no — Python-verified only |
+| `n = 5` | 3 binary + 1 quaternary + ternary | `(2, 2, 2, 3, 4)` | 96 | yes, exact | yes: `upper_bound_small` (upper bound) |
+| `n = 6, 7, 8` | 3 binary + 1 quaternary + ternary | `{2^3, 4, 3^{n-4}}` (various placements) | `32 · 3^{n-4}` | upper bound only | yes: `upper_bound_small` |
+| `n = 9, 10` | 3 binary + 1 quaternary + ternary | `(2, 2, 3, 4, 3, 3, 3, 3, 2)`, `(2, 2, 3, 4, 3, 3, 3, 3, 3, 2)` | 7776, 23328 | upper bound only | yes: `lean-counterexample/` (kernel-checked) |
+| `n ∈ {4, …, 10}` | endpoint-binary ternary strip (CUP-2) | `(2, 3, …, 3, 2)` | `4 · 3^{n-2}` | no (weaker than the rows above) | yes: `upper_bound_cert` |
+| `n ∈ {11, …, 18}` | endpoint-binary ternary strip (CLB) | `(2, 3, …, 3, 2)` | `4 · 3^{n-2}` | best known, not known to be tight | no, Python-verified only |
 | `n ≥ 19` | Dijkstra 1974 (classical) | uniform 3-state | `3^n` | loose | no — paper citation only |
 
 Lean-formalized theorems (all sorry-free, no axioms beyond kernel + `native_decide` on finite rank tables):
@@ -602,6 +591,9 @@ Lean-formalized theorems (all sorry-free, no axioms beyond kernel + `native_deci
 - `upper_bound_small` — `M_n ≤ 32 · 3^{n-4}` for `n ∈ {5..8}`
 - `upper_bound_cert` — `M_n ≤ 4 · 3^{n-2}` for `n ∈ {4..10}`
 - `M_4_eq_24` — exact `M_4 = 24`
+- `TokenRing.N9.M9_le_7776` and `TokenRing.N10.M10_le_23328`: `M_9 ≤ 7776`
+  and `M_10 ≤ 23328`, in the separate project `lean-counterexample/` (no
+  Mathlib, `decide +kernel`, no `native_decide`)
 
 Paper-level fallback at `n ≥ 11` is Dijkstra's 1974 classical `M_n ≤ 3^n`
 (p2.md §2, "Solution 3"); no Lean theorem in that range.

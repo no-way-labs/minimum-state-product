@@ -1,0 +1,5 @@
+name = "TokenRing"
+defaultTargets = ["TokenRing"]
+
+[[lean_lib]]
+name = "TokenRing"

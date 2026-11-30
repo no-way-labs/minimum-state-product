@@ -1,0 +1,7 @@
+{"ms": [2, 2, 2, 2], "bits": 4, "complete": true, "root": 0, "vars": 388, "clauses": 1113, "build_s": 0.0, "solve_s": 0.0, "status": "UNSATISFIABLE", "n": 4, "target": 24}
+{"ms": [2, 2, 2, 2, 2], "bits": 5, "complete": true, "root": 0, "vars": 1052, "clauses": 3280, "build_s": 0.0, "solve_s": 0.0, "status": "UNSATISFIABLE", "n": 5, "target": 96}
+{"ms": [2, 2, 2, 2, 3], "bits": 6, "complete": true, "root": 0, "vars": 2150, "clauses": 6655, "build_s": 0.0, "solve_s": 0.1, "status": "UNSATISFIABLE", "n": 5, "target": 96}
+{"ms": [2, 2, 2, 2, 4], "bits": 6, "complete": true, "root": 0, "vars": 3261, "clauses": 10269, "build_s": 0.0, "solve_s": 1.1, "status": "UNSATISFIABLE", "n": 5, "target": 96}
+{"ms": [2, 2, 2, 3, 3], "bits": 7, "complete": true, "root": 0, "vars": 4234, "clauses": 13032, "build_s": 0.0, "solve_s": 2.0, "status": "UNSATISFIABLE", "n": 5, "target": 96}
+{"ms": [2, 2, 3, 2, 3], "bits": 7, "complete": true, "root": 0, "vars": 4218, "clauses": 13004, "build_s": 0.0, "solve_s": 0.7, "status": "UNSATISFIABLE", "n": 5, "target": 96}
+{"ms": [2, 2, 2, 2, 5], "bits": 7, "complete": true, "root": 0, "vars": 5284, "clauses": 16495, "build_s": 0.0, "solve_s": 55.0, "status": "UNSATISFIABLE", "n": 5, "target": 96}
