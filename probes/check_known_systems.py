@@ -9,7 +9,7 @@ include hno_safe. But the callers might provide it from specific
 conditions (zero winding, etc.) that are stronger.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 # First, let's understand the call chain.
 # binary_ring_impossibility is called from:

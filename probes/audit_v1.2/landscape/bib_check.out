@@ -1,0 +1,131 @@
+== Dijkstra1974  doi:10.1145/361179.361202
+  type      : journal-article
+  authors   : Edsger W. Dijkstra
+  title     : Self-stabilizing systems in spite of distributed control
+  container : Communications of the ACM
+  year      : 1974  volume: 17  issue: 11  pages: 643-644
+  publisher : Association for Computing Machinery (ACM)  DOI: 10.1145/361179.361202
+  abstract  : The synchronization task between loosely coupled cyclic sequential processes (as can be distinguished in, for instance, operating systems) can be viewed as keeping the relation “the system is in a legitimate state” invariant. As a result, each individual process step that could possibly cause violation of that relation has to be preceded by a test deciding whether the process in question is allowed to proceed or has to be delayed. The resulting design is readily—and quite systematically—implemented if the different processes can be granted mutually exclusive access to a common store in which “the current system state” is recorded.
+== Dijkstra1986  doi:10.1007/BF01843566
+  type      : journal-article
+  authors   : Edsger W. Dijkstra
+  title     : A belated proof of self-stabilization
+  container : Distributed Computing
+  year      : 1986  volume: 1  issue: 1  pages: 5-6
+  publisher : Springer Science and Business Media LLC  DOI: 10.1007/bf01843566
+== Tchuente1981  doi:10.1051/ita/1981150100471
+  type      : journal-article
+  authors   : Maurice Tchuente
+  title     : Sur l'auto-stabilisation dans un réseau d'ordinateurs
+  container : RAIRO. Informatique théorique
+  year      : 1981  volume: 15  issue: 1  pages: 47-66
+  publisher : EDP Sciences  DOI: 10.1051/ita/1981150100471
+== BurnsPachl1989  doi:10.1145/63264.63403
+  type      : journal-article
+  authors   : J. E. Burns; Jan K. Pachl
+  title     : Uniform self-stabilizing rings
+  container : ACM Transactions on Programming Languages and Systems
+  year      : 1989  volume: 11  issue: 2  pages: 330-344
+  publisher : Association for Computing Machinery (ACM)  DOI: 10.1145/63264.63403
+  abstract  : A self-stabilizing system has the property that, no matter how it is perturbed, it eventually returns to a legitimate configuration. Dijkstra originally introduced the self-stabilization problem and gave several solutions for a ring of processors in his 1974 Communications of the ACM paper. His solutions use a distinguished processor in the ring, which effectively acts as a controlling element to drive the system toward stability. Dijkstra has observed that a distinguished processor is essential if the number of processors in the ring is composite. We show, by presenting a protocol and proving its correctness, that there is a self-stabilizing system with no distinguished processor if the size of the ring is prime. The basic protocol uses Θ ( n 2 ) states in each processor when n is the size of the ring. We modify the basic protocol to obtain one that uses Θ ( n 2 /ln n ) states.
+== Ghosh1993  doi:10.1145/155183.155228
+  type      : journal-article
+  authors   : Sukumar Ghosh
+  title     : An alternative solution to a problem on self-stabilization
+  container : ACM Transactions on Programming Languages and Systems
+  year      : 1993  volume: 15  issue: 4  pages: 735-742
+  publisher : Association for Computing Machinery (ACM)  DOI: 10.1145/155183.155228
+  abstract  : Dijkstra [4, 5] introduced the problem of self-stabilization in distributed systems as an interesting exercise for achieving global convergence through local actions. In [4] he presented three solutions to a specific version of the self-stabilization problem, one of which was proved in [6]. This paper presents an alternative solution of his self-stabilization problem with four-state machines.
+== GoudaHaddix1996  doi:10.1006/jpdc.1996.0066
+  type      : journal-article
+  authors   : Mohamed G. Gouda; F.Furman Haddix
+  title     : The Stabilizing Token Ring in Three Bits
+  container : Journal of Parallel and Distributed Computing
+  year      : 1996  volume: 35  issue: 1  pages: 43-48
+  publisher : Elsevier BV  DOI: 10.1006/jpdc.1996.0066
+== BlinLeBouderPetit2024  doi:10.1007/978-3-031-60603-8_6
+  FETCH FAILED in 4 rounds: RemoteDisconnected('Remote end closed connection without response')
+== KlinkhamerEbnenasir2013  doi:10.1007/978-3-642-40213-5_2
+  FETCH FAILED in 4 rounds: RemoteDisconnected('Remote end closed connection without response')
+== KlinkhamerEbnenasir2014  doi:10.1007/978-3-319-11764-5_18
+  type      : book-chapter
+  authors   : Alex Klinkhamer; Ali Ebnenasir
+  title     : Synthesizing Self-stabilization through Superposition and Backtracking
+  container : Lecture Notes in Computer Science | Stabilization, Safety, and Security of Distributed Systems
+  year      : 2014  volume: None  issue: None  pages: 252-267
+  publisher : Springer International Publishing  DOI: 10.1007/978-3-319-11764-5_18
+== KlinkhamerEbnenasir2016  doi:10.1109/TPDS.2016.2536023
+  type      : journal-article
+  authors   : Alex Klinkhamer; Ali Ebnenasir
+  title     : Shadow/Puppet Synthesis: A Stepwise Method for the Design of Self-Stabilization
+  container : IEEE Transactions on Parallel and Distributed Systems
+  year      : 2016  volume: 27  issue: 11  pages: 3338-3350
+  publisher : Institute of Electrical and Electronics Engineers (IEEE)  DOI: 10.1109/tpds.2016.2536023
+== Hoffman1960  doi:10.1090/psapm/010/0114759
+  type      : other
+  authors   : Alan J. Hoffman
+  title     : Some recent applications of the theory of linear inequalities to extremal combinatorial analysis
+  container : Proceedings of Symposia in Applied Mathematics | Combinatorial Analysis
+  year      : 1960  volume: None  issue: None  pages: 113-127
+  publisher : American Mathematical Society  DOI: 10.1090/psapm/010/0114759
+== Mathlib2020  doi:10.1145/3372885.3373824
+  FETCH FAILED in 4 rounds: RemoteDisconnected('Remote end closed connection without response')
+== QadeerShankar1998  doi:10.1007/978-0-387-35358-6_27
+  type      : book-chapter
+  authors   : S. Qadeer; N. Shankar
+  title     : Verifying a Self-Stabilizing Mutual Exclusion Algorithm
+  container : Programming Concepts and Methods PROCOMET ’98
+  year      : 1998  volume: None  issue: None  pages: 424-443
+  publisher : Springer US  DOI: 10.1007/978-0-387-35358-6_27
+== AltisenCorbineauDevismes2016  doi:10.1007/978-3-319-39570-8_3
+  type      : book-chapter
+  authors   : Karine Altisen; Pierre Corbineau; Stéphane Devismes
+  title     : A Framework for Certified Self-Stabilization
+  container : Lecture Notes in Computer Science | Formal Techniques for Distributed Objects, Components, and Systems
+  year      : 2016  volume: None  issue: None  pages: 36-51
+  publisher : Springer International Publishing  DOI: 10.1007/978-3-319-39570-8_3
+== AltisenCorbineauDevismes2017  doi:10.23638/LMCS-13(4:14)2017
+  type      : journal-article
+  authors   : Karine Altisen; Pierre Corbineau; Stephane Devismes
+  title     : A Framework for Certified Self-Stabilization
+  container : Logical Methods in Computer Science
+  year      : 2017  volume: Volume 13, Issue 4  issue: None  pages: None
+  publisher : Centre pour la Communication Scientifique Directe (CCSD)  DOI: 10.23638/lmcs-13(4:14)2017
+  abstract  : We propose a general framework to build certified proofs of distributed self-stabilizing algorithms with the proof assistant Coq. We first define in Coq the locally shared memory model with composite atomicity, the most commonly used model in the self-stabilizing area. We then validate our framework by certifying a non trivial part of an existing silent self-stabilizing algorithm which builds a $k$-clustering of the network. We also certify a quantitative property related to the output of this algorithm. Precisely, we show that the computed $k$-clustering contains at most $\lfloor \frac{n-1}{k+1} \rfloor + 1$ clusterheads, where $n$ is the number of nodes in the network. To obtain these results, we also developed a library which contains general tools related to potential functions and cardinality of sets.
+== AltisenCorbineauDevismes2021  doi:10.1145/3427796.3427832
+  type      : proceedings-article
+  authors   : Karine Altisen; Pierre Corbineau; Stéphane Devismes
+  title     : Certification of an Exact Worst-Case Self-Stabilization Time
+  container : Proceedings of the 22nd International Conference on Distributed Computing and Networking
+  year      : 2021  volume: None  issue: None  pages: 46-55
+  publisher : ACM  DOI: 10.1145/3427796.3427832
+== AltisenCorbineauDevismes2023  doi:10.1016/j.tcs.2022.11.019
+  type      : journal-article
+  authors   : Karine Altisen; Pierre Corbineau; Stéphane Devismes
+  title     : Certification of an exact worst-case self-stabilization time
+  container : Theoretical Computer Science
+  year      : 2023  volume: 941  issue: None  pages: 262-277
+  publisher : Elsevier BV  DOI: 10.1016/j.tcs.2022.11.019
+?? crossref query: Qadeer Shankar Verifying a self-stabilizing mutual exclusion algorithm PROCOMET
+    Qadeer, Shankar | Verifying a Self-Stabilizing Mutual Exclusion Algorithm | Programming Concepts and Methods PROCOMET ’98 | 1998 | vol. None | pp. 424-443 | 10.1007/978-0-387-35358-6_27
+    Yen | A highly safe self-stabilizing mutual exclusion algorithm | Information Processing Letters | 1996 | vol. 57 | pp. 301-305 | 10.1016/0020-0190(96)00026-9
+?? crossref query: Chernoy Shalom Zaks On the performance of Beauquier and Debas self-stabilizing algorithm for mutual exclusion
+  QUERY FAILED in 4 rounds: RemoteDisconnected('Remote end closed connection without response')
+?? crossref query: The Lean mathematical library mathlib Community CPP 2020
+    The mathlib Community | The lean mathematical library | Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs | 2020 | vol. None | pp. 367-381 | 10.1145/3372885.3373824
+    Riou | Formalization of derived categories in Lean/mathlib | Annals of Formalized Mathematics | 2025 | vol. Volume 1 | pp. None | 10.46298/afm.13609
+      abstract: This paper outlines the formalization of derived categories in the mathematical library of the proof assistant Lean 4. The derived category D(C) of any abelian category C is formalized as the localization of the category of unbounded cochain complexes with respect to the class of quasi-isomorphisms, and it is endowed with a triangulated structure.
+== AltisenCorbineauDevismes2023disc  doi:10.4230/LIPIcs.DISC.2023.2 (DataCite)
+  creators  : Altisen, Karine; Corbineau, Pierre; Devismes, Stéphane
+  title     : Certified Round Complexity of Self-Stabilizing Algorithms
+  container : LIPIcs, Volume 281, DISC 2023  year: 2023  publisher: Schloss Dagstuhl – Leibniz-Zentrum für Informatik
+  pages     : 2:1 - 2:22  volume: 281
+  abstract  : A proof assistant is an appropriate tool to write sound proofs. The need of such tools in distributed computing grows over the years due to the scientific progress that leads algorithmic designers to consider always more difficult problems. In that spirit, the PADEC Coq library has been developed to certify self-stabilizing algorithms. Efficiency of self-stabilizing algorithms is mainly evaluated by comparing their stabilization times in rounds, the time unit that is primarily used in the self-stabilizing area. In this paper, we introduce the notion of rounds in the PADEC library together with several formal tools to help the certification of the complexity analysis of self-stabilizing algorithms. We validate our approach by certifying the stabilization time in rounds of the classical Dolev et al’s self-stabilizing Breadth-first Search spanning tree construction.
+== HAL records (title search, api.archives-ouvertes.fr)
+  Karine Altisen; Pierre Corbineau; Stéphane Devismes | Certification of an Exact Worst-Case Self-Stabilization Time | ICDCN '21: International Conference on Distributed Computing and Networking 2021 | 2021 | COMM
+  Karine Altisen; Pierre Corbineau; Stéphane Devismes | Certification of an exact worst-case self-stabilization time | Theoretical Computer Science | 2022 | ART
+== arXiv records ['cs/9909013', '1610.08685']
+  http://arxiv.org/abs/cs/9909013v1 | Jaap-Henk Hoepman | Self-stabilizing mutual exclusion on a ring, even if K=N | published 1999-09-21T13:39:03Z
+    abstract: We show that, contrary to common belief, Dijkstra's self-stabilizing mutual exclusion algorithm on a ring [Dij74,Dij82] also stabilizes when the number of states per node is one less than the number of nodes on the ring.
+  http://arxiv.org/abs/1610.08685v3 | Karine Altisen; Pierre Corbineau; Stephane Devismes | A Framework for Certified Self-Stabilization | published 2016-10-27T10:02:25Z
+    abstract: We propose a general framework to build certified proofs of distributed self-stabilizing algorithms with the proof assistant Coq. We first define in Coq the locally shared memory model with composite atomicity, the most commonly used model in the self-stabilizing area. We then validate our framework by certifying a non trivial part of an existing silent self-stabilizing algorithm which builds a $k$-clustering of the network. We also certify a quantitative property related to the output of this algorithm. Precisely, we show that the computed $k$-clustering contains at most $\lfloor \frac{n-1}{k+1} \rfloor + 1$ clusterheads, where $n$ is the number of nodes in the network. To obtain these results, we also developed a library which contains general tools related to potential functions and cardinality of sets.

@@ -1,0 +1,58 @@
+==================== A. stride sample (the 19 core records)
+  n = 5: 26 ordered state vectors with product < 96, stride 2
+     (2, 2, 2, 2, 2): cycle of length 10 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 2, 2, 2, 4): cycle of length 10 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 2, 2, 3, 2): cycle of length 14 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 2, 2, 4, 2): cycle of length 14 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 2, 3, 2, 2): cycle of length 14 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 2, 3, 3, 2): cycle of length 16 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 2, 5, 2, 2): cycle of length 18 in 0.02 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 3, 2, 2, 3): cycle of length 14 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+  n = 6: 147 ordered state vectors with product < 288, stride 16
+     (2, 2, 2, 2, 2, 2): cycle of length 12 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 2, 2, 2, 6, 2): cycle of length 20 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 2, 2, 5, 2, 2): cycle of length 20 in 0.01 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 2, 3, 3, 3, 2): cycle of length 22 in 0.02 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 2, 8, 2, 2, 2): no cycle within 2 s (2.00 s) | corpus record: False
+     (2, 3, 3, 2, 3, 2): cycle of length 22 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 5, 2, 3, 2, 2): cycle of length 21 in 0.04 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (3, 2, 2, 4, 2, 2): cycle of length 17 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+  n = 7: 820 ordered state vectors with product < 864, stride 91
+     (2, 2, 2, 2, 2, 2, 2): cycle of length 14 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 2, 2, 2, 10, 2, 2): no cycle within 2 s (2.00 s) | corpus record: False
+     (2, 2, 2, 8, 3, 2, 2): no cycle within 2 s (2.00 s) | corpus record: False
+     (2, 2, 4, 2, 5, 2, 2): no cycle within 2 s (2.00 s) | corpus record: False
+     (2, 3, 2, 2, 5, 2, 3): cycle of length 17 in 1.84 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (2, 4, 2, 3, 2, 2, 3): cycle of length 17 in 0.27 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (3, 2, 2, 2, 2, 3, 4): cycle of length 16 in 0.16 s | candidate cycle True | LP feasible | Axis C fires | identical to the corpus cycle: True
+     (3, 2, 8, 2, 2, 2, 2): no cycle within 2 s (2.00 s) | corpus record: False
+  cycles found: 19; identical to the stored cycle of the corpus record: 19
+
+==================== B. largest products below B_n
+  n = 5 (5, 2, 2, 2, 2) product 80: cycle of length 13 in 0.08 s | candidate cycle True | LP feasible | Axis C fires | stored: (13, 'feasible')
+  n = 5 (2, 5, 2, 2, 2) product 80: cycle of length 18 in 0.02 s | candidate cycle True | LP feasible | Axis C fires | stored: (18, 'feasible')
+  n = 5 (2, 2, 5, 2, 2) product 80: cycle of length 18 in 0.02 s | candidate cycle True | LP feasible | Axis C fires | stored: (18, 'feasible')
+  n = 6 (8, 2, 2, 2, 2, 2) product 256: no cycle within 2 s (2.00 s) | stored: None
+  n = 6 (4, 4, 2, 2, 2, 2) product 256: cycle of length 22 in 0.03 s | candidate cycle True | LP feasible | Axis C fires | stored: (22, 'feasible')
+  n = 6 (4, 2, 4, 2, 2, 2) product 256: cycle of length 18 in 0.01 s | candidate cycle True | LP feasible | Axis C fires | stored: (18, 'feasible')
+  n = 7 (13, 2, 2, 2, 2, 2, 2) product 832: no cycle within 2 s (2.00 s) | stored: None
+  n = 7 (2, 13, 2, 2, 2, 2, 2) product 832: no cycle within 2 s (2.00 s) | stored: None
+  n = 7 (2, 2, 13, 2, 2, 2, 2) product 832: no cycle within 2 s (2.00 s) | stored: None
+
+==================== C. random sample, random.Random(42)
+  n = 5 (2, 3, 3, 2, 2) product 72: cycle of length 16 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | stored: (16, 'feasible') | corpus record: False
+  n = 5 (2, 2, 5, 2, 2) product 80: cycle of length 18 in 0.02 s | candidate cycle True | LP feasible | Axis C fires | stored: (18, 'feasible') | corpus record: True
+  n = 5 (2, 2, 3, 2, 3) product 72: cycle of length 14 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | stored: (14, 'feasible') | corpus record: False
+  n = 5 (5, 2, 2, 2, 2) product 80: cycle of length 13 in 0.08 s | candidate cycle True | LP feasible | Axis C fires | stored: (13, 'feasible') | corpus record: False
+  n = 5 (3, 2, 2, 2, 2) product 48: cycle of length 11 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | stored: (11, 'feasible') | corpus record: False
+  n = 6 (2, 2, 2, 4, 3, 2) product 192: cycle of length 23 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | stored: (23, 'feasible') | corpus record: False
+  n = 6 (2, 2, 5, 3, 2, 2) product 240: cycle of length 22 in 0.02 s | candidate cycle True | LP feasible | Axis C fires | stored: (22, 'feasible') | corpus record: False
+  n = 6 (2, 2, 2, 2, 2, 8) product 256: cycle of length 12 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | stored: (12, 'feasible') | corpus record: False
+  n = 6 (3, 2, 2, 4, 2, 2) product 192: cycle of length 17 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | stored: (17, 'feasible') | corpus record: True
+  n = 6 (4, 2, 2, 2, 3, 2) product 192: cycle of length 18 in 0.00 s | candidate cycle True | LP feasible | Axis C fires | stored: (18, 'feasible') | corpus record: False
+  n = 7 (4, 2, 2, 5, 2, 2, 2) product 640: cycle of length 17 in 0.30 s | candidate cycle True | LP feasible | Axis C fires | stored: (17, 'feasible') | corpus record: False
+  n = 7 (4, 2, 2, 6, 2, 2, 2) product 768: no cycle within 1.5 s (1.50 s) | stored: None
+  n = 7 (3, 2, 2, 5, 2, 2, 3) product 720: cycle of length 17 in 0.57 s | candidate cycle True | LP feasible | Axis C fires | stored: (17, 'feasible') | corpus record: False
+  n = 7 (2, 2, 2, 2, 6, 2, 2) product 384: no cycle within 1.5 s (1.50 s) | stored: None
+  n = 7 (2, 7, 2, 3, 2, 2, 2) product 672: no cycle within 1.5 s (1.50 s) | stored: None
+  attempted 15, with a cycle 12, LP-feasible 12

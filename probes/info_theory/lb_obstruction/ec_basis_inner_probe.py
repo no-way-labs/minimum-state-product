@@ -11,8 +11,8 @@ import sys
 from itertools import product as iproduct
 
 
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
-LB_DIR = os.path.join(REPO_ROOT, "paper2_dev_010", "info_theory", "lb_obstruction")
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+LB_DIR = os.path.join(REPO_ROOT, "probes", "info_theory", "lb_obstruction")
 if LB_DIR not in sys.path:
     sys.path.insert(0, LB_DIR)
 

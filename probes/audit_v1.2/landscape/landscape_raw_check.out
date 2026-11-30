@@ -1,0 +1,88 @@
+landscape_raw_check.py
+## wave 3: 4-type balance identity and 6-feature regression (wave3/phaseW3_results.json)
+   4-type balance identity: 19 records, classes {'sub': 19}
+   mean leading_over_T_ratio = 0.04912; zero on 13 of 19; nonzero values [0.0833, 0.1, 0.1667, 0.1667, 0.1667, 0.25]
+   n of the records: {5: 8, 6: 7, 7: 4}
+   regression: {"n_records": 25, "r_squared_linear": 0.8090111383948148, "threshold_accuracy": 1.0, "features": ["bias", "n", "L", "log(prod)", "n_bin", "n_ter", "n_geq4"]}
+## wave 4: direction-covariant 3-type identity and 10-feature regression (wave4/phaseW4_results.json)
+   direction-covariant 3-type identity: 19 records
+   mean max_T_plus_Wsided_norm_T = 0.02719; zero on 15 of 19; nonzero values [0.0833, 0.1, 0.1667, 0.1667]
+   p2_regression: {"n_records": 29, "r_squared": 0.7891551085259496, "threshold_accuracy": 0.9655172413793104, "loo_accuracy": 0.9310344827586207, "features": ["bias", "n", "L", "log_prod", "n_bin", "n_ter", "n_geq4", "longest_bin_run", "lcm_non_bin_seg", "mover_var", "longest_mov_run"]}
+   p2_tautology_check: {"n_bin_ge3_errors": 4, "n_records": 29, "acc_n_bin_ge3": 0.8620689655172413}
+   p0 (absorber witnesses):  [('w5', [2, 2, 2, 3, 4], 3, False), ('w6', [2, 2, 2, 4, 3, 3], 3, False), ('w7', [3, 2, 2, 2, 3, 4, 3], 3, False), ('w8', [2, 2, 3, 4, 3, 3, 2, 3], 3, False)]
+## wave 5: nerve beta_1 and Forman-Ricci curvature (wave5/*.json)
+   nerve beta_1: 28 result rows, classes {'sub': 18, 'at_clb': 6, 'at_smallN': 4}
+   class at_clb rows with nerve_beta_1: 2 of 6; range (30, 11179); (n, ms, beta_1): [(5, [2, 3, 3, 3, 2], 30), (6, [2, 3, 3, 3, 3, 2], 11179)]
+   class at_smallN rows with nerve_beta_1: 2 of 4; range (27, 9937); (n, ms, beta_1): [(5, [2, 2, 2, 3, 4], 27), (6, [2, 2, 2, 4, 3, 3], 9937)]
+   class sub    rows with nerve_beta_1: 16 of 18; range (0, 7201)
+   Forman-Ricci rows: {'sub': 8, 'at': 5}; keys ['L', 'ms', 'n_E', 'n_V', 'ric_max', 'ric_mean', 'ric_min', 'ric_sum']
+   (n_V, ric_mean, class) sorted by n_V: [(22, 7.5, 'sub'), (34, 8.821, 'sub'), (34, 8.821, 'sub'), (50, 10.384, 'sub'), (54, 10.951, 'sub'), (56, 10.84, 'sub'), (58, 11.116, 'sub'), (62, 10.885, 'sub'), (95, 13.179, 'at'), (308, 17.718, 'at'), (953, 21.999, 'at'), (2894, 26.129, 'at'), (8723, 30.18, 'at')]
+   adjacent pairs in which ric_mean decreases: 2 of 12
+## wave 6: T1-T4 (wave6/phaseW6_t*_results.json)
+   T1 (tube refinement): verdict 'RED (false-negative)'; accuracy 0.421 against baseline 0.947; 19 rows
+   T2 (circulation LP without c_self edges): verdict 'GREEN'
+      message: 100% of subclass records feasible without c_self; restricted theorem path opens. Attempt analytical proof.
+      rows 19, n of the rows {5: 8, 6: 7, 7: 4}; feasible with all edges 19; feasible without c_self 19
+      in subclass (longest ternary run <= 1): 16 of 16 feasible without c_self; outside: 3 of 3
+   T3 (Conley-index ratios): verdict 'YELLOW'
+      class sub: beta_1/|N| [1.087, 1.500] (19 rows); beta_0/|N| [0.007, 0.067] (19 rows)
+      class at: beta_1/|N| [1.080, 1.500] (6 rows); beta_0/|N| [0.003, 0.014] (6 rows)
+   T4 (non-standard sheaves): verdict 'RED (all candidates)'
+      4.2.1: 25 rows, H1 values {0: 25}
+      4.2.2: class at_clb     H1/nV [0.021, 0.064] (3 rows)
+      4.2.2: class at_smallN  H1/nV [0.308, 0.480] (3 rows)
+      4.2.2: class sub        H1/nV [0.102, 0.367] (19 rows)
+      4.2.3: 7 rows, classes {'sub': 1, 'at_clb': 3, 'at_smallN': 3}
+          {"class": "sub", "n": 6, "L": 12, "H1_defects": 29, "max_depth": 4, "n_stuck": 24, "n_configs": 64}
+          {"class": "at_clb", "n": 5, "L": 13, "H1_defects": 167, "max_depth": 8, "n_stuck": 0, "n_configs": 108}
+          {"class": "at_clb", "n": 6, "L": 16, "H1_defects": 684, "max_depth": 13, "n_stuck": 0, "n_configs": 324}
+          {"class": "at_clb", "n": 7, "L": 19, "H1_defects": 2538, "max_depth": 18, "n_stuck": 0, "n_configs": 972}
+          {"class": "at_smallN", "n": 5, "L": 18, "H1_defects": 124, "max_depth": 7, "n_stuck": 0, "n_configs": 96}
+          {"class": "at_smallN", "n": 6, "L": 35, "H1_defects": 381, "max_depth": 7, "n_stuck": 0, "n_configs": 288}
+          {"class": "at_smallN", "n": 7, "L": 52, "H1_defects": 2254, "max_depth": 15, "n_stuck": 0, "n_configs": 864}
+## wave 1: ambient invariants (wave1/phaseA_results.json)
+   corpus: {"n_records": 10, "sub": 8, "at": 2}
+   P1_pi1     verdict 'RED'; reason: pi_1 Tietze-reduces to (0 gens, 0 rels) on every tested record in both sub and at classes. b_1 = 0 universally. Matches E2's null result — no commutator-based fillings.
+   P2_linking verdict 'RED'; reason: det Lambda = 0 on every record. Implementation is rank-deficient antisymmetric (A - A^T on a cyclic ring), so zero-det is structurally forced. Even rank does not split by (sub,at); rank depends on (n, ...
+   P3_zeta_f  verdict 'RED'; reason: Sub-threshold records split into two camps: pure-binary multisets (ms=[2,...,2]) exhibit period-L orbits in NG, other multisets exhibit only fixed points. Both at-threshold records (Sol3v1 proxies, ms ...
+   P6_cheeger verdict 'RED'; reason: lambda_2 = 0 on every record in both classes — forced-NG graph has >=2 connected components uniformly, so Cheeger constant is zero regardless of threshold. Probe gives no discriminating signal. Note:  ...
+## sink-kernel arc (probes/sk_phase0_out/*.json)
+   e16 (strongly connected components of the forced graph on the tube): 1898 records
+      n=5 {'records': 1032, 'empty_peel': 0, 'num_nt_min': 1, 'num_nt_max': 1, 'min_nt_size': 18, 'max_nt_size': 28}
+      n=6 {'records': 669, 'empty_peel': 0, 'num_nt_min': 1, 'num_nt_max': 1, 'min_nt_size': 34, 'max_nt_size': 48}
+      n=7 {'records': 152, 'empty_peel': 0, 'num_nt_min': 1, 'num_nt_max': 1, 'min_nt_size': 50, 'max_nt_size': 72}
+      n=8 {'records': 45, 'empty_peel': 0, 'num_nt_min': 1, 'num_nt_max': 1, 'min_nt_size': 80, 'max_nt_size': 100}
+   e17 (local predicates for membership in the component):
+      total_records = 1898
+      skipped = 0
+      best_single_by_min = {"feature": "has_nonsink_successor", "min_acc": 0.6194690265486725, "mean_acc": 0.8327567348076733, "num_perfect": 119, "num_records": 1898}
+      best_single_by_mean = {"feature": "anchor_qv_at_dom_pair", "min_acc": 0.4666666666666667, "mean_acc": 0.8965686694770523, "num_perfect": 1160, "num_records": 1898}
+      best_single_by_perfect = {"feature": "anchor_qv_at_dom_pair", "min_acc": 0.4666666666666667, "mean_acc": 0.8965686694770523, "num_perfect": 1160, "num_records": 1898}
+      best_pair_by_min = {"spec": "in_deg_ge_1|AND|has_nonsink_successor", "min_acc": 0.6902654867256637, "mean_acc": 0.908003112978377, "num_perfect": 642, "num_records": 1898}
+      best_pair_by_mean = {"spec": "anchor_qv_at_dom_pair|AND|has_nonsink_successor", "min_acc": 0.5333333333333333, "mean_acc": 0.9225366128861816, "num_perfect": 1160, "num_records": 1898}
+      best_pair_by_perfect = {"spec": "out_deg_ge_1|AND|anchor_qv_at_dom_pair", "min_acc": 0.5333333333333333, "mean_acc": 0.9167603288703432, "num_perfect": 1160, "num_records": 1898}
+      verdict = RED
+      verdict_msg = No local feature exceeds min_acc=0.690 across all records. BIG is globally defined; no local characterization exists. R4 (peel-direct Lean route) is DEAD.
+      feature row: {"feature": "anchor_qv_at_dom_pair", "min_acc": 0.4666666666666667, "mean_acc": 0.8965686694770523, "num_perfect": 1160, "num_records": 1898}
+   a1_nearmiss (target injectivity on sampled cycles): 1898 records, n {5: 1032, 6: 669, 7: 152, 8: 45}, total collisions 0
+   e19 (target injectivity, n = 8, 9): verdict 'BUDGET-LIMITED'; No violators found but coverage incomplete (n=8 20.8%, n=9 6.8%, time-truncated n=8=12, n=9=7). Consistent with no-phase-transition but not exhaustive.
+      n8: {"total_sub_threshold_multisets": 72, "sampled": 15, "attempts": 271, "violators": 0, "time_truncated_count": 12}
+      n9: {"total_sub_threshold_multisets": 146, "sampled": 10, "attempts": 230, "violators": 0, "time_truncated_count": 7}
+   e23 (index-lemma statistics): verdict 'RED'; n_sub 2481, n_at 1674
+   forced_closure: 1898 records; mean escape_rate by n: {5: (0.3547, 1032), 6: (0.3994, 669), 7: (0.4154, 152), 8: (0.4321, 45)}
+   r4b_min_caseC: histogram of min_case_C by n: {5: {4: 147, 5: 5, 6: 670, 7: 209, 8: 1}, 6: {6: 647, 7: 14, 9: 8}, 7: {6: 149, 7: 3}, 8: {6: 45}}
+   r4_edge_sink_margin: 1898 records, n {5: 1032, 6: 669, 7: 152, 8: 45}; records with margin_inner < 0 by (path, n): {('', 5): 32, ('', 6): 5}
+## sampled search for a violation of target injectivity (probes/sk_phase0_out/case_b_closure_debt_subset.json)
+   seeds 26 (n_subset 26); terminals summed over the seeds 16908958; summary {"n_exhaustive": 4, "n_unboundable": 22, "n_seeds_with_violators": 0, "n_seeds_with_violators_exhaustive": 0, "verdict": "YELLOW-subset"}
+   seeds with a violation: 0; searches run to completion: 4 of 26
+   state vectors of the seeds (vector: seeds): {(2, 2, 2, 3, 4): 3, (2, 2, 3, 3, 3): 3, (2, 3, 3, 3, 3): 2, (2, 2, 2, 3, 3, 3): 2, (2, 2, 3, 3, 3, 3): 3, (2, 3, 3, 3, 3, 3): 8, (2, 2, 2, 3, 3, 3, 3): 2, (2, 2, 3, 3, 3, 3, 3): 3}
+   seeds on a vector with three binary sites: 7; with fewer: 19; n of the seeds {5: 8, 6: 13, 7: 5}
+## corpus index (corpus_canonical.json)
+   records by class: {'at_clb': 6, 'at_smallN': 4, 'sub': 78, 'sub_n9table7': 9}
+   candidate records at n = 8      : 59; longest ternary run <= 1 on 56; lp_feasible true on 59; Axis C fires on 59
+   candidate records at n = 9      :  9; longest ternary run <= 1 on  2; lp_feasible true on  5; Axis C fires on  9
+   candidate records at n = 5, 6, 7: 19; longest ternary run <= 1 on 16; lp_feasible true on 19; Axis C fires on 19
+   candidate records at all n      : 87; longest ternary run <= 1 on 74; lp_feasible true on 83; Axis C fires on 87
+   candidate records at n = 9 with lp_feasible false: (ms, longest ternary run) = [([2, 3, 2, 3, 2, 3, 3, 3, 4], 3), ([2, 3, 2, 3, 3, 3, 2, 3, 4], 3), ([2, 3, 2, 3, 3, 3, 2, 4, 3], 3), ([2, 3, 2, 3, 3, 3, 3, 2, 4], 4)]
+   candidate multisets at n = 9: {(2, 2, 2, 2, 3, 3, 3, 3, 6): 4, (2, 2, 2, 3, 3, 3, 3, 3, 4): 5}
+   valid system at n = 9: ms [2, 2, 3, 4, 3, 3, 3, 3, 2], longest ternary run 4

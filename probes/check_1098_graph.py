@@ -6,7 +6,7 @@ does the graph have a manageable condensation structure that avoids
 needing Φ_full entirely?
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from collections import defaultdict, deque
 

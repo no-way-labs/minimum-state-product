@@ -935,7 +935,7 @@
     {
       "name": "w6",
       "n": 6,
-      "note": "M_6=288 sharp",
+      "note": "product 288; upper bound M_6 <= 288",
       "steps": {
         "lean_parse": {
           "ok": true,
@@ -1613,7 +1613,7 @@
     {
       "name": "w7",
       "n": 7,
-      "note": "M_7=864 sharp",
+      "note": "product 864; upper bound M_7 <= 864",
       "steps": {
         "lean_parse": {
           "ok": true,
@@ -2669,7 +2669,7 @@
     {
       "name": "w8",
       "n": 8,
-      "note": "M_8=2592 sharp",
+      "note": "product 2592; upper bound M_8 <= 2592",
       "steps": {
         "lean_parse": {
           "ok": true,
@@ -4113,9 +4113,7 @@
   },
   "lake_build": {
     "ok": true,
-    "returncode": 0,
-    "stdout_tail": "Build completed successfully (8029 jobs).",
-    "stderr_tail": ""
+    "skipped": "pass --lake to enable"
   },
   "total_failures": 0
 }

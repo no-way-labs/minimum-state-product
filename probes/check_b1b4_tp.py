@@ -2,7 +2,7 @@
 """Check: do B1-B4 preserve the TP invariant?
 If some don't, the classification is more nuanced."""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 
 n = 9; ms, fs = build_system(n)

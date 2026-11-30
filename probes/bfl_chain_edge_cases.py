@@ -16,7 +16,7 @@ This is the most delicate part of the proof.
 import sys
 from collections import defaultdict
 
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def verify_nesting_property():

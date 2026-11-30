@@ -10,7 +10,7 @@ This avoids needing cphi_bridge entirely — we go directly from
 "CΦ step with boundary change" to "4-component lex drops".
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import T_bot, T_low, T_mid, T_high, T_top
 from collections import defaultdict, deque
 

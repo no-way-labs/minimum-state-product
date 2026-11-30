@@ -274,5 +274,5 @@
 0
 ],
 "cycle_length": 71,
-"provenance": "probes/satlab/seeded_core.py --src jsonl:results/results_core_n8_n9.jsonl:0 --keep 8,0,1,2,3 --newms 2,2,3,4,3,3,3,3,3,2 --offset 9 --bits 10, run from probes/satlab/ (the seed is the n = 9 system of witnesses/witness_n9_p7776.json; result row in probes/satlab/results/results_core_n9_n10.jsonl); kissat 4.0.4; 2026-11-29"
+"provenance": "seeded_core.py --src jsonl:results_core_n8_n9.jsonl:0 --keep 8,0,1,2,3 --newms 2,2,3,4,3,3,3,3,3,2 --offset 9 --bits 10; kissat 4.0.4; 2026-11-29"
 }

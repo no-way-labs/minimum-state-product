@@ -1,0 +1,13 @@
+z3_relaxed.py   z3 4.16.0, python 3.13.2
+   below 96  2,2,2,2,2    SMT setup: n=5 ms=[2, 2, 2, 2, 2] N=32 |f|=40 total_vars=264 | verdict unsat, z3 time 0.03 s, wall 0.2 s
+   below 96  2,2,2,2,3    SMT setup: n=5 ms=[2, 2, 2, 2, 3] N=48 |f|=52 total_vars=388 | verdict unsat, z3 time 0.13 s, wall 0.4 s
+   below 96  2,2,2,2,4    SMT setup: n=5 ms=[2, 2, 2, 2, 4] N=64 |f|=64 total_vars=512 | verdict unsat, z3 time 8.37 s, wall 8.7 s
+   below 96  2,2,2,3,3    SMT setup: n=5 ms=[2, 2, 2, 3, 3] N=72 |f|=68 total_vars=572 | verdict unsat, z3 time 30.82 s, wall 31.2 s
+   below 96  2,2,3,2,3    SMT setup: n=5 ms=[2, 2, 3, 2, 3] N=72 |f|=66 total_vars=570 | verdict unsat, z3 time 3.83 s, wall 4.2 s
+   below 96  2,2,2,2,5    SMT setup: n=5 ms=[2, 2, 2, 2, 5] N=80 |f|=76 total_vars=636 | verdict unsat, z3 time 80.68 s, wall 81.1 s
+   control   2,2,2,3,4    SMT setup: n=5 ms=[2, 2, 2, 3, 4] N=96 |f|=84 total_vars=756 | verdict sat, z3 time 0.34 s, wall 0.9 s | relaxed_verifier: valid=True reason=-
+   n = 6     2,2,2,2,2,2  SMT setup: n=6 ms=[2, 2, 2, 2, 2, 2] N=64 |f|=48 total_vars=560 | verdict unsat, z3 time 0.07 s, wall 0.5 s
+   n = 6     2,2,2,2,2,3  SMT setup: n=6 ms=[2, 2, 2, 2, 2, 3] N=96 |f|=60 total_vars=828 | verdict unsat, z3 time 0.39 s, wall 1.1 s
+   n = 6     2,2,2,2,2,4  SMT setup: n=6 ms=[2, 2, 2, 2, 2, 4] N=128 |f|=72 total_vars=1096 | verdict unsat, z3 time 26.55 s, wall 27.5 s
+   n = 6     2,2,2,2,3,3  SMT setup: n=6 ms=[2, 2, 2, 2, 3, 3] N=144 |f|=76 total_vars=1228 | verdict unsat, z3 time 28.97 s, wall 30.0 s
+   sum of the z3 times on the six classes below 96: 123.9 s

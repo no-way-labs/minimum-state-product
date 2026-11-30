@@ -5,7 +5,7 @@ Uses the correct self-stabilizing model from verifier.py.
 Tests rotation-based approach (Approach C) on real good cycles.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 from itertools import product as iprod
 

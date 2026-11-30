@@ -28,7 +28,7 @@ Actually, a cleaner approach: use the VERIFIER to check if any valid system
 with ms=[2,3,2,3,2] has a good cycle with this mover word.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from verifier import all_configs, privileged_set, apply_move, verify_system
 import itertools
 

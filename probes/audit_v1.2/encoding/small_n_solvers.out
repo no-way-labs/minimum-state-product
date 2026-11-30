@@ -1,0 +1,43 @@
+small_n_solvers.py   kissat 4.0.4, cadical 3.1.0, python 3.15.0
+
+1. probes/satlab/verify_small_n_lower_bounds.py, unchanged
+   | n=4  2,2,2,2      product 16 < 24  rank bits 4 (complete)  vars  388  clauses  1113  UNSATISFIABLE  0.0 s
+   | n=5  2,2,2,2,2    product 32 < 96  rank bits 5 (complete)  vars 1052  clauses  3280  UNSATISFIABLE  0.0 s
+   | n=5  2,2,2,2,3    product 48 < 96  rank bits 6 (complete)  vars 2150  clauses  6655  UNSATISFIABLE  0.2 s
+   | n=5  2,2,2,2,4    product 64 < 96  rank bits 6 (complete)  vars 3261  clauses 10269  UNSATISFIABLE  1.5 s
+   | n=5  2,2,2,3,3    product 72 < 96  rank bits 7 (complete)  vars 4234  clauses 13032  UNSATISFIABLE  2.6 s
+   | n=5  2,2,3,2,3    product 72 < 96  rank bits 7 (complete)  vars 4218  clauses 13004  UNSATISFIABLE  0.8 s
+   | n=5  2,2,2,2,5    product 80 < 96  rank bits 7 (complete)  vars 5284  clauses 16495  UNSATISFIABLE  87.3 s
+   | All 7 vectors are UNSATISFIABLE. M_4 >= 24 and M_5 >= 96.
+   exit status 0
+
+2. the same CNF files with kissat and with cadical (root 0, full rank width)
+   lower bound 2,2,2,2    product 16 rank bits 4 vars 388 clauses 1113 sha256 a91d5f20d5c58244b795f4c65283c3ba9c8a763bc13bc4a61e380065c9c4b3e5
+        kissat  UNSATISFIABLE  0.0 s
+        cadical UNSATISFIABLE  0.0 s
+   lower bound 2,2,2,2,2  product 32 rank bits 5 vars 1052 clauses 3280 sha256 a3adecb2f22a2784661850f8b76c8e71cf621fc026eef81e50418166fb52cf3d
+        kissat  UNSATISFIABLE  0.1 s
+        cadical UNSATISFIABLE  0.1 s
+   lower bound 2,2,2,2,3  product 48 rank bits 6 vars 2150 clauses 6655 sha256 dc9e476fa9a84b105905c06d7a1a82ad016a4d6b087da2cc4fddd6b9bb704ded
+        kissat  UNSATISFIABLE  0.2 s
+        cadical UNSATISFIABLE  0.1 s
+   lower bound 2,2,2,2,4  product 64 rank bits 6 vars 3261 clauses 10269 sha256 bd334bd8452f16660ef25f6b7b104347a519010fa158ab58572e26b5d4dd1c16
+        kissat  UNSATISFIABLE  1.7 s
+        cadical UNSATISFIABLE  1.6 s
+   lower bound 2,2,2,3,3  product 72 rank bits 7 vars 4234 clauses 13032 sha256 0b7cb42f45edeca39946e604d966ffb3694d576ce8f9eab70b48e5ea63f120ae
+        kissat  UNSATISFIABLE  2.9 s
+        cadical UNSATISFIABLE  3.1 s
+   lower bound 2,2,3,2,3  product 72 rank bits 7 vars 4218 clauses 13004 sha256 547a71ecd46b7cd4b43e66dfed14a78562d1cc3f666d0c42cec09129cfe630f3
+        kissat  UNSATISFIABLE  1.0 s
+        cadical UNSATISFIABLE  0.9 s
+   lower bound 2,2,2,2,5  product 80 rank bits 7 vars 5284 clauses 16495 sha256 766063087ea8508f840bd394c152810dd319aeafb7862b6c1f4f61deeaf10ecd
+        kissat  UNSATISFIABLE  84.6 s
+        cadical UNSATISFIABLE  127.8 s
+
+3. controls
+   control     2,2,2,3    product 24 rank bits 5 vars 824 clauses 2398 sha256 56490c386b4af23c2e2ff65e0acd2daaaae4821fc8092de50408ffbfed98cae7
+        kissat  SATISFIABLE  0.0 s  verify=True classify connected=True cycle length 16
+        cadical SATISFIABLE  0.0 s  verify=True classify connected=True cycle length 18
+   control     2,2,2,3,4  product 96 rank bits 7 vars 6336 clauses 19763 sha256 ab79582b09267efa7804075caae5f24dfa55f775653aa42b19d7c0bd6893b87b
+        kissat  SATISFIABLE  0.8 s  verify=True classify connected=True cycle length 18
+        cadical SATISFIABLE  0.5 s  verify=True classify connected=True cycle length 21

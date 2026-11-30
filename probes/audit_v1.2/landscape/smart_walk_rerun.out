@@ -1,0 +1,25 @@
+# Last lines of the standard output of
+#     python3 probes/probe_sk_smart_walk_2026-04-20.py
+# run from the repository root on 2026-11-29 (2 minutes).  The number of
+# records (1891 here) depends on a time limit of the cycle enumeration and
+# varies between runs.  S1..S5 are the five deterministic walk rules of the
+# probe; "ALL FAIL" counts the records on which none of them closes a cycle.
+
+  n=8  records=44
+    S1:  cycled=37/44  (84.1%)
+    S2:  cycled=37/44  (84.1%)
+    S3:  cycled=37/44  (84.1%)
+    S4:  cycled=39/44  (88.6%)
+    S5:  cycled=29/44  (65.9%)
+    ANY RULE works: 44/44  (100.0%)
+    ALL FAIL:       0/44
+
+========================================================================
+  S1: 1194/1891 passed  (63.14%)
+  S2: 1281/1891 passed  (67.74%)
+  S3: 1281/1891 passed  (67.74%)
+  S4: 1322/1891 passed  (69.91%)
+  S5: 1191/1891 passed  (62.98%)
+
+  ANY OF S1..S5 works: 1398/1891  (73.93%)
+========================================================================

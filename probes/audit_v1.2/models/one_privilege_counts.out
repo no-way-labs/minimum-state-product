@@ -1,0 +1,41 @@
+A. stored systems (witnesses/)
+witness_n3_p8.json           n= 3 configs=     8 one_privilege=    8 good=   6 valid=True
+witness_n4_p24.json          n= 4 configs=    24 one_privilege=   16 good=  16 valid=True
+witness_n5_p96.json          n= 5 configs=    96 one_privilege=   25 good=  18 valid=True
+witness_n6_p288.json         n= 6 configs=   288 one_privilege=   58 good=  35 valid=True
+witness_n7_p864.json         n= 7 configs=   864 one_privilege=   93 good=  52 valid=True
+witness_n8_p2592.json        n= 8 configs=  2592 one_privilege=  110 good=  55 valid=True
+witness_n9_p7776.json        n= 9 configs=  7776 one_privilege=  263 good=  64 valid=True
+witness_n10_p23328.json      n=10 configs= 23328 one_privilege=  527 good=  71 valid=True
+strip_clb_n10.json           n=10 configs= 26244 one_privilege=  150 good=  28 valid=True
+strip_clb_n5.json            n= 5 configs=   108 one_privilege=   29 good=  13 valid=True
+strip_clb_n6.json            n= 6 configs=   324 one_privilege=   44 good=  16 valid=True
+strip_clb_n7.json            n= 7 configs=   972 one_privilege=   66 good=  19 valid=True
+strip_clb_n8.json            n= 8 configs=  2916 one_privilege=   91 good=  22 valid=True
+strip_clb_n9.json            n= 9 configs=  8748 one_privilege=  119 good=  25 valid=True
+strip_cup2_n10.json          n=10 configs= 26244 one_privilege=   95 good=  28 valid=True
+strip_cup2_n4.json           n= 4 configs=    36 one_privilege=   17 good=  10 valid=True
+strip_cup2_n5.json           n= 5 configs=   108 one_privilege=   26 good=  13 valid=True
+strip_cup2_n6.json           n= 6 configs=   324 one_privilege=   37 good=  16 valid=True
+strip_cup2_n7.json           n= 7 configs=   972 one_privilege=   50 good=  19 valid=True
+strip_cup2_n8.json           n= 8 configs=  2916 one_privilege=   64 good=  22 valid=True
+strip_cup2_n9.json           n= 9 configs=  8748 one_privilege=   79 good=  25 valid=True
+
+B. Dijkstra's K-state solution
+K-state n=3 K=2              n= 3 configs=     8 one_privilege=    6 good=   6 valid=True
+K-state n=4 K=3              n= 4 configs=    81 one_privilege=   21 good=  12 valid=True
+K-state n=5 K=4              n= 5 configs=  1024 one_privilege=   52 good=  20 valid=True
+K-state n=3 K=3              n= 3 configs=    27 one_privilege=   15 good=   9 valid=True
+K-state n=4 K=4              n= 4 configs=   256 one_privilege=   40 good=  16 valid=True
+K-state n=5 K=5              n= 5 configs=  3125 one_privilege=   85 good=  25 valid=True
+
+C. Dijkstra's three-state solution
+three-state n=3              n= 3 configs=    27 one_privilege=   24 good=  12 valid=True
+three-state n=4              n= 4 configs=    81 one_privilege=   36 good=  18 valid=True
+three-state n=5              n= 5 configs=   243 one_privilege=   48 good=  24 valid=True
+three-state n=6              n= 6 configs=   729 one_privilege=   60 good=  30 valid=True
+three-state n=7              n= 7 configs=  2187 one_privilege=   72 good=  36 valid=True
+three-state n=8              n= 8 configs=  6561 one_privilege=   84 good=  42 valid=True
+
+all systems valid on properties (1) to (6): True
+exit status: 0

@@ -9,10 +9,10 @@ import sys
 from collections import defaultdict
 
 
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
-CLAUDE_DIR = os.path.join(REPO_ROOT, "paper2_dev_010", "claude")
-if CLAUDE_DIR not in sys.path:
-    sys.path.insert(0, CLAUDE_DIR)
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+PROBES_DIR = os.path.join(REPO_ROOT, "probes")
+if PROBES_DIR not in sys.path:
+    sys.path.insert(0, PROBES_DIR)
 
 
 def canonical_baf_word(n: int) -> list[int]:

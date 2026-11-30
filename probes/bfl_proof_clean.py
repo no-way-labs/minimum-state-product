@@ -26,7 +26,7 @@ import sys
 from collections import defaultdict
 import random
 
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def print_proof():

@@ -1,0 +1,163 @@
+structure LeanMn.RingSpec : Type
+number of parameters: 0
+fields:
+  LeanMn.RingSpec.n : ℕ
+  LeanMn.RingSpec.n_ge_4 : 4 ≤ self.n
+  LeanMn.RingSpec.m : Fin self.n → ℕ
+  LeanMn.RingSpec.m_pos : ∀ (i : Fin self.n), 2 ≤ self.m i
+constructor:
+  LeanMn.RingSpec.mk (n : ℕ) (n_ge_4 : 4 ≤ n) (m : Fin n → ℕ) (m_pos : ∀ (i : Fin n), 2 ≤ m i) : LeanMn.RingSpec
+structure LeanMn.System : Type
+number of parameters: 0
+fields:
+  LeanMn.System.rs : LeanMn.RingSpec
+  LeanMn.System.f : LeanMn.TransFn self.rs
+constructor:
+  LeanMn.System.mk (rs : LeanMn.RingSpec) (f : LeanMn.TransFn rs) : LeanMn.System
+structure LeanMn.GoodCycle (sys : LeanMn.System) : Type
+number of parameters: 1
+fields:
+  LeanMn.GoodCycle.configs : List (LeanMn.Config sys.rs)
+  LeanMn.GoodCycle.nonempty : self.configs ≠ []
+  LeanMn.GoodCycle.unique_privileged : ∀ c ∈ self.configs, ∃! i, LeanMn.privileged sys c i
+  LeanMn.GoodCycle.closed : ∀ (k : Fin self.configs.length),
+      ∃ i,
+        LeanMn.privileged sys (self.configs.get k) i ∧
+          self.configs.get (LeanMn.nextIndex self.configs k) = LeanMn.move sys (self.configs.get k) i
+  LeanMn.GoodCycle.distinct : ∀ (j₁ j₂ : Fin self.configs.length), self.configs.get j₁ = self.configs.get j₂ → j₁ = j₂
+  LeanMn.GoodCycle.fair : ∀ (i : Fin sys.rs.n),
+      ∃ k j,
+        LeanMn.privileged sys (self.configs.get k) j ∧
+          self.configs.get (LeanMn.nextIndex self.configs k) = LeanMn.move sys (self.configs.get k) j ∧ j = i
+constructor:
+  LeanMn.GoodCycle.mk {sys : LeanMn.System} (configs : List (LeanMn.Config sys.rs)) (nonempty : configs ≠ [])
+    (unique_privileged : ∀ c ∈ configs, ∃! i, LeanMn.privileged sys c i)
+    (closed :
+      ∀ (k : Fin configs.length),
+        ∃ i,
+          LeanMn.privileged sys (configs.get k) i ∧
+            configs.get (LeanMn.nextIndex configs k) = LeanMn.move sys (configs.get k) i)
+    (distinct : ∀ (j₁ j₂ : Fin configs.length), configs.get j₁ = configs.get j₂ → j₁ = j₂)
+    (fair :
+      ∀ (i : Fin sys.rs.n),
+        ∃ k j,
+          LeanMn.privileged sys (configs.get k) j ∧
+            configs.get (LeanMn.nextIndex configs k) = LeanMn.move sys (configs.get k) j ∧ j = i) :
+    LeanMn.GoodCycle sys
+def LeanMn.badStep : (sys : LeanMn.System) →
+  LeanMn.GoodCycle sys → LeanMn.Config sys.rs → LeanMn.Config sys.rs → Prop :=
+fun sys gc c' c => c ∉ gc.configs ∧ c' ∉ gc.configs ∧ LeanMn.step sys c c'
+def LeanMn.converges : (sys : LeanMn.System) → LeanMn.GoodCycle sys → Prop :=
+fun sys gc => WellFounded (LeanMn.badStep sys gc)
+def LeanMn.valid : LeanMn.System → Prop :=
+fun sys => ∃ gc, LeanMn.converges sys gc
+LeanMn.M_4_upper : ∃ sys, LeanMn.valid sys ∧ sys.rs.n = 4 ∧ LeanMn.stateProduct sys.rs = 24
+LeanMn.M_4_lower : ∀ (sys : LeanMn.System), sys.rs.n = 4 → LeanMn.stateProduct sys.rs < 24 → ¬LeanMn.valid sys
+LeanMn.M_4_eq_24 : (∃ sys, LeanMn.valid sys ∧ sys.rs.n = 4 ∧ LeanMn.stateProduct sys.rs = 24) ∧
+  ∀ (sys : LeanMn.System), sys.rs.n = 4 → LeanMn.stateProduct sys.rs < 24 → ¬LeanMn.valid sys
+LeanMn.upper_bound_small : ∀ (n : ℕ),
+  5 ≤ n → n ≤ 8 → ∃ sys, LeanMn.valid sys ∧ LeanMn.stateProduct sys.rs = 32 * 3 ^ (n - 4)
+LeanMn.upper_bound_cert : ∀ (n : ℕ),
+  4 ≤ n → n ≤ 10 → ∃ sys, LeanMn.valid sys ∧ LeanMn.stateProduct sys.rs = 4 * 3 ^ (n - 2)
+@LeanMn.SK.not_converges_of_SK_nonempty : ∀ {sys : LeanMn.System} (gc : LeanMn.GoodCycle sys),
+  (LeanMn.SK.SK gc).Nonempty → ¬LeanMn.converges sys gc
+'LeanMn.M_4_upper' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'LeanMn.M_4_lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'LeanMn.M_4_eq_24' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'LeanMn.upper_bound_small' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'LeanMn.upper_bound_cert' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'LeanMn.SK.not_converges_of_SK_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2, 2, 2, 3]
+[2, 2, 2, 3, 4]
+[2, 2, 2, 4, 3, 3]
+[3, 2, 2, 2, 3, 4, 3]
+[2, 2, 3, 4, 3, 3, 2, 3]
+(16, 18, 35, 52, 55)
+LeanMn.M_4_lower: 4 declarations closed by native_decide:
+LeanMn.dec_enc._proof_1_1
+LeanMn.encCfg_flipCfg._proof_1_1
+LeanMn.enc_dec._proof_1_1
+LeanMn.hasExplicitBadCycle_of_wordFromChoiceFun4_len15_count4._proof_1_1
+LeanMn.M_4_upper: 5 declarations closed by native_decide:
+LeanMn.w4optBadRank_decreases._proof_1_1
+LeanMn.w4optGoodCycle_closed._proof_1_1
+LeanMn.w4optGoodCycle_distinct._proof_1_1
+LeanMn.w4optGoodCycle_fair._proof_1_1
+LeanMn.w4optGoodCycle_unique_privileged_aux._proof_1_1
+LeanMn.upper_bound_small: 20 declarations closed by native_decide:
+LeanMn.w5BadRank_decreases_from._proof_1_1
+LeanMn.w5GoodCycle_closed._proof_1_1
+LeanMn.w5GoodCycle_distinct._proof_1_1
+LeanMn.w5GoodCycle_fair._proof_1_1
+LeanMn.w5GoodCycle_unique_privileged_aux._proof_1_1
+LeanMn.w6BadRank_decreases_from._proof_1_1
+LeanMn.w6GoodCycle_closed._proof_1_1
+LeanMn.w6GoodCycle_distinct._proof_1_1
+LeanMn.w6GoodCycle_fair._proof_1_1
+LeanMn.w6GoodCycle_unique_privileged_aux._proof_1_1
+LeanMn.w7BadRank_decreases_from._proof_1_1
+LeanMn.w7GoodCycle_closed._proof_1_1
+LeanMn.w7GoodCycle_distinct._proof_1_1
+LeanMn.w7GoodCycle_fair._proof_1_1
+LeanMn.w7GoodCycle_unique_privileged_aux._proof_1_1
+LeanMn.w8BadRank_decreases_from._proof_1_1
+LeanMn.w8GoodCycle_closed._proof_1_1
+LeanMn.w8GoodCycle_distinct._proof_1_1
+LeanMn.w8GoodCycle_fair._proof_1_1
+LeanMn.w8GoodCycle_unique_privileged_aux._proof_1_1
+LeanMn.upper_bound_cert: 46 declarations closed by native_decide:
+LeanMn.cup2BadRank10_decreases_from._proof_1_1
+LeanMn.cup2BadRank4_decreases_from._proof_1_1
+LeanMn.cup2BadRank5_decreases_from._proof_1_1
+LeanMn.cup2BadRank6_decreases_from._proof_1_1
+LeanMn.cup2BadRank7_decreases_from._proof_1_1
+LeanMn.cup2BadRank8_decreases_from._proof_1_1
+LeanMn.cup2BadRank9_decreases_from._proof_1_1
+LeanMn.lookup_bot_000._proof_1_1
+LeanMn.lookup_bot_010._proof_1_1
+LeanMn.lookup_bot_011._proof_1_1
+LeanMn.lookup_bot_100._proof_1_1
+LeanMn.lookup_bot_102._proof_1_1
+LeanMn.lookup_bot_111._proof_1_1
+LeanMn.lookup_bot_112._proof_1_1
+LeanMn.lookup_high_000._proof_1_1
+LeanMn.lookup_high_001._proof_1_1
+LeanMn.lookup_high_021._proof_1_1
+LeanMn.lookup_high_100._proof_1_1
+LeanMn.lookup_high_110._proof_1_1
+LeanMn.lookup_high_111._proof_1_1
+LeanMn.lookup_high_121._proof_1_1
+LeanMn.lookup_high_221._proof_1_1
+LeanMn.lookup_low_000._proof_1_1
+LeanMn.lookup_low_002._proof_1_1
+LeanMn.lookup_low_022._proof_1_1
+LeanMn.lookup_low_100._proof_1_1
+LeanMn.lookup_low_110._proof_1_1
+LeanMn.lookup_low_111._proof_1_1
+LeanMn.lookup_low_112._proof_1_1
+LeanMn.lookup_low_122._proof_1_1
+LeanMn.lookup_mid_000._proof_1_1
+LeanMn.lookup_mid_002._proof_1_1
+LeanMn.lookup_mid_022._proof_1_1
+LeanMn.lookup_mid_100._proof_1_1
+LeanMn.lookup_mid_110._proof_1_1
+LeanMn.lookup_mid_111._proof_1_1
+LeanMn.lookup_mid_112._proof_1_1
+LeanMn.lookup_mid_122._proof_1_1
+LeanMn.lookup_mid_222._proof_1_1
+LeanMn.lookup_top_000._proof_1_1
+LeanMn.lookup_top_001._proof_1_1
+LeanMn.lookup_top_010._proof_1_1
+LeanMn.lookup_top_101._proof_1_1
+LeanMn.lookup_top_111._proof_1_1
+LeanMn.lookup_top_210._proof_1_1
+LeanMn.lookup_top_211._proof_1_1
+exit status: 0

@@ -23,7 +23,7 @@ import sys
 import random
 from collections import defaultdict
 
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def verify_lean_sorry_context():

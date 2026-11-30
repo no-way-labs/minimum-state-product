@@ -4,7 +4,7 @@ Check if the 494-edge DAG rank decreases on ALL 617 edges (including the 123 alw
 If so, we can just use the 494-edge rank as a drop-in replacement.
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from collections import defaultdict, deque
 

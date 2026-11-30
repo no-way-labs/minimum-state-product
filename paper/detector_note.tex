@@ -1,0 +1,2541 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% Explicit glyph-to-Unicode map so every renderer resolves lowercase u
+% etc.\ via Unicode and not only via the subsetted glyph index.  Safe
+% under pdflatex; ignored by lualatex / xelatex.
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+\setlength{\belowcaptionskip}{6pt}
+\setlength{\LTcapwidth}{\textwidth}
+\crefname{conjecture}{conjecture}{conjectures}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{section}{\S}{\S\S}
+\Crefname{section}{\S}{\S\S}
+\crefname{subsection}{\S}{\S\S}
+\Crefname{subsection}{\S}{\S\S}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Mn}{M_n}
+\newcommand{\Bn}{B_n}
+\newcommand{\NGset}{\mathrm{NG}}
+\newcommand{\SK}{\mathrm{SK}}
+\newcommand{\detOf}{\mathrm{detOf}}
+\newcommand{\peelTube}{\mathrm{peelTube}}
+\newcommand{\valid}{\mathrm{valid}}
+\newcommand{\Config}{\mathrm{Config}}
+\newcommand{\stateProduct}{\mathrm{stateProduct}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\emergencystretch=3em
+
+% Numbers of the main paper (paper/main.tex) that this note cites.  Each line gives a label of
+% main.tex and the number that main.pdf prints for it; after a change of main.tex, compare the
+% lines with main.aux and correct them.
+\newcommand{\mainlabel}[2]{\expandafter\gdef\csname mainnum@#1\endcsname{#2}}
+\newcommand{\mainnum}[1]{\csname mainnum@#1\endcsname}
+\mainlabel{app:exhaust-artifact}{B.12}
+\mainlabel{app:lean}{A}
+\mainlabel{app:manifest}{F}
+\mainlabel{app:new-witnesses}{E}
+\mainlabel{app:new-witnesses-verify}{E.2}
+\mainlabel{app:sat-encoding-graph}{C.1}
+\mainlabel{conj:lb-allN}{8}
+\mainlabel{conj:ub-allN}{7}
+\mainlabel{prop:graph-criterion}{26}
+\mainlabel{sec:lower-arg}{5.6}
+\mainlabel{sec:prelim}{2}
+\mainlabel{sec:prelim-Mn}{2.5}
+\mainlabel{sec:upper-clb}{4.3}
+\mainlabel{sec:upper-cup2}{4.4}
+\mainlabel{sec:upper-small}{4.2}
+\mainlabel{tab:coverage-summary}{11}
+\mainlabel{tab:n9-7776}{9}
+\mainlabel{tab:new-witnesses}{12}
+\mainlabel{thm:exact-values}{4}
+\mainlabel{thm:non-extension}{5}
+
+\title{Circulation and Sink-Kernel Detectors on Dijkstra's Token Ring,\\
+       and a Catalog of Failed Approaches: A Companion Note}
+
+\author{Keston Aquino-Michaels\\
+        \emph{No Way Labs}}
+
+\date{Companion note to version~1.2 of the main paper, \today}
+
+\begin{document}
+
+\maketitle
+
+\noindent
+This note is a companion to the paper ``Minimum State Products on
+Dijkstra's Token Ring: Exact Values for $n \le 6$ and the Bounds
+$24^{n/4} \le \Mn \le 32 \cdot 3^{n-4}$ for $5 \le n \le 10$'', the file
+\nolinkurl{paper/main.pdf} of the repository, which we cite as the
+main paper.  It holds the two sections on the circulation and
+sink-kernel detectors and on a catalog of analytical approaches that
+failed, their two appendices and the open questions on them, which
+versions~1.0 and~1.1 of the main paper contained and which version~1.2 moved
+here.  The content has the following status: it consists of
+computational observations on single candidate cycles and of
+conjectures, and four statements are proved in the note, namely
+\cref{lem:lift-projection}, \cref{prop:hoffman}, the monotonicity of
+the sink kernel (\cref{sec:detector-axis-c}) and, by a finite
+computation, \cref{conj:tsided}, which refutes a conjecture of
+version~1.1; five of the cycles behind it also refute, as a statement
+on all candidate good cycles, a second conjecture of version~1.1, on a
+restricted class of cycles (\cref{app:lndsc-topo}, item~5).  No result of the main paper uses a statement of this
+note, and no statement of this note gives a bound on $\Mn$.  The
+results of the main paper are cited by the numbers that they have in
+that file.
+
+% =====================================================================
+\section{Setting}\label{sec:setting}
+% =====================================================================
+
+This section restates the ring model and the definitions of the main
+paper that the note uses (\S~\mainnum{sec:prelim} of the main paper), and it defines the
+records and the objects on which the detectors operate.
+
+\subsection{The ring model}\label{sec:setting-ring}
+
+A \emph{ring} consists of $n \ge 3$ processors $P_0, \ldots, P_{n-1}$
+with a \emph{state vector} $\mathbf{m} = (m_0, \ldots, m_{n-1})$ of
+state counts, each $m_i \ge 2$, and a \emph{rule family}
+$f = (f_0, \ldots, f_{n-1})$ of local transition functions
+\[
+   f_i : \mathrm{Fin}(m_{i-1}) \times \mathrm{Fin}(m_i) \times \mathrm{Fin}(m_{i+1}) \to \mathrm{Fin}(m_i),
+   \qquad i \in \{0, \ldots, n-1\},
+\]
+with indices modulo $n$; here $\mathrm{Fin}(m) = \{0, \ldots, m-1\}$.
+The pair $(\mathbf{m}, f)$ is a \emph{system}, and its \emph{state
+product} is $\prod_i m_i$.  A \emph{configuration} is a tuple
+$c = (c_0, \ldots, c_{n-1}) \in \Config(\mathbf{m}) := \prod_i \mathrm{Fin}(m_i)$.
+Processor $P_i$ is \emph{privileged} at $c$ when
+$f_i(c_{i-1}, c_i, c_{i+1}) \ne c_i$.  A \emph{move} from $c$ at a
+privileged $P_i$ replaces $c_i$ by $f_i(c_{i-1}, c_i, c_{i+1})$ and
+leaves the other coordinates unchanged.  Under the \emph{central
+daemon}, each step is a move at one privileged processor, and any
+privileged processor may be the one that
+moves~\cite[p.~643]{Dijkstra1974}.  The central daemon is the daemon
+of every statement of this note.
+
+\subsection{The six validity properties}\label{sec:setting-five}
+
+Let $(\mathbf{m}, f)$ be a system and let $G$ be a set of
+configurations.  The configurations of $G$ are called \emph{good} and
+the other configurations \emph{bad}, and the six properties of $G$
+are the following.
+\begin{enumerate}[leftmargin=*,label=(\arabic*)]
+\item Liveness: in every configuration at least one processor is
+privileged.
+\item Mutual exclusion: in every good configuration exactly one
+processor is privileged.
+\item Closure: the move from a good configuration leads to a good
+configuration.
+\item Convergence: no sequence of moves leads from a bad configuration
+back to itself.  When (1), (2) and (3) hold, this is equivalent to the
+statement that every execution reaches a good configuration in
+finitely many steps (appendix~\mainnum{app:sat-encoding-graph} of the main paper).
+\item Fairness: every cycle of moves through good configurations
+contains a move of every processor.
+\item Connectedness: for any two good configurations $g$ and $h$,
+some sequence of moves leads from $g$ to $h$.  When (2) and (3) hold
+and $G$ is not empty, this is equivalent to the statement that the good configurations form
+a single directed cycle under the move from each of them.
+\end{enumerate}
+A system is \emph{valid} when some set $G$ of configurations satisfies
+(1) to (6).  By proposition~\mainnum{prop:graph-criterion} of the main paper this set is unique: it is
+the vertex set of the only directed cycle of the configuration graph
+of the system, which we refer to as the \emph{good cycle}.  A state
+vector \emph{carries} a valid system when some rule family on it is
+valid.
+
+\subsection{Results of the main paper that the note cites}\label{sec:setting-results}
+
+For $n \ge 3$ the main paper writes $\Mn$ for the minimum of the state
+product over the valid systems on $n$ processors
+(\S~\mainnum{sec:prelim-Mn} of the main paper).  It determines $M_3 = 8$, $M_4 = 24$,
+$M_5 = 96$ and $M_6 = 288$ (theorem~\mainnum{thm:exact-values} of the main paper), and it gives
+valid systems with product $32 \cdot 3^{n-4}$ for $5 \le n \le 10$, so
+that $\Mn \le 32 \cdot 3^{n-4}$ for these $n$
+(theorem~\mainnum{thm:non-extension} of the main paper).  It conjectures that a valid system with
+this product exists for every $n \ge 5$ (Conjecture~\mainnum{conj:ub-allN} of the main paper) and that
+every valid system on $n \ge 5$ processors has
+$\prod_i m_i \ge 32 \cdot 3^{n-4}$ (Conjecture~\mainnum{conj:lb-allN} of the main paper).  The systems
+of theorem~\mainnum{thm:non-extension} of the main paper are its absorber systems
+(\S~\mainnum{sec:upper-small} of the main paper), and this note refers to those with
+$n \le 8$ as the small-$n$ absorbers.  The ternary-strip systems are
+the systems on $(2, 3, \ldots, 3, 2)$ with product $4 \cdot 3^{n-2}$,
+with the two rule tables CLB and CUP-2
+(\S\S~\mainnum{sec:upper-clb} and~\mainnum{sec:upper-cup2} of the main paper).
+
+\subsection{Two distinct length quantities}\label{sec:prelim-lengths}
+
+We distinguish two measures of the length of the good cycle of a valid
+system.
+
+\begin{definition}\label{def:lengths}
+The \emph{good-configuration count} $L$ is the number of distinct
+configurations on the good cycle.  The \emph{mover-pattern period}
+$T_\mu$ is the period of the cyclic sequence of firing processor
+indices around the good cycle.
+\end{definition}
+
+\subsection{Sub-threshold terminology}\label{sec:prelim-subthreshold}
+
+The records of the detector corpus of \cref{sec:detector} are
+classified by a reference product at each $n$, and its counts are reported in the
+terms defined here.
+
+\begin{definition}\label{def:Bn}
+For $n \ge 5$ define the \emph{reference product}
+\[
+   \Bn \,:=\, \begin{cases}
+       32 \cdot 3^{\,n-4} & \text{if } 5 \le n \le 8 \quad (\text{the absorber product}),\\[2pt]
+       4 \cdot 3^{\,n-2}  & \text{if } n \ge 9      \quad (\text{the ternary-strip product}).
+   \end{cases}
+\]
+\end{definition}
+
+\begin{definition}\label{def:record}
+A \emph{detector record} is a pair $(\mathbf{m}, gc)$ where
+$\mathbf{m}$ is a state-count vector and $gc$ is a \emph{candidate
+good cycle} on $\mathbf{m}$: a closed sequence of distinct
+configurations in which consecutive configurations differ in one
+coordinate, every processor is that coordinate at some step, and the
+determined dictionary $\detOf(gc)$ of \cref{sec:prelim-objects}
+assigns one value to each context.  For \emph{valid-system records}, $gc$ is the good cycle of
+a verified valid system; for \emph{candidate records} no valid
+extension is assumed.
+\end{definition}
+
+\begin{definition}\label{def:thresholds}
+A detector record $(\mathbf{m}, gc)$ is
+\begin{itemize}[leftmargin=*]
+\item \emph{sub-threshold} if $\prod_i m_i < \Bn$;
+\item a \emph{$\Bn$-threshold witness} if it is a valid-system record with $\prod_i m_i = \Bn$ (its product is known to equal $\Mn$ only at $n = 5$ and $n = 6$);
+\item a \emph{valid super-threshold witness} if it is a valid-system record with $\prod_i m_i > \Bn$.
+\end{itemize}
+\end{definition}
+
+\begin{remark}[Relation of $\Bn$ to $\Mn$]\label{rem:Bn-reference}
+The reference product $\Bn$ is an established value of $\Mn$ only at
+$n = 5$ and $n = 6$, where $B_5 = M_5 = 96$ and $B_6 = M_6 = 288$,
+both proved with computation (theorem~\mainnum{thm:exact-values} of the main paper).  For
+$n \in \{7, 8\}$ it is the smallest upper bound of the main paper on $\Mn$
+(theorem~\mainnum{thm:non-extension} of the main paper), and no matching lower bound is
+established.  It is not $\Mn$ for $n \ge 9$ and is not conjectured
+to be: theorem~\mainnum{thm:non-extension} of the main paper gives
+$\Mn \le 32 \cdot 3^{n-4} < \Bn$ for $n \in \{9, 10\}$, and
+Conjecture~\mainnum{conj:ub-allN} of the main paper asserts the same inequality for every
+$n \ge 11$.  At every $n \ge 7$ a sub-threshold record is
+therefore a candidate cycle on a state vector whose product is
+below a reference product, and the term implies nothing about
+whether the multiset of that vector admits a valid system; at
+$n \in \{9, 10\}$ the good cycles of the systems of
+theorem~\mainnum{thm:non-extension} of the main paper are themselves valid-system records with
+product below $\Bn$.
+\end{remark}
+
+\subsection{Structural objects of a candidate good cycle}\label{sec:prelim-objects}
+
+The detectors of \cref{sec:detector} and the catalog of
+\cref{sec:landscape} use several objects derived from a candidate good
+cycle.  Their definitions are summarized here; the full Lean
+definitions are in the source repository under
+\texttt{LeanMn/LowerBound/}, and the lower-bound history memo listed
+in \cref{app:manifest} has a glossary.
+
+\begin{itemize}[leftmargin=*]
+\item Given a candidate good cycle $gc = [c_0, \ldots, c_{L-1}]$, the
+\emph{determined dictionary} $\detOf(gc)$ is the partial rule table read
+off the cycle: for each context $(i, l, s, r)$ realized at some step
+$k$, $\detOf(gc)$ records $c_{k+1}(i)$.  \emph{Stay-entries} (where $c_{k+1}(i) = c_k(i)$)
+and \emph{move-entries} (where they differ) are tracked separately.
+\item The set $\NGset(gc)$ of \emph{non-good configurations} consists
+of the configurations that do not appear on $gc$.
+\item The \emph{Hamming-1 tube} $T_{N_1}(gc)$ is the set of
+configurations at Hamming distance exactly $1$ from some
+$c_k$ that do not lie on $gc$ and are \emph{value-consistent} with $gc$
+(every coordinate value appears at the corresponding position somewhere on $gc$).
+\item The \emph{forced graph} on a set $S \subseteq \NGset(gc)$ has edges
+$c \to c'$ whenever $c$ has a forced successor $c' \in S$ under
+$\detOf(gc)$ (\cref{sec:detector-graph} defines contexts and forced successors).
+\item The \emph{sink kernel} $\SK(gc)$ is the fixed point of iteratively
+removing sinks (vertices with no out-edge) from the forced graph on
+$\NGset(gc)$.
+\item The \emph{lifted-defect graph} on $gc$ has vertex set
+$V_{\mathrm{lift}}(gc) = \{(k, q, a) : a \ne c_k(q),\ c_k[q := a] \in T_{N_1}(gc)\}$,
+in which $c_k[q := a]$ does not lie on $gc$, and the typed edges of
+\cref{def:lifted}.
+\end{itemize}
+
+% =====================================================================
+\section{The circulation and sink-kernel detectors}\label{sec:detector}
+% =====================================================================
+
+We use two detectors, each of which takes a detector record
+$(\mathbf{m}, gc)$ (\cref{def:record}) together with a rule dictionary
+$\delta$ and returns a verdict on the cycle $gc$; the dictionary is
+$\detOf(gc)$ on a candidate record and the full rule table of the
+system on a valid-system record.  The \emph{circulation detector},
+which we refer to as C1, solves a linear program on the lifted-defect
+graph of $(gc, \delta)$ (\cref{sec:detector-graph,sec:detector-lp}),
+and its verdict is LP-feasible or LP-infeasible.  The
+\emph{sink-kernel detector}, which we refer to as Axis~C, computes the
+sink kernel of the forced-NG digraph, the digraph of forced moves on
+the configurations outside $gc$ (\cref{sec:detector-axis-c}); it
+\emph{fires} when the sink kernel is nonempty and is \emph{silent}
+otherwise.  A detector \emph{separates} a record when its verdict
+agrees with the class of the record: LP-feasible or firing on a
+candidate record, LP-infeasible or silent on a valid-system record.
+
+Two statements about the verdicts are proved in this section.  An
+LP-feasible verdict implies that Axis~C fires on the same record
+(\cref{lem:lift-projection}).  The sink kernel is empty for the rule
+table of a valid system and for every dictionary contained in it
+(\cref{sec:detector-axis-c}); Axis~C is therefore silent on every
+valid-system record, and when it fires on a candidate record, the
+cycle of that record is not the good cycle of a valid system.  On a
+valid-system record both detectors thus return LP-infeasible and
+silent whatever the system is, and a count of separated records
+carries information through its candidate records only.  The verdicts
+on the candidate records of the corpus of \cref{sec:detector-corpus}
+and on the cycles found in two sweeps (\cref{sec:detector-axis-c}) are
+evidence: each is computed on one cycle and holds for that cycle only.
+The directory \nolinkurl{probes/audit_v1.2/detectors/} of the
+repository, referred to below as the check directory, holds an
+implementation of both detectors written from the definitions of this
+section, the cycles of the corpus, and the scripts and outputs behind
+the numbers reported here; its \texttt{README.md} gives the command
+for each script.
+
+\subsection{The lifted-defect graph}\label{sec:detector-graph}
+
+Let $gc = [c_0, \ldots, c_{L-1}]$ be a candidate good cycle on
+$\mathbf{m}$, with step indices read modulo $L$ and processor indices
+modulo $n$, and let $\mathrm{mov}_k$ denote the processor at which
+$c_k$ and $c_{k+1}$ differ.  A \emph{rule dictionary} $\delta$ is a
+partial map that sends a \emph{context} $(p, l, s, r)$, formed by a
+processor $p$ and states $l$, $s$, $r$ of the processors $p - 1$,
+$p$, $p + 1$, to a state of $p$; every dictionary below contains
+$\detOf(gc)$.  The context of $p$ in a configuration $x$ is
+$(p, x(p-1), x(p), x(p+1))$.  When $\delta$ is defined on this context
+with a value $b \ne x(p)$, we say that $\delta$ has a \emph{move
+entry} at $(x, p)$ and that $x[p := b]$ is a \emph{forced successor}
+of $x$.  For a processor $q$ let $V_q$ be the set of states that $q$
+takes on $gc$.
+
+\begin{definition}[Lifted-defect graph]\label{def:lifted}
+The \emph{lifted-defect graph} of $(gc, \delta)$ is the directed graph
+with typed edges that is defined as follows.
+\begin{itemize}[leftmargin=*]
+\item The vertices are the triples $(k, q, a)$ with
+$k \in \mathrm{Fin}(L)$, $q \in \mathrm{Fin}(n)$ and
+$a \in V_q \setminus \{c_k(q)\}$ for which the configuration
+$\pi(k, q, a) = c_k[q := a]$ does not lie on $gc$.  We refer to $q$
+as the \emph{defect coordinate} of the vertex and to $\pi$ as the
+projection.
+\item The edges arise from the pairs $(v, p)$ of a vertex
+$v = (k, q, a)$, with projection $x$, and a processor $p$ such that
+$\delta$ has a move entry at $(x, p)$; let $x'$ be the corresponding
+forced successor of $x$.  If $x'$ lies on $gc$, the pair
+$(v, p)$ gives no edge.  If $x'$ does not lie on $gc$ and
+$p \notin \{q - 1, q, q + 1\}$, the pair gives the edge
+$v \to (k + 1, q, a)$, of type \emph{transport}.  If $x'$ does not
+lie on $gc$ and $p \in \{q - 1, q, q + 1\}$, the pair gives the edge
+from $v$ to the vertex of least step index among the vertices with
+projection $x'$, and no edge if no vertex has projection $x'$; the
+type of this edge is \emph{c\_self} for $p = q$, \emph{c\_left} for
+$p = q - 1$ and \emph{c\_right} for $p = q + 1$.
+\end{itemize}
+\end{definition}
+
+In the transport case the processor $p$ equals $\mathrm{mov}_k$ and
+$(k + 1, q, a)$ is a vertex with projection $x'$, and in the other
+case each step index carries at most one vertex with projection $x'$
+(\cref{app:detector-edges}).  The type of an edge records the position
+of the firing processor $p$ relative to the defect coordinate $q$ of
+the tail of the edge; an edge of type c\_self, c\_left or c\_right is
+not necessarily fired by $\mathrm{mov}_k$ and does not necessarily
+lead to the step $k + 1$.  We write c\_sided for the union of the
+types c\_left and c\_right, we refer to the partition of the edges
+into transport, c\_sided and c\_self as the $3$-type decomposition,
+and the \emph{T+sided subgraph} is the lifted-defect graph without its
+c\_self edges.
+
+\begin{lemma}[Projection]\label{lem:lift-projection}
+Let $G$ be the lifted-defect graph of $(gc, \delta)$, let $T$ be the
+set of the projections of its vertices, and let the forced graph on
+$T$ have an edge $x \to x'$ whenever $x' \in T$ is a forced successor
+of $x \in T$.  For every vertex $v$ of $G$, the projection $\pi$ maps
+the set of heads of the edges that leave $v$ bijectively onto the set
+of forced successors of $\pi(v)$ that lie in $T$.  Consequently, $G$
+contains a directed cycle if and only if the forced graph on $T$
+contains a directed cycle.
+\end{lemma}
+
+\begin{proof}
+Let $v = (k, q, a)$ be a vertex and $x = \pi(v)$.  By
+\cref{def:lifted}, every edge that leaves $v$ arises from a processor
+$p$ at which $\delta$ has a move entry at $(x, p)$, and the projection
+of its head is the forced successor $x' = x[p := b]$, which lies in
+$T$.  Because $x[p := b]$ differs from $x$ at the coordinate $p$ and
+nowhere else, distinct processors give distinct forced successors,
+and the map is injective.  Conversely, let $x' \in T$ be a forced
+successor of $x$ that arises from the processor $p$; it does not lie
+on $gc$, since no configuration of $T$ does.  If
+$p \notin \{q - 1, q, q + 1\}$, the edge $v \to (k + 1, q, a)$ exists
+and its head has projection $x'$.  In the other case,
+$p \in \{q - 1, q, q + 1\}$, some vertex has projection $x'$ because
+$x' \in T$, and the edge from $v$ to the vertex of least step index
+with this projection exists; the map is therefore surjective.
+
+By the first statement every edge $v \to v'$ of $G$ projects to an
+edge $\pi(v) \to \pi(v')$ of the forced graph on $T$.  A directed
+cycle of $G$ therefore projects to a closed walk of positive length in
+the forced graph on $T$, and such a walk contains a directed cycle.
+Conversely, let $x_0 \to x_1 \to \cdots \to x_{r-1} \to x_0$ be a
+directed cycle of the forced graph on $T$, and let $v_0$ be a vertex
+with $\pi(v_0) = x_0$.  By the first statement there are vertices
+$v_1, v_2, \ldots$ of $G$ such that $\pi(v_i) = x_{i \bmod r}$ and
+$v_{i-1} \to v_i$ is an edge of $G$ for every $i \ge 1$.  The graph
+$G$ is finite, hence $v_i = v_j$ for some $i < j$, and the edges
+$v_i \to v_{i+1} \to \cdots \to v_j$ form a closed walk of $G$, which
+contains a directed cycle.
+\end{proof}
+
+The set $T$ consists of the configurations of the Hamming-$1$ tube
+$T_{N_1}(gc)$ (\cref{sec:prelim-objects}) that do not lie on $gc$
+(\cref{app:detector-vertex}), and the forced graph on $T$ is a
+subgraph of the forced-NG digraph of \cref{sec:detector-axis-c} for
+the same dictionary.  The configurations on a directed cycle of the
+forced graph on $T$ form a nonempty set of non-good configurations in
+which every configuration has a forced successor in the set, and the
+sink kernel contains every such set.  By \cref{lem:lift-projection}, a
+directed cycle of the lifted-defect graph therefore implies a nonempty
+sink kernel for the same dictionary.
+
+The stored verdicts of C1 were computed with the function
+\texttt{build\_lifted\_graph} of the corpus drivers
+(\cref{app:manifest}), of which \cref{def:lifted} is the
+specification.  The implementation \texttt{detlib.py} of the check
+directory, written from \cref{def:lifted}, returns on each of the
+$97$ records of \cref{sec:detector-corpus} the vertex list and the
+edge list of that function (\texttt{lp\_resolve.out}), and it
+reproduces on each record the stored numbers of vertices and of
+edges, the stored count of each edge type and the stored verdict
+(\texttt{check\_corpus.out}).
+
+\subsection{The circulation detector}\label{sec:detector-lp}
+
+For the cycle $gc$ and the dictionary $\delta$, C1 tests the
+feasibility of the linear program (LP)
+\[
+   \text{find }\Phi : E_{\mathrm{lift}} \to \mathbb{Q}_{\ge 0}
+   \quad\text{with}\quad B \Phi = 0
+   \quad\text{and}\quad \textstyle\sum_{e} \Phi_e = 1,
+\]
+where $E_{\mathrm{lift}}$ is the edge set of the lifted-defect graph
+of $(gc, \delta)$ and $B$ is its vertex-by-edge incidence matrix, with
+entry $+1$ where an edge enters a vertex and $-1$ where it leaves
+one.  The equation $B \Phi = 0$ states that the flow into each vertex
+equals the flow out of it, and the normalization
+$\sum_e \Phi_e = 1$ expresses the condition $\Phi \ne 0$ as a linear
+constraint.  This LP is feasible if and only if the lifted-defect
+graph contains a directed cycle; the equivalence is proved
+(\cref{prop:hoffman}).  The implementation solves the LP in floating
+point, and each of the $97$ verdicts of the corpus is confirmed by an
+exact certificate, a directed cycle or a topological order of the
+graph (\cref{app:detector-lp}).
+
+\begin{remark}[Detector status]\label{rem:detector-status}
+An LP-feasible verdict on a candidate record certifies that the cycle
+of the record has no valid completion, and this is proved.  By
+\cref{prop:hoffman,lem:lift-projection}, C1 is LP-feasible on
+$(gc, \detOf(gc))$ if and only if the forced graph on the set $T$ of
+\cref{lem:lift-projection} contains a directed cycle, that is, if and
+only if the peel $\peelTube(gc)$ of the Hamming-$1$ tube
+(\cref{app:lean-sk}), the largest subset of $T$ in which every
+configuration has a forced successor in the subset, is nonempty.  A
+nonempty peel gives a nonempty sink kernel $\SK(gc)$, and a nonempty
+sink kernel excludes the convergence of every system whose good cycle
+is $gc$.  The Lean sources state these two steps as the theorems
+\texttt{sk\_nonempty\_of\_peelTube} and
+\texttt{not\_converges\_of\_SK\_nonempty} (\cref{app:lean-sk}); the
+second is built by \texttt{lake build LeanMn}, and the first lies in
+the target \texttt{LeanMn.Research}, of which the repository stores no
+build output.  The
+equivalence between LP feasibility and a nonempty peel is proved in
+this note and is not formalised.  An LP-infeasible verdict certifies
+nothing about a candidate cycle: on the $97$ records of
+\cref{sec:detector-corpus} the LP is feasible on $83$ candidate
+records and infeasible on the $10$ valid-system records, where
+infeasibility is forced, and on $4$ candidate records at $n = 9$,
+whose cycles have no valid completion either
+(\cref{sec:detector-n9-counterexamples}).  The same occurs below the
+reference product at smaller $n$: C1 is LP-infeasible on candidate
+good cycles on state vectors with product below $32 \cdot 3^{n-4}$ at
+$n = 6$ and at $n = 7$ (\cref{conj:tsided}).  The Lean declaration
+\texttt{peelTube\_nonempty\_small\_n}, which asserts a nonempty peel
+for every good cycle below this product at $n \in \{5, \ldots, 8\}$
+and carries a \texttt{sorry}, is therefore false as stated
+(\cref{app:lean-sk}).  A further
+sample of candidate cycles at these $n$, on which the peel is computed
+directly, is described in \cref{app:lndsc-peel}.
+\end{remark}
+
+\subsection{The corpus of $97$ records and the verdicts of C1}\label{sec:detector-corpus}
+
+The records of the corpus are classified by the reference product $\Bn$ of
+\cref{def:Bn}, which is $32 \cdot 3^{n-4}$ for $5 \le n \le 8$ and
+$4 \cdot 3^{n-2}$ for $n \ge 9$ and is known to equal $\Mn$ only at
+$n = 5$ and $n = 6$ (\cref{rem:Bn-reference}).  Its records fall into the classes
+of \cref{def:thresholds}: sub-threshold candidate records,
+$\Bn$-threshold witnesses and valid super-threshold witnesses.
+
+\Cref{tab:corpus} gives the composition of the corpus, and the file
+\texttt{corpus\_canonical.json} (\cref{app:manifest}) stores for each
+record the state vector, the cycle length, the sizes of the two
+graphs, and the verdicts and statistics of both detectors.  This file
+stores no cycle, and its identifier \texttt{f4b017b1f57687cc} is a
+digest of the record list and not a hash of the file
+(\cref{app:detector-corpus}).  The cycles are in the file
+\texttt{corpus\_cycles.json} of the check directory: $96$ are copied
+from the cache file \texttt{cycles\_97\_cache.json} of the original
+runs, and the cycle of the record on $(2, 2, 2, 2, 2, 3, 3, 5)$ at
+$n = 8$, of which no copy was stored, is regenerated with the
+enumerator of the original run.  From these cycles the script
+\texttt{check\_corpus.py} recomputes every stored number of both
+detectors on all $97$ records.  The nine candidate records at $n = 9$
+have product $7776$, and the corpus file gives them the class label
+\texttt{sub\_n9table7}; the three multisets of product $7776$ to
+which the label refers are listed in table~\mainnum{tab:n9-7776} of the main paper.
+
+\begin{table}[!htbp]
+\centering
+\caption{Composition of the $97$-record corpus by class, with the
+verdicts of the C1 linear program.  Classes are relative to the
+reference product $\Bn$ (\cref{def:Bn,rem:Bn-reference}).  The column
+``cycles'' gives the number of distinct sequences of configurations
+among the cycles of the row.  In the last column, $a/b$ means that $a$
+of the $b$ records of the row have the stated verdict; the four
+LP-infeasible candidate records are those of
+\cref{sec:detector-n9-counterexamples}.}\label{tab:corpus}
+\small
+\begin{tabular}{l l c c l}
+\toprule
+class & $n$ & count & cycles & LP status\\\midrule
+sub-threshold candidates (core records)            & $5, 6, 7$       & $19$ & $18$ & feasible ($19/19$)\\
+sub-threshold candidates (every multiset)          & $8$             & $59$ & $27$ & feasible ($59/59$)\\
+sub-threshold candidates ($\prod m = 7776$)        & $9$             & $9$  & $9$  & feasible ($5/9$)\\
+small-$n$ absorber (product $32 \cdot 3^{n-4}$)    & $5, \ldots, 8$  & $4$  & $4$  & infeasible ($4/4$)\\
+ternary-strip (CLB)                                & $5, \ldots, 10$ & $6$  & $6$  & infeasible ($6/6$)\\\midrule
+\textbf{total}                                     &                 & $97$ & $64$ & $83$ feasible, $14$ infeasible\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Valid-system records.}
+Ten of the $14$ LP-infeasible records are valid-system records, namely
+the $4$ small-$n$ absorbers and the $6$ ternary-strip records, whose
+rule tables come from the CLB completion in the corpus driver
+(\texttt{build\_clb\_witness\_v2}; \S~\mainnum{sec:upper-clb} of the main paper).  On these
+ten records the dictionary $\delta$ is the full rule table, and the
+LP-infeasible verdict is forced (\cref{sec:detector}).  The
+absorbers are $\Bn$-threshold witnesses: their products
+$32 \cdot 3^{n-4}$ are the smallest upper bounds of the main paper on
+$\Mn$ at $n \in \{5, \ldots, 8\}$ (theorem~\mainnum{thm:non-extension} of the main paper), and only the
+absorbers at $n = 5$ and $n = 6$ are known to be sharp
+(theorem~\mainnum{thm:exact-values} of the main paper).  None
+of the ternary-strip records is sharp: at $n \in \{5, \ldots, 8\}$
+they are valid super-threshold witnesses, a factor $9/8$ above the
+absorber product, and at $n \in \{9, 10\}$ their products $8748$ and
+$26244$ equal the reference product $\Bn$ and exceed the upper
+bounds $M_9 \le 7776$ and $M_{10} \le 23328$ of
+theorem~\mainnum{thm:non-extension} of the main paper.  The absorbers and the ternary-strip
+witnesses use distinct state vectors at every $n$, for example
+$(2, 2, 2, 3, 4)$ and $(2, 3, 3, 3, 2)$ at $n = 5$; the CUP-2 system
+at $n = 4$ is not in the corpus.
+
+\paragraph{Selection of the candidate cycles.}
+Each candidate cycle is the first cycle that a depth-first enumerator
+of candidate good cycles returns on a state vector, under a cap on the
+cycle length and a wall-clock limit; the corpus drivers use neither
+random numbers nor the verdict of a detector.  For
+$n \in \{5, 6, 7\}$ the driver lists the ordered state vectors with
+product below $\Bn$ in lexicographic order ($26$, $147$ and $820$
+vectors, on $5$, $12$ and $27$ multisets), takes every $2$nd, $16$th
+and $91$st vector of the list, starting with the first, until it has
+$8$ vectors, and runs the enumerator for $2\,\mathrm{s}$ on each.  A
+cycle is returned on $8$, $7$ and $4$ of these vectors, which gives
+the $19$ records that we refer to as the \emph{core records}; they
+lie on $14$ multisets, five of which occur twice, and two pairs of
+their state vectors are rotations of one ring.  At $n = 8$ the driver
+takes each of the $59$ multisets with product below $B_8 = 2592$,
+tries its orderings up to rotation and reflection in turn, with
+$8\,\mathrm{s}$ per ordering and at most $30$ orderings, and retains
+the first cycle found, which gives one record per multiset.  For the
+three multisets of product $7776$ at $n = 9$ it tries every ordering
+up to rotation and reflection, with $15\,\mathrm{s}$ per ordering,
+and retains every cycle found; these limits are those of the command
+line that the memo cited below records, and the defaults of the driver
+are $4\,\mathrm{s}$ and $20$ orderings at $n = 8$ and
+$10\,\mathrm{s}$ at $n = 9$.  The cycles found at $n = 9$ are five on $\{2^3, 3^5, 4\}$,
+four on $\{2^4, 3^4, 6\}$ and none on $\{2^5, 3^3, 9\}$
+(\cref{sec:detector-n9-counterexamples}); a memo listed in
+\cref{app:manifest} documents the runs at $n = 8$ and $n = 9$, and a
+rerun on the $94$ orderings at $n = 9$ with the same limit returns the
+same nine cycles on the same nine orderings and no other cycle (the
+three files \texttt{n9\_*.out} of the check directory).  The
+corpus has no $n = 9$ record with product below $7776$, none with
+product strictly between $7776$ and $B_9 = 8748$, and no sub-threshold
+record at $n = 10$.  Since the enumerator is deterministic, the time
+limits alone decide which state vectors contribute a record: a rerun
+regenerates each of the $87$ candidate cycles from its state vector
+(\texttt{regen\_candidates.out} in the check directory), and on the
+multiset $\{2^5, 3^2, 5\}$ at $n = 8$ two of the original runs
+retained different orderings.
+
+\paragraph{Distinct cycles.}
+The $87$ candidate records carry $54$ distinct sequences of
+configurations.  Up to rotation and reflection of the ring, renaming
+of the states of each processor and the choice of the starting step,
+which we refer to below as the symmetries of the ring, the $54$
+sequences are $47$ cycles: $5$, $7$, $4$, $23$ and $8$ at
+$n = 5, \ldots, 9$ (\texttt{cycles\_up\_to\_symmetry.out} in the check
+directory).  On $58$ of the $87$ records the cycle leaves at least one state
+of some processor unused, and records whose state vectors differ in
+unused states only can carry one and the same sequence: the $19$
+records at $n = 8$ on the state vectors $(2, 2, 2, 2, 2, 2, 2, m)$
+with $2 \le m \le 20$ all carry one cycle of length $16$ on the
+states $0$ and $1$.  The lifted-defect graph of $(gc, \detOf(gc))$
+does not depend on $\mathbf{m}$ (\cref{app:detector-vertex}), and C1
+therefore returns one verdict per sequence.  The sink kernel of a
+sequence on a state vector contains its sink kernel on every smaller
+state vector that carries the sequence, because forced moves do not
+leave the smaller configuration space; on the corpus the records that
+share a sequence have sink kernels of one size
+(\texttt{check\_corpus.out}).
+
+\paragraph{Verdicts.}
+At $n \in \{5, 6, 7, 8\}$, C1 separates every record of the corpus:
+all $19 + 59 = 78$ sub-threshold candidate records are LP-feasible,
+and the $4$ small-$n$ absorber records and the $4$ ternary-strip
+records at $n \le 8$ are LP-infeasible.  Of the $9$ candidate records
+at $n = 9$,
+$5$ are LP-feasible and $4$ are LP-infeasible
+(\cref{sec:detector-n9-counterexamples}), and the two ternary-strip
+records at $n \in \{9, 10\}$ are LP-infeasible.  In total, C1
+separates $93$ of the $97$ records, and Axis~C separates all $97$,
+among them the four LP-infeasible candidate records
+(\cref{sec:detector-axis-c}).  The $83$ LP-feasible candidate records
+carry $50$ of the $54$ distinct sequences, which are $43$ of the $47$
+cycles up to the symmetries of the ring.
+
+\subsection{Four LP-infeasible candidate records at $n = 9$}\label{sec:detector-n9-counterexamples}
+
+The enumeration at $n = 9$ covers the three multisets of product
+$7776$ (table~\mainnum{tab:n9-7776} of the main paper): $\{2^3, 3^5, 4\}$, $\{2^4, 3^4, 6\}$ and
+$\{2^5, 3^3, 9\}$.  On $\{2^3, 3^5, 4\}$ it finds candidate good
+cycles on five cyclic orderings (up to dihedral equivalence), and C1
+is LP-infeasible on the cycles of four of these orderings, which share
+the following signature:
+
+\begin{itemize}[leftmargin=*]
+\item $k_{\mathrm{bin}} = 3$ (three binary processors);
+\item \texttt{bin\_adj\_pairs} $= 0$ (no two binary positions are
+      cyclically adjacent);
+\item $\min$-binary-gap $= 2$ (two of the binary positions are
+      separated by a single processor).
+\end{itemize}
+
+\noindent The four orderings are, with cycle length $L$:
+
+\begin{center}
+\begin{tabular}{l r}
+\toprule
+ordering & $L$\\\midrule
+$(2, 3, 2, 3, 3, 3, 2, 3, 4)$ & $47$\\
+$(2, 3, 2, 3, 3, 3, 2, 4, 3)$ & $47$\\
+$(2, 3, 2, 3, 2, 3, 3, 3, 4)$ & $47$\\
+$(2, 3, 2, 3, 3, 3, 3, 2, 4)$ & $44$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent On each of these four records the lifted-defect graph is
+acyclic, and a topological order of it is stored
+(\cref{app:detector-lp}).  The fifth
+ordering of $\{2^3, 3^5, 4\}$ has \texttt{bin\_adj\_pairs} $= 1$ and is
+LP-feasible.  On $\{2^4, 3^4, 6\}$ all four tested orderings are
+LP-feasible, including $(2, 3, 2, 3, 2, 3, 2, 3, 6)$, whose binaries
+are pairwise non-adjacent; two of these four records carry one cycle
+up to the symmetries of the ring.  Among the nine candidate records at
+$n = 9$,
+LP-infeasibility therefore occurs on the non-adjacent orderings with
+$k_{\mathrm{bin}} = 3$ and on no other, and non-adjacency of the
+binaries alone does not produce it.
+
+The third multiset, $\{2^5, 3^3, 9\}$, has $28$ dihedral orientations
+(table~\mainnum{tab:n9-7776} of the main paper) and contributes no record to the corpus.  The
+memo of the original run (\cref{app:manifest}) records no cycle on any
+of its orderings, and a rerun with the same limits, $15\,\mathrm{s}$
+per ordering and cycle length at most $54$,
+returns no cycle on any of the $28$, whereas a control shows that
+cycles exist: the all-binary
+cycle of length $18$ is a candidate good cycle on every state vector
+at $n = 9$ (\cref{sec:detector-axis-c}; the files
+\texttt{n9\_third\_multiset.out} and
+\texttt{sweep\_sample\_regen.out} of the check directory).  The
+outcome therefore reflects the order and the time limit of the search
+and not the multiset, and whether $\{2^5, 3^3, 9\}$ admits a valid
+system is undecided.
+
+The four LP-infeasible records are sub-threshold in the sense of
+\cref{def:thresholds}: they are candidate cycles on orderings of
+$\{2^3, 3^5, 4\}$ with $\prod m = 7776 < B_9 = 4 \cdot 3^7$.  Axis~C
+fires on each of them (\cref{sec:detector-axis-c}), and by sink-kernel
+monotonicity none of the four cycles is the good cycle of a valid
+system; the LP-infeasible verdict on these cycles is therefore a
+failure of C1 as a detector of cycles without a valid completion.  The
+multiset $\{2^3, 3^5, 4\}$ itself admits a valid system, on the state
+vector $(2, 2, 3, 4, 3, 3, 3, 3, 2)$
+(theorem~\mainnum{thm:non-extension} and appendix~\mainnum{app:new-witnesses} of the main paper).  The three binary sites
+of that vector are cyclically consecutive, whereas each of the five
+corpus orderings of $\{2^3, 3^5, 4\}$ has at most one adjacent binary
+pair, and the valid system therefore lies on none of the orderings in
+the corpus.  The four orderings, which carry the only LP-infeasible
+candidate records of the corpus, have pairwise non-adjacent binary
+processors; the statement that the 1985 seminar notes attribute to
+A.~R.~Gangolli, which is for an even number of binary
+processors, does not apply to them (\S~\mainnum{sec:lower-arg} of the main paper).
+
+A subgraph of an acyclic graph is acyclic, and no variant of C1 that
+deletes edges of some types can therefore return a feasible verdict on
+the four records.  On each of the $83$ LP-feasible records of the
+corpus, among them the five at $n = 9$, the T+sided subgraph still
+contains a directed cycle (\cref{sec:detector-tsided}).  The four
+records show that a directed cycle of the T+sided subgraph is not
+present on every candidate cycle at $n = 9$ that lacks a valid
+completion, and the same holds below the reference product at $n = 6$
+and at $n = 7$ (\cref{conj:tsided}).
+
+\subsection{The Axis C sink-kernel detector}\label{sec:detector-axis-c}
+
+Axis~C asks the question of \cref{lem:lift-projection} on the set of
+all non-good configurations in place of the set $T$, and it fires on
+the four LP-infeasible $n = 9$ records of
+\cref{sec:detector-n9-counterexamples}.  The corpus file of
+\cref{sec:detector-corpus} is archived with the repository bundle of
+appendix~\mainnum{app:exhaust-artifact} of the main paper, and two memos listed in
+\cref{app:manifest} document the assembly of this file and the
+detector designs that were considered, Axis~C among them.
+
+\paragraph{Definition.}
+Given a record with cycle $gc$ and dictionary $\delta$, let
+$\mathrm{NG} = \Config(\mathbf{m}) \setminus gc$ be the set of
+non-good configurations, and let the \emph{forced-NG digraph} on
+$\mathrm{NG}$ have an edge $c \to c'$ whenever $c' \in \mathrm{NG}$ is
+a forced successor of $c$ in the sense of \cref{sec:detector-graph},
+that is, whenever some processor $p$ has
+$\delta(p, c_{p-1}, c_p, c_{p+1}) \ne c_p$ and applying that move
+yields $c' \in \mathrm{NG}$.  The sink kernel $\SK(\delta)$ is the
+largest $S \subseteq \mathrm{NG}$ such that every $c \in S$ has at
+least one out-edge into $S$; equivalently, it is the fixed point of
+the iterative removal of vertices with no out-neighbor in the current
+set, and it is nonempty if and only if the forced-NG digraph contains
+a directed cycle.  For $\delta = \detOf(gc)$ it is the set $\SK(gc)$
+of \cref{sec:prelim-objects}, which we also write $\SK(\detOf)$.
+Axis~C fires on a record if and only if its sink kernel is nonempty.
+
+\paragraph{Monotonicity.}
+The sink kernel is monotone in the edge set of the forced-NG digraph,
+and hence in the dictionary; this statement is proved as follows.  Adding
+forced edges adds out-neighbors to vertices and removes none.  A set
+$S \subseteq \mathrm{NG}$ in which every vertex has an out-neighbor in
+$S$ under the smaller edge set therefore has the same property under
+the larger one, and the largest such set can only grow.  Every
+extension of the partial $\detOf$ to a full transition function $f$
+adds forced edges, and therefore $\SK(f) \supseteq \SK(\detOf)$.  A
+valid self-stabilizing system has $\SK(f) = \emptyset$ under its full
+$f$, because convergence forbids any closed set of non-good
+configurations under forced moves.  Hence, if
+$\SK(\detOf) \ne \emptyset$ on a candidate record, then no extension
+of $\detOf$ to a valid system exists.  This certificate is one-sided
+and per-record: it shows that no valid system has the given candidate
+cycle as its good cycle; it carries no information about other cycles
+on the same state vector, about other orderings or about the multiset,
+and therefore yields no lower bound on $\Mn$.  It applies to every corpus
+record on which Axis~C fires, including the four $n = 9$ records on
+which C1 is LP-infeasible.  In the other direction, the
+good cycle of every valid system has $\SK(\detOf) = \emptyset$; in
+particular this holds for the good cycles of the $n = 9$ and $n = 10$
+systems of theorem~\mainnum{thm:non-extension} of the main paper, as a consequence of the
+monotonicity statement and without a separate computation.
+
+\paragraph{Corpus verdicts.}
+Axis~C fires on all $87$ sub-threshold candidate records of the
+corpus, among them the four LP-infeasible $n = 9$ records, and is
+silent on all $10$ valid-system records ($4$ small-$n$ absorber
+records at $n \in \{5, \ldots, 8\}$ and $6$ ternary-strip records at
+$n \in \{5, \ldots, 10\}$); it therefore separates all $97$ records.
+Silence on the $10$ valid-system records is forced by the monotonicity
+statement, and on the candidate side each of the $87$ candidate
+cycles, which are $54$ distinct sequences of configurations
+(\cref{sec:detector-corpus}), is certified to have no valid
+completion.  The verdict on a record is computed in time linear in
+the size of the forced-NG digraph, without an LP solve, and the
+implementation of the check directory reproduces every stored
+statistic of Axis~C on all $97$ records (\texttt{check\_corpus.out}).
+The $87$ records are the $19$ at $n \in \{5, 6, 7\}$, the $59$ at
+$n = 8$ and the $9$ at $n = 9$.  On the four LP-infeasible $n = 9$
+records, in the order of the table of
+\cref{sec:detector-n9-counterexamples}, the sink kernel holds $2682$,
+$2862$, $3856$ and $2037$ of the $7729$, $7729$, $7729$ and $7732$
+non-good configurations, and $|\SK| / |\mathrm{NG}|$ therefore lies in
+$[0.26, 0.50]$; the number of nontrivial strongly connected components
+(SCCs) of the sink kernel is $12$, $16$, $38$ and $12$, and the
+largest SCC has $1020$, $1050$, $1185$ and $930$ configurations.
+These four sink kernels are the object of the structural question of
+\cref{sec:open-axis-c}.
+
+\paragraph{Dictionaries.}
+The stored verdicts use $\detOf(gc)$ on the candidate records and the
+full rule table on the valid-system records.  On the nine candidate
+records at $n = 9$, $\detOf(gc)$ defines between $53\%$ and $70\%$ of
+the entries of a rule table on the state vector ($107$ to $133$ of
+$183$ to $224$ contexts).  The sink kernel of a valid-system record is
+empty for the full table and, by monotonicity, for $\detOf(gc)$, which
+defines $51$, $82$, $99$ and $108$ of the $84$, $114$, $146$ and
+$168$ entries of the four absorber tables; the computation with
+$\detOf(gc)$ returns an empty sink kernel on all ten valid-system
+records (\texttt{check\_corpus.out}).
+
+\paragraph{Comparison with C1.}
+Axis~C fires on every record on which C1 is LP-feasible; this is the
+consequence of \cref{lem:lift-projection} stated in
+\cref{sec:detector-graph}, and it holds for every record.  The
+converse fails on the corpus: the records on which Axis~C fires and C1
+is LP-infeasible are the four non-adjacent orderings of
+$\{2^3, 3^5, 4\}$ at $n = 9$.  On these four records the forced graph
+on the set $T$ of \cref{lem:lift-projection} is acyclic, and every
+directed cycle of the forced-NG digraph passes through a configuration
+outside $T$.
+
+\paragraph{General statement.}
+The general statement that $\SK(\detOf) \ne \emptyset$ on every
+sub-threshold candidate record at every $n$ is false at
+$n \in \{9, 10\}$: the good cycles of the systems of
+theorem~\mainnum{thm:non-extension} of the main paper are detector records with product below $\Bn$
+and with $\SK(\detOf) = \emptyset$.
+Restricted to $n \in \{5, \ldots, 8\}$, the statement is open
+(\cref{conj:axis-c}); the corpus has $78$ sub-threshold records at
+these $n$, and Axis~C fires on all of them.  The corresponding
+statement for C1 is false at $n = 6$ and at $n = 7$
+(\cref{conj:tsided}).  The sink kernel is not confined to the set
+$T$, since it is a closure property of the forced-NG digraph on all of
+$\mathrm{NG}$, and Axis~C fires on each of the cycles that refute the
+statement for C1.
+
+\paragraph{Sweeps at $n = 10$ and $n = 11$.}
+Two further runs applied Axis~C to candidate good cycles on the $291$
+sorted multisets with product below $B_{10} = 26244$ and on the $564$
+with product below $B_{11} = 4 \cdot 3^{9}$.  A depth-first-search
+(DFS) enumerator (\texttt{probe\_axisc\_n10\_sweep.py}) ran for
+$30\,\mathrm{s}$ on each of at most two orderings per multiset, and on
+each multiset on which it produced no cycle within this limit a z3 SMT
+search (\texttt{sweep\_smt\_n10\_uncovered.py}) looked for a cycle of
+length
+$L = n, n + 1, \ldots, 30$ on the sorted state vector, with a limit of
+$90\,\mathrm{s}$ per solver call, and stopped at the first cycle
+found.  We refer to a cycle found, with its verdict, as a \emph{probe}.
+At $n = 10$ there are $320$ probes, $106$ from the DFS enumerator on
+$77$ multisets and $214$ from the SMT search; at $n = 11$ there are
+$585$, $112$ on $90$ multisets and $473$, and on the multiset
+$[2^8, 4, 4, 6]$ nine solver calls reached the limit without a result,
+although the cycle of length $22$ on the states $0$ and $1$ exists on
+this state vector as well.  Axis~C fires on all $320$ and all $585$
+probes.  The SMT probes add no information to the probes on
+$(2, \ldots, 2)$: a candidate good
+cycle has length at least $2n$, because every processor moves and
+returns to its state, a cycle of length $2n$ takes exactly two states
+at every processor, and every SMT probe has $L = 2n$ and the stored
+statistics of the DFS probe on $(2, \ldots, 2)$ ($|\SK| = 1004$ at
+$n = 10$ and $2024$ at $n = 11$, in four SCCs).  After a renaming of
+states, a cycle with two states at every processor is a candidate good
+cycle on every state vector, with the same dictionary, and its sink
+kernel on a larger state vector contains its sink kernel on
+$(2, \ldots, 2)$ (\cref{sec:detector-corpus}).  The four result files
+(\cref{app:manifest}) store verdicts and statistics and no cycle; we
+regenerated $28$ DFS probes and $11$ SMT probes, and each regenerated
+cycle is a candidate good cycle that reproduces every stored number of
+its probe (\texttt{sweep\_check.out} and
+\texttt{sweep\_sample\_regen.out} in the check directory).  The sweeps
+give no information on whether a multiset admits a valid system and
+are not evidence for a lower bound on $\Mn$: the $291$ multisets at
+$n = 10$ include $\{2^3, 3^6, 4\}$, of product $23328$, Axis~C fires
+on both probes on that multiset, and a valid system exists on it, on
+the state vector $(2, 2, 3, 4, 3, 3, 3, 3, 3, 2)$
+(theorem~\mainnum{thm:non-extension} and appendix~\mainnum{app:new-witnesses} of the main paper).
+
+\subsection{Further computations with C1}\label{sec:detector-supplementary}
+
+Two further selections of candidate cycles at $n \in \{5, 6, 7\}$ were
+tested with C1, with the enumerator and the cycle-length caps of the
+core records; the verdicts are stored in
+\texttt{phaseW5\_results.json}, and a rerun reproduces them
+(\texttt{selection\_rerun.out} in the check directory).  The first
+selection takes, at each $n$, three ordered state vectors with the
+largest product below $\Bn$, namely $80$, $256$ and $832$, with
+$2\,\mathrm{s}$ per vector; at $n = 5$ and at $n = 7$ the three
+vectors are rotations of one ring.  A cycle is
+returned on the three vectors at $n = 5$, on two of
+the three vectors at $n = 6$ and on none of the three
+vectors at $n = 7$, and the five records are
+LP-feasible.  The second selection takes five ordered state vectors per
+$n$ from a seeded shuffle of the lists of \cref{sec:detector-corpus}
+(Python \texttt{random.Random(42)}), with $1.5\,\mathrm{s}$ per
+vector: a cycle is returned on $12$ of the $15$ vectors, and the $12$
+records are LP-feasible.  The two selections overlap with each other
+and with the core records: $(2, 2, 5, 2, 2)$ of the first selection is
+the state vector of a core record, with a cycle of the same length
+$18$, the vectors $(5, 2, 2, 2, 2)$ and $(2, 2, 5, 2, 2)$ occur in both
+selections, and two
+vectors of the second selection are state vectors of core records.
+The $17$ records lie on $15$ state vectors, of which $13$ carry no
+core record, and $14$ of the $17$ records lie on these $13$ vectors.
+
+\subsection{Restricted feasibility of the circulation LP}\label{sec:detector-tsided}
+
+The \emph{T+sided-only LP} is the LP of C1 on the T+sided subgraph of
+\cref{sec:detector-graph}.  It is feasible on each of the $83$
+LP-feasible records of the corpus, among them the $19$ core records:
+each of the $83$ lifted-defect graphs contains a directed cycle
+without c\_self edges (\texttt{check\_corpus.out} in the check
+directory).  The c\_self edges are up to $14.9\%$ of the edges of a
+core record.  The transport edges alone contain no directed cycle on
+any record, for a reason that does not depend on the record: a
+transport edge leaves the pair $(q, a)$ unchanged and advances the
+step index by one, and by fairness some step $k$ has
+$\mathrm{mov}_k = q$, at which the vertex $(k, q, a)$ has no transport
+edge.
+
+A feasible LP of this kind has many solutions, and the edge types in
+the support of the solution that the solver returns are a property of
+that solution.  In the stored run (\cref{tab:corpus-full}), c\_self
+edges carry flow on $4$ of the $19$ core records, and the supports of
+the $19$ records together consist of $422$ transport edges, $213$
+c\_right edges, $2$ c\_left edges and $5$ c\_self edges ($65.7\%$,
+$33.2\%$, $0.3\%$ and $0.8\%$ of $642$).  A second run with the same
+software versions returns a different solution on one of the $19$
+records (\cref{app:detector-stats}).
+
+The feasibility of the T+sided-only LP on these records is a statement
+about the corpus.  The corpus cycles are the first cycles that a fixed
+depth-first enumerator returns (\cref{sec:detector-corpus}), and they
+do not represent the candidate good cycles below the reference
+product: among candidate good cycles that a randomized search returns
+at $n = 6$ and at $n = 7$, some have an acyclic lifted-defect graph
+(\cref{conj:tsided}).
+
+\paragraph{Proof attempt.}
+An attempt to prove that the T+sided subgraph has a directed cycle on
+every candidate good cycle below the reference product at
+$n \in \{5, \ldots, 8\}$, a statement that is false at $n = 6$ and at
+$n = 7$ (\cref{conj:tsided}), follows the transport edges from a vertex $(k, q, a)$, a walk
+within the defect tube indexed by the coordinate $q$ (the $q$-tube).
+The walk has no transport edge at a step $k$ at which
+$\mathrm{mov}_k$ lies in $\{q - 1, q, q + 1\}$, and by fairness every
+$q$-tube walk reaches such a step; the steps with
+$\mathrm{mov}_k = q$ are the mover-equals-defect steps of
+\cref{sec:landscape-flow}.  From there the walk continues only along
+a c\_sided edge, which exists only if $\detOf(gc)$ has a move entry at
+a context that differs from the context on $c_k$, and whether it does
+depends on the other steps of the cycle at which this context occurs.
+This obstruction belongs to the first of the five families catalogued
+in \cref{sec:landscape}.
+
+\subsection{Summary}\label{sec:detector-summary}
+
+On the $97$ records of the corpus, C1 separates $93$ and Axis~C
+separates all $97$; both counts are forced on the $10$ valid-system
+records, and the four records on which the two detectors differ are
+those of \cref{sec:detector-n9-counterexamples}.  By sink-kernel
+monotonicity, none of the $87$ candidate cycles of the corpus, which
+are $54$ distinct sequences of configurations, is the good cycle of a
+valid system.  Version~1.1 posed two general statements for
+$n \in \{5, \ldots, 8\}$ on the basis of these records: the statement
+on C1 is false at $n = 6$ and at $n = 7$ (\cref{conj:tsided}), and the statement on Axis~C is open (\cref{conj:axis-c}).
+A third statement of version~1.1, on the cycles on state vectors
+without two cyclically consecutive entries~$3$, is false as a
+statement on all candidate good cycles (\cref{app:lndsc-topo},
+item~5).  A verdict of either
+detector concerns one cycle, and neither detector gives a bound on
+$\Mn$.
+
+% =====================================================================
+\section{A catalog of failed analytical approaches}\label{sec:landscape}
+% =====================================================================
+
+\label{sec:landscape-framing}%
+A lower bound of the form $\Mn \ge \Bn$ is established only at
+$n = 5$ and $n = 6$, in both cases with computation; it
+is false at $n \in \{9, 10\}$ and open at every other $n \ge 7$
+(theorems~\mainnum{thm:exact-values} and~\mainnum{thm:non-extension} of the main paper).  We tested five families
+of invariants as analytical routes to such a bound: flow-theoretic
+decomposition, ambient topological invariants, map-level invariants,
+sheaf cohomology, and arithmetic extraction.  Each attempt sought an
+invariant that separates the sub-threshold candidate records of the
+corpus from its valid-system records.  In this section
+``sub-threshold'' and ``valid'' refer to these two classes of corpus
+records; by \cref{sec:detector-axis-c} none of the $87$ candidate
+cycles has a valid completion.  The ten records of the first set of
+ambient tests (\cref{sec:landscape-ambient}) are an exception, since
+they are not corpus records: they are eight candidate cycles and two
+cycles on $(2, 3, 3, 3, 3)$ and $(2, 3, 3, 3, 3, 3)$, of lengths $31$
+and $22$, which the result file labels as records at the threshold.
+We refer to these two as the \emph{reference records} and do not claim
+that they are good cycles of valid systems.  The tests were run on sets of between
+$6$ and $29$ candidate and valid records, and the number of records is
+stated with each result.  The numbers quoted are read from the stored
+result files by the script
+\texttt{probes/audit\_v1.2/landscape/landscape\_raw\_check.py}, whose
+output is stored beside it, and a statement that rests on the project
+memo alone is introduced as such (\cref{app:landscape-detail}).  For
+each family the subsections below state the invariant, the target
+statement, the test, the failure, and the consequence for a later
+attempt.
+
+\subsection{Flow-theoretic decomposition}\label{sec:landscape-flow}
+
+\paragraph{Invariant.} A per-vertex balance identity on the $4$-type
+decomposition (transport, c\_self, c\_left, c\_right), or its
+restatement on the $3$-type decomposition
+(transport, c\_sided, c\_self).
+
+\paragraph{Target statement.} For every candidate good cycle at
+$n \in \{5, \ldots, 8\}$ with product below $32 \cdot 3^{n-4}$, the
+transport and c\_sided edges of the lifted-defect graph contain a
+directed cycle.  This statement is false at $n = 6$ and at $n = 7$
+(\cref{conj:tsided}), and its form for
+$n \ge 9$ with the threshold $4 \cdot 3^{n-2}$ fails on the four
+$n = 9$ records of \cref{sec:detector-n9-counterexamples}
+(\cref{sec:open-tsided}).
+
+\paragraph{Test.} On the $19$ candidate records at
+$n \in \{5, 6, 7\}$, the $4$-type per-vertex balance identity leaves a
+relative leading-order residual of $4.9\%$ on average (the residual
+vanishes on $13$ records), and the $3$-type
+identity leaves $2.7\%$ (it vanishes on $15$ records).  The project
+memo reports that the test plan required a residual below $1\%$; the
+plan is not part of the release.  The memo also records two attempts
+to prove analytically that a T+sided-only directed cycle exists; the
+argument is described in \cref{sec:detector-tsided}.
+
+\paragraph{Failure.} The $q$-tube forward walk from a lifted vertex
+$(k, q, a)$ follows transport edges, and it is interrupted at every
+step $k$ at which $\mathrm{mov}_k$ lies in $\{q - 1, q, q + 1\}$,
+where the vertex has no transport edge (\cref{def:lifted}); a step
+with $\mathrm{mov}_k = q$ is a \emph{mover-equals-defect step}.  By
+fairness every $q$ meets such a step, and
+continuing the walk past an interruption requires cycle-local
+information on
+$\detOf(gc)$.  The memo records that both proof attempts stop at
+these steps.
+
+\paragraph{Consequence.} The target statement is false at $n = 6$
+and at $n = 7$ (\cref{conj:tsided}), and it therefore has no proof;
+the steps without a transport edge, among them the
+mover-equals-defect steps, are where the two attempts stopped.  The
+corresponding statement on the sink kernel, which is not confined to
+the tube, is open (\cref{conj:axis-c}).
+
+\subsection{Ambient topological invariants}\label{sec:landscape-ambient}
+
+\paragraph{Invariants.} The groups $\pi_1$ and $H_1$ of $\NGset(C)$;
+the linking matrix of mover-class subcycles; Lefschetz numbers and the
+Artin--Mazur function $\zeta_f$; the Cheeger constant and the spectral
+gap of the forced neighborhood graph; Forman--Ricci curvature.  The
+memo also considers discrete Morse theory (\cref{app:lndsc-skmh}), of
+which no test is reported.
+
+\paragraph{Target statement.} A homotopy-level or curvature-level
+invariant distinguishes sub-threshold good cycles from valid-system
+good cycles.
+
+\paragraph{Test.} The tests of these invariants are described in
+\cref{app:landscape-detail}.
+
+\paragraph{Failure.} No tested invariant separates the two classes in
+a way that the size of the record does not explain.  The statements
+on $\pi_1$, the linking matrix, the orbit lengths and $\lambda_2$ are
+read from the arrays of the result file
+\texttt{wave1/phaseA\_results.json} (\cref{app:lndsc-topo}), on the
+eight candidate records and the two reference records of
+\cref{sec:landscape}.  The group $\pi_1$ is trivial on the six records
+on which it was computed (five candidate, one reference).  The linking
+matrix has
+$\det \Lambda = 0$ on all ten records (eight candidate, two
+reference); the stored result attributes this to the antisymmetric form
+$A - A^{\top}$ of the matrix that the probe builds.  The rank of the
+matrix is $4$ on the three candidate records at $n = 5$, it is $4$,
+$4$ and $6$ on the three at $n = 6$, $6$ on the two at $n = 7$, and
+$4$ on both reference records.  The two candidate records at $n = 6$
+on $(2, 2, 2, 7, 2, 2)$ and $(2, 3, 2, 2, 5, 2)$ both have $L = 21$
+and have ranks $4$ and $6$, and the rank is therefore not a function
+of $(n, L)$ on these records, although the summary string of the
+result file says that it is.  In place of
+Lefschetz numbers and $\zeta_f$, the probe computed the orbit lengths
+of the forced map on the non-good configurations of the same ten
+records.  Orbits of period $L$ occur on four of the eight candidate
+records, namely the three all-binary records and the record on
+$(2, 3, 3, 3, 2, 2, 3)$ with $L = 17$; the other four candidate
+records and the two reference records have fixed points only.  The
+Cheeger test gives $\lambda_2 = 0$ on
+all nine records tested, because the graph is disconnected in both
+classes.  On the $13$ records of the Forman--Ricci test, the mean
+curvature lies between $7.50$ and $11.12$ on the $8$ candidate records
+and between $13.18$ and $30.18$ on the $5$ valid records, and the
+number $|V|$ of vertices of the graph lies between $22$ and $62$ on
+the former and between $95$ and $8723$ on the latter; in order of
+$|V|$ the mean curvature decreases on $2$ of the $12$ consecutive
+pairs.  The curvature thus separates these $13$ records together with
+$|V|$, and the test therefore cannot distinguish the class
+from the size of the graph.  The Conley-style
+ratio $\beta_1 / |N|$ ranges over $[1.087, 1.500]$ on $19$ candidate
+records and over $[1.080, 1.500]$ on $6$ valid records.  The memo
+attributes these failures to a dependence on the ambient dimensions
+$(n, L)$, on the ground that $\mathbf{m}$ enters
+$\NGset(C) \subseteq \prod \Delta^{m_i - 1}$ only through the counts
+of ambient cells; the ranks and the orbit lengths above are not
+functions of $(n, L)$, and for these two statistics the stored arrays
+do not support the attribution.
+
+\paragraph{Consequence.} On the $6$ to $25$ records of each test, no
+invariant of this family separates the two classes in a way that the
+size of the record does not explain.  The tests do not show why.
+
+\subsection{Map-level invariants}\label{sec:landscape-map}
+
+\paragraph{Invariant.} The Conley index of the good cycle as an
+isolated invariant set of the transition map.
+
+\paragraph{Target statement.} An intrinsic dynamical invariant of the
+system distinguishes sub-threshold records from valid records.
+
+\paragraph{Test.} We computed the scale-normalized pairs
+$(\beta_0, \beta_1) / |N|$ of $(N, E)$, where, in the notation of the memo, $C$ is the cycle
+$gc$, $N = C \cup N_1(C)$ and $E$ is the exit set.
+
+\paragraph{Failure.} The range of $\beta_1 / |N|$ on the $19$
+candidate records, $[1.087, 1.500]$, lies inside its range on the $6$
+valid records, $[1.080, 1.500]$, and the ranges of $\beta_0 / |N|$,
+$[0.007, 0.067]$ and $[0.003, 0.014]$, overlap.  The Conley
+index is invariant under $f$-homotopies, and a sub-threshold candidate
+record of the corpus has no valid $f$: Axis~C excludes a valid
+completion of each of these cycles (\cref{sec:detector-axis-c}).  Any
+completion of the rule table, for example the stay-completion, is
+arbitrary, and the computed index therefore reflects the choice of
+completion.
+
+\paragraph{Consequence.} Standard invariants of dynamical systems that
+assume a self-map do not transfer directly.  A map-level approach
+needs to treat the case of no valid $f$ explicitly, through a
+pre-dynamical analog, a partial-function Conley framework, or a
+relation-valued model (\cref{sec:open-conley}).
+
+\subsection{Sheaf cohomology}\label{sec:landscape-sheaf}
+
+\paragraph{Invariant.} \v{C}ech $H^1$ of an extension-problem sheaf on
+the $3$-cells of $\prod \Delta^{m_i - 1}$.
+
+\paragraph{Target statement.} The group $H^1$ is nonzero at every
+sub-threshold good cycle and zero at every valid-system good cycle.
+
+\paragraph{Test.} We tested the standard sheaf, whose restriction maps
+are the natural projection; the single-privilege-propagation sheaf;
+the path / cycle-space sheaf on the lifted forced-neighborhood
+$1$-skeleton; and the sheaf parameterized by convergence depth.
+
+\paragraph{Failure.} The memo records that the restriction maps of
+the standard sheaf on shared $3$-cells are automatic, so that its
+\v{C}ech cohomology reduces to the cohomology of the nerve with
+constant coefficients.  On the four valid records on which the nerve
+was computed, at $n = 5$ and $n = 6$, $\beta_1$ takes the values $27$,
+$30$, $9937$ and $11179$, and $H^1$ therefore does not vanish where
+the target statement requires it to; on $16$ candidate records
+$\beta_1$ ranges from $0$ to $7201$.  Of the three non-standard
+variants, one gives $H^1 = 0$ on all $25$ records tested.  A second
+gives ratios $H^1 / |V|$ in $[0.102, 0.367]$ on $19$ candidate
+records, a range that lies between the ranges $[0.021, 0.064]$ and
+$[0.308, 0.480]$ of the valid records of the two witness families and
+overlaps the second.  The third was computed on one candidate record
+($29$ defects) and six valid records ($124$ to $2538$ defects), which
+supports no statement about the two classes.
+
+\paragraph{Consequence.} The four sheaves tested are local-cellular,
+and none separates the two classes on the records tested.  A sheaf
+whose restriction maps encode convergence or single-privilege
+violations non-locally was not tested (\cref{sec:open-sheaf}).
+
+\subsection{Arithmetic extraction}\label{sec:landscape-arith}
+
+\paragraph{Invariant.} A scalar arithmetic inequality on features of
+$\mathbf{m}$ that separates sub-threshold records from valid records.
+
+\paragraph{Target statement.} The inequality is provably independent
+of the condition $\prod m < \Bn$, and the separator is therefore not
+tautological.
+
+\paragraph{Test.} We fitted a 6-feature linear regression
+($R^2 = 0.809$, threshold accuracy $1.0$ on $25$ records) and a
+10-feature extension on $29$ records ($R^2 = 0.789$, in-sample
+accuracy $0.966$, leave-one-out accuracy $0.931$).
+
+\paragraph{Failure.} The memo records that the best approximation
+found is $\log \Bn - \log \prod m$, the threshold condition itself;
+the extraction is then tautological, because the records of the corpus are classified
+by $\prod m < \Bn$.  The threshold condition is not a validity criterion:
+at $n \in \{9, 10\}$ the systems of theorem~\mainnum{thm:non-extension} of the main paper are valid
+with $\prod m < \Bn$.  The further reading that
+$n_{\mathrm{bin}} \ge 3$ is the only separator is refuted by a test on
+the small-$n$ absorber witnesses, which are valid systems with three
+binary processors and on whose good cycles the LP of C1 is
+infeasible.
+
+\paragraph{Consequence.} A viable arithmetic inequality must be
+provably independent of $\prod m < \Bn$; the stored regression
+results hold fit statistics and the names of the features, and no test
+of such independence.  A later arithmetic attempt
+must commit in advance to a check that its separator is new with
+respect to the definition of the problem.
+
+\subsection{The common feature of the five failures}\label{sec:landscape-unify}
+
+\begin{remark}\label{obs:locus}
+Each of the five families was tested on between $6$ and $29$ records
+of the corpus, and no tested invariant separated the candidate
+records from the valid records in a way that the size of the record
+or the definition of the classes does not explain.  The tests do not
+locate an obstruction.  The memo reads them as showing that the
+obstruction to completing a candidate cycle resides in the joint
+interaction of the good cycle $C$, the mover sequence $\mu$, and the
+determined partial rule table $\detOf(gc)$; this reading is the
+memo's interpretation, and the records do not establish it.
+\end{remark}
+
+The observations in the five families are the following.
+\begin{itemize}[leftmargin=*]
+\item Flow decomposition: the two proof attempts stop at the steps at
+which a tube walk has no transport edge, and the target statement is
+false at $n = 6$ and at $n = 7$.
+\item Ambient topology: on the records of each test, no invariant
+separates the classes beyond the size of the record.
+\item Map-level invariants: the ranges of the computed pairs overlap
+on $19$ candidate and $6$ valid records, and the computed index
+depends on a chosen completion of the rule table.
+\item Sheaves: none of the four local-cellular sheaves separates the
+classes on the records tested.
+\item Arithmetic extraction: the only separator found is the
+threshold that defines the classes.
+\end{itemize}
+At $n = 9$, five candidate cycles without a valid completion
+and the good cycle of a valid system (theorem~\mainnum{thm:non-extension} of the main paper) lie on
+orderings of the same multiset $\{2^3, 3^5, 4\}$, and therefore no
+function of the multiset alone separates them.
+
+\subsection{Cycle-level quantities compared with the state product}\label{sec:landscape-currency}
+
+The attempts of
+\cref{sec:landscape-flow,sec:landscape-ambient,sec:landscape-map,sec:landscape-sheaf,sec:landscape-arith}
+seek a lower bound on $\prod m_i$, which counts the ambient
+configuration space.  A separate test concerns six quantities measured
+on a cycle $C$ with mover sequence $\mu$.  A \emph{context} is a
+quadruple (site, left value, own value, right value) that occurs in a
+configuration of $C$.  The six quantities are the number $L$ of
+configurations of $C$; the mover-pattern period $T_\mu$
+(\cref{def:lengths}); the number $\kappa_{\text{mover}}$ of distinct
+contexts of the mover at the $L$ steps; the number
+$\kappa_{\text{total}}$ of distinct contexts over all sites of all
+configurations of $C$; the sum $H_{\text{pos\,sum}}$, over the sites,
+of the entropy in bits of the value of the site along $C$; and the
+entropy $H_{\text{joint}}$ of the context over the $nL$ pairs of a
+configuration and a site.  If such a quantity $Q$ separated the valid
+records from the candidate records better than $\prod m_i$ does, in
+the measures of \cref{tab:currency-reframe}, a lower bound could take
+the form $Q \ge q(n)$, and the product bound would follow by counting.
+
+We computed the six quantities on the $97$ cycles of the file
+\texttt{cycles\_97\_cache.json}, a rebuild of the corpus of
+\cref{sec:detector-corpus} with $10$ valid and $87$ candidate records.
+The rebuild agrees with the corpus index on the state vector and the
+length of $96$ records; the remaining record, at $n = 8$, is the cycle
+of length $22$ on $(2, 2, 2, 2, 3, 3, 2, 5)$ in place of the cycle of
+length $46$ on $(2, 2, 2, 2, 2, 3, 3, 5)$.  The script
+\texttt{probes/audit\_v1.2/landscape/currency\_table.py} recomputes
+every entry of \cref{tab:currency-reframe} from these cycles, and its
+output is stored beside it.
+
+\begin{table}[!htbp]
+\centering
+\caption{Separation of the $9$ valid records at $n \le 9$ from the
+$87$ candidate records by each quantity $Q$, over
+$n \in \{5, \ldots, 9\}$; $n = 10$ has no candidate record, and the
+tenth valid record, at $n = 10$, enters no column.  At each $n$ the direction, valid above
+candidate or valid below, is the one with the larger gap between the
+extreme values of the two classes, and $\mathrm{AUC}_n$ is the
+fraction of (valid, candidate) pairs at that $n$ that are ordered in
+this direction, a tie counting $1/2$.  AUC is the mean of
+$\mathrm{AUC}_n$ over the five values of $n$, and $\mathrm{AUC}^{+}$
+is the same mean with the direction ``valid above'' at every $n$.
+``Strict $n$'' is the number of values of $n$ at which the two classes
+are strictly separated, in either direction.  CV is the coefficient of
+variation across $n$ of $\overline{Q}/n^k$, where $\overline{Q}$ is
+the mean of $Q$ over the valid records at $n$, minimized over
+$k \in \{0, 1, 2\}$.}\label{tab:currency-reframe}
+\begin{tabular}{l c c c c}
+\toprule
+quantity $Q$ & AUC & $\mathrm{AUC}^{+}$ & strict $n$ & CV \\\midrule
+$\log_2 \prod m_i$ & $1.000$ & $1.000$ & $5$ & $0.030$ \\
+$\prod m_i$ & $1.000$ & $1.000$ & $5$ & $1.048$ \\
+$H_{\text{pos\,sum}}$ & $0.882$ & $0.882$ & $3$ & $0.026$ \\
+$H_{\text{joint}}$ & $0.866$ & $0.666$ & $2$ & $0.029$ \\
+$L$ & $0.784$ & $0.584$ & $2$ & $0.228$ \\
+$T_\mu$ & $0.821$ & $0.621$ & $2$ & $0.228$ \\
+$\kappa_{\text{total}}$ & $0.782$ & $0.582$ & $2$ & $0.114$ \\
+$\kappa_{\text{mover}}$ & $0.697$ & $0.569$ & $2$ & $0.128$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The records of the corpus are classified by $\prod m_i < \Bn$ at each $n$
+(\cref{def:thresholds}), and the two product rows of
+\cref{tab:currency-reframe} therefore separate the valid records from
+the candidate records at every $n$ by construction.  The value $0.030$
+of the CV of $\log_2 \prod m_i$ is determined in the same way by the
+selection of the valid records: the $10$ valid records were selected
+from two witness families with products $32 \cdot 3^{n-4}$ and
+$4 \cdot 3^{n-2}$, and $\log_2 (\prod m_i) / n$ lies between $1.317$
+and $1.468$ on them; the CV uses the nine of them at $n \le 9$.  The row $L$ is the row of the stored report
+\texttt{phase1\_separation\_report.txt}; the period $T_\mu$ differs
+from $L$ on $30$ candidate records at $n \le 8$, on which
+$T_\mu = L/2$.  Among the six dynamical quantities, AUC lies between
+$0.697$ and $0.882$ and $\mathrm{AUC}^{+}$ between $0.569$ and
+$0.882$.  The strict-$n$ count is $3$ for $H_{\text{pos\,sum}}$, with
+the valid records above the candidate records at $n = 5, 6, 7$.  It is
+$2$ for each of the other five quantities: at $n = 7$ the two valid
+records lie above the four candidate records, and at $n = 9$ the valid
+record lies below the nine candidate records.
+
+At $n = 9$ the corpus has one valid record, the CLB strip cycle on
+$(2, 3, 3, 3, 3, 3, 3, 3, 2)$ at product $8748$, and nine candidate
+records at product $7776$, none of which has a valid completion
+(\cref{sec:detector-axis-c}).  The strip cycle has
+$L = T_\mu = 3n - 2 = 25$ (\S~\mainnum{sec:upper-clb} of the main paper),
+$\kappa_{\text{mover}} = 25$, $\kappa_{\text{total}} = 75$,
+$H_{\text{joint}} = 5.56$ and $H_{\text{pos\,sum}} = 12.08$.  On five
+of the six quantities all nine candidate records lie above the strip
+record: $L = T_\mu$ ranges from $39$ to $53$ on them,
+$\kappa_{\text{mover}}$ from $39$ to $47$, $\kappa_{\text{total}}$
+from $107$ to $133$, and $H_{\text{joint}}$ from $5.71$ to $6.17$.
+The value of $H_{\text{pos\,sum}}$ on the strip record lies inside the
+range of the candidate records, which runs from $10.08$ to $12.53$
+with five records below $12.08$ and four above.
+
+Five of the nine candidate cycles lie on orderings of
+$\{2^3, 3^5, 4\}$, which admits a valid system of the same product
+$7776$ (theorem~\mainnum{thm:non-extension} of the main paper).  The good cycle of that system,
+which is not a corpus record, has $L = 64$ configurations and
+per-site firing counts $(2, 6, 14, 16, 6, 6, 7, 5, 2)$
+(appendix~\mainnum{app:new-witnesses} of the main paper).  The mover pattern repeats $L / T_\mu$
+times around the cycle, and this number divides every per-site count;
+the counts have greatest common divisor $1$, and hence
+$T_\mu = L = 64$.  The strip cycle and this cycle, both good cycles of
+valid systems at $n = 9$, therefore have mover-pattern periods $25$
+and $64$, below and above the range $39$ to $53$ of the nine candidate
+cycles.
+
+\begin{remark}[Dynamical quantities and the state product]\label{obs:currency-null}
+On the $97$ cycles, none of the six dynamical quantities of
+\cref{tab:currency-reframe} has a higher AUC, a higher
+$\mathrm{AUC}^{+}$ or a higher strict-$n$ count than $\prod m_i$, and
+$\prod m_i$ separates the two classes by construction of the corpus.
+The same holds for the nine further quantities and normalizations of
+the stored summary \texttt{phase1\_separation\_summary.json}, whose
+largest AUC is $0.882$ and whose largest strict-$n$ count is $3$.  At
+$n = 9$ the valid strip record lies below all nine candidate records
+on $L$, $T_\mu$, $\kappa_{\text{mover}}$, $\kappa_{\text{total}}$ and
+$H_{\text{joint}}$, and inside their range on $H_{\text{pos\,sum}}$.
+These statements concern corpus records: the multiset
+$\{2^3, 3^5, 4\}$ carries five of the nine candidate records and
+admits a valid system (theorem~\mainnum{thm:non-extension} of the main paper).
+\end{remark}
+
+% =====================================================================
+\section{Open questions on the detectors and on the failed approaches}\label{sec:note-open}
+% =====================================================================
+
+\subsection{Directed cycles in the T+sided subgraph}\label{sec:open-tsided}
+
+Version~1.1 of the main paper conjectured that, for every candidate good
+cycle $gc$ on a state vector on $n \in \{5, 6, 7, 8\}$ processors with
+product below $32 \cdot 3^{n-4}$, the T+sided subgraph of the
+lifted-defect graph of $(gc, \detOf(gc))$ (\cref{sec:detector-graph})
+contains a directed cycle.  That statement is false at $n = 6$ and at
+$n = 7$.
+
+\begin{proposition}[Acyclic lifted-defect graphs below $32 \cdot 3^{n-4}$]\label{conj:tsided}
+For $n = 6$ and for $n = 7$ there is a candidate good cycle $gc$
+(\cref{def:record}) on a state vector on $n$ processors with product
+below $32 \cdot 3^{n-4}$ such that the lifted-defect graph of
+$(gc, \detOf(gc))$ (\cref{def:lifted}) contains no directed cycle; its
+T+sided subgraph then contains none either.
+\end{proposition}
+
+\begin{proof}
+The proof is a finite computation on two explicit cycles, in which a
+configuration $c$ is written as the string $c(0) c(1) \cdots c(n-1)$.
+On the state vector $(3, 2, 3, 3, 2, 2)$, of product $216 < 288$, let
+$gc_A$ be the sequence of $23$ configurations
+\begin{center}
+\small\ttfamily
+012110 010110 010010 012010 011010 011210 011200 011201\\
+211201 211200 111200 101200 100200 100000 101000 102000\\
+102200 102100 102110 102111 202111 202110 002110
+\end{center}
+and on $(3, 3, 2, 3, 3, 2, 2)$, of product $648 < 864$, let $gc_B$ be
+the sequence of $23$ configurations
+\begin{center}
+\small\ttfamily
+0110211 0110201 0110200 2110200 2210200 0210200 1210200 1010200\\
+1000200 1002200 1002000 1002100 1002110 1002111 2002111 2202111\\
+1202111 0202111 0102111 0112111 0111111 0111011 0110011
+\end{center}
+Each sequence is closed, its configurations are distinct, consecutive
+configurations differ in one coordinate, every processor moves, and no
+context receives two values; each is therefore a candidate good cycle.
+The lifted-defect graph of $(gc_A, \detOf(gc_A))$ has $139$ vertices
+and $158$ edges ($96$ transport, $43$ c\_right, $6$ c\_left and $13$
+c\_self), that of $(gc_B, \detOf(gc_B))$ has $197$ vertices and $173$
+edges ($140$ transport, $31$ c\_right and $2$ c\_left), and each of
+the two graphs has a topological order.  The script
+\texttt{tsided\_counterexamples.py} of the check directory
+(\cref{sec:detector}) carries out these verifications with an
+implementation of \cref{def:record,def:lifted} of its own and with
+\texttt{detlib.py}, which return the same graphs; the function
+\texttt{build\_lifted\_graph} of the corpus driver returns the same
+vertex and edge lists, and the LP of C1 on them is infeasible
+(\texttt{tsided\_counterexamples.out}).
+\end{proof}
+
+The two cycles of the proof were found by a randomized depth-first
+search for candidate good cycles during a check of version~1.2 of
+the main paper.  The
+script named in the proof runs a seeded search of the same kind on
+state vectors with entries from $2$ to $6$ and product below
+$32 \cdot 3^{n-4}$.  It returned $7788$ candidate good cycles, $2785$
+at $n = 5$, $3879$ at $n = 6$ and $1124$ at $n = 7$, and the
+lifted-defect graph is acyclic on none of the $2785$, on $9$ of the
+$3879$ and on $8$ of the $1124$; the search did not sample $n = 8$.
+The file \texttt{tsided\_counterexamples.json} stores the $19$ cycles
+with an acyclic graph, the two of the proof and these $17$.  Up to the
+symmetries of the ring (\cref{sec:detector-corpus}) they are $15$
+cycles.  The ten at $n = 6$ have lengths $21$, $22$ and $23$ and lie
+on rotations and reflections of the ring $(3, 2, 3, 3, 2, 2)$, of
+product $216$; the nine at $n = 7$ have lengths from $23$ to $34$ and
+products $576$, $648$, $720$ and $768$.  Four of the $19$ are the
+following, where $|V|$ and $|E|$ are the numbers of vertices and of
+edges of the lifted-defect graph and the last column gives the size of
+the sink kernel and the number of non-good configurations.
+
+\begin{center}
+\begin{tabular}{l r r r r r}
+\toprule
+state vector & $\prod_i m_i$ & $L$ & $|V|$ & $|E|$ & $|\SK|$ of $|\mathrm{NG}|$\\\midrule
+$(3, 2, 3, 3, 2, 2)$    & $216$ & $23$ & $139$ & $158$ & $151$ of $193$\\
+$(2, 3, 2, 3, 3, 2)$    & $216$ & $21$ & $133$ & $142$ & $103$ of $195$\\
+$(3, 3, 2, 3, 3, 2, 2)$ & $648$ & $23$ & $197$ & $173$ & $220$ of $625$\\
+$(3, 2, 2, 3, 4, 2, 2)$ & $576$ & $28$ & $224$ & $246$ & $309$ of $548$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On the corpus the T+sided subgraph contains a directed cycle on each
+of the $83$ LP-feasible records, among them all $78$ sub-threshold
+records at $n \in \{5, \ldots, 8\}$ (\cref{sec:detector-tsided}).  Each
+corpus cycle is the first cycle that a fixed depth-first enumerator
+returns on its state vector (\cref{sec:detector-corpus}), and the
+corpus is therefore not a representative sample of the candidate good
+cycles below the product.  The sink kernel is nonempty on each of the
+$19$ cycles, and none of them is the good cycle of a valid system
+(\cref{sec:detector-axis-c}); \cref{conj:tsided} has no consequence
+for $\Mn$.  At $n = 5$ and at $n = 8$ we have neither a proof nor a
+counterexample of the statement of version~1.1: the search returned no
+cycle with an acyclic graph at $n = 5$ and did not sample $n = 8$.
+The proof attempt of
+\cref{sec:detector-tsided} stops at the steps of a tube walk that have
+no transport edge (\cref{sec:landscape-flow}).
+
+Version~1.0 posed the statement for $n \ge 9$ as well, for
+every good cycle with product below $4 \cdot 3^{n-2}$.  That form is
+false for a further reason: the good cycle of a valid system has an empty sink
+kernel (\cref{sec:detector-axis-c}) and by \cref{lem:lift-projection}
+its lifted-defect graph therefore has no directed cycle; the systems of
+theorem~\mainnum{thm:non-extension} of the main paper at $n = 9$ and $n = 10$ have products
+$7776 < 4 \cdot 3^{7}$ and $23328 < 4 \cdot 3^{8}$.  The form also
+fails on four candidate records of the corpus at $n = 9$ with product
+$7776$, whose lifted-defect graphs have no directed cycle
+(\cref{sec:detector-n9-counterexamples}).
+
+\subsection{Sink-kernel nonemptiness for $5 \le n \le 8$}\label{sec:open-axis-c}
+
+\begin{conjecture}[Axis C, $5 \le n \le 8$]\label{conj:axis-c}
+For every candidate good cycle $gc$ on a state vector on
+$n \in \{5, 6, 7, 8\}$ processors with product below
+$32 \cdot 3^{n-4}$, the sink kernel $\SK(\detOf(gc))$ of the forced-NG
+digraph (\cref{sec:detector-axis-c}) is nonempty.
+\end{conjecture}
+
+By the monotonicity statement of \cref{sec:detector-axis-c}, the good
+cycle of a valid system has $\SK(\detOf) = \emptyset$.  A valid system
+with product below $32 \cdot 3^{n-4}$ at $n = 7$ or at $n = 8$ would
+therefore refute \cref{conj:axis-c} through its good cycle, and in
+this sense the conjecture implies the bound of Conjecture~\mainnum{conj:lb-allN} of the main paper at
+these $n$.  The converse implication is open at every
+$n \in \{5, \ldots, 8\}$, including $n = 5$ and $n = 6$, where the
+bound is proved with computation:
+the bound says that no candidate good cycle below the product has a
+valid completion, and we have no proof that such a cycle has a
+nonempty sink kernel.  A directed cycle of the lifted-defect graph
+gives a nonempty sink kernel (\cref{lem:lift-projection}), and a
+nonempty sink kernel does not give such a cycle: the sink kernel is
+nonempty on each of the $19$ cycles of \cref{sec:open-tsided}, whose
+lifted-defect graphs are acyclic.
+
+The evidence for \cref{conj:axis-c} consists of two sets of cycles.
+Axis~C fires on the $78$ sub-threshold records of the corpus at
+$n \in \{5, \ldots, 8\}$ (\cref{sec:detector-axis-c}); these records
+carry $45$ distinct sequences of configurations, which are $39$ cycles
+up to the symmetries of the ring, and $19$ of the $78$ records carry
+one cycle on the states $0$ and $1$ (\cref{sec:detector-corpus};
+\texttt{cycles\_up\_to\_symmetry.out} in the check directory).
+Axis~C also fires on each of the $7788$ candidate good cycles of the
+seeded search of \cref{sec:open-tsided}, which are $2785$, $3879$ and
+$1124$ cycles at $n = 5$, $6$ and $7$ and none at $n = 8$
+(\texttt{tsided\_counterexamples.out}).  Each verdict shows that one
+cycle has no valid completion, whereas the conjecture quantifies over
+all candidate good cycles below the product.  At $n = 8$ the only
+evidence is that of the corpus: $59$ records, which carry $27$
+distinct sequences and $23$ cycles up to symmetry, $19$ of the
+records with one all-binary cycle, and each cycle is the first that a
+fixed enumerator returns on its state vector.  Evidence of the same
+kind, a directed cycle on each of the $83$ LP-feasible corpus records
+and on the $1898$ sampled records of \cref{app:lndsc-peel}, preceded
+the failure of the statement of version~1.1 on the T+sided subgraph,
+which the seeded search refuted on $17$ of its $7788$ cycles
+(\cref{sec:open-tsided}).
+
+Two facts on the status of \cref{conj:axis-c} hold together.  The
+conjecture implies the bound of Conjecture~\mainnum{conj:lb-allN} of the main paper at $n = 7$ and at
+$n = 8$.  The verdicts listed above are not evidence for that bound:
+neither set of cycles comes from a search for the good cycle of a
+valid system, and at $n = 9$ Axis~C fires on all nine candidate
+records of product $7776$, although a valid system of that product
+exists (theorem~\mainnum{thm:non-extension} of the main paper).  The statement is therefore kept
+as a conjecture on the tested cycles alone, and at $n = 7$ and
+$n = 8$ it is at least as strong as a bound on $\Mn$ for which the
+main paper and this note have no evidence.
+
+The conjecture is not stated for $n \ge 9$, where v1.0 posed it for
+the records produced by the enumeration pipeline with
+$\prod m_i < 4 \cdot 3^{n-2}$.  Read over all candidate records, that
+form is false: the good cycles of the systems of
+theorem~\mainnum{thm:non-extension} of the main paper at $n = 9$ and $n = 10$ are such records and
+have $\SK(\detOf) = \emptyset$.  Read over the records that a
+budget-limited pipeline surfaces, it carries no information about
+$\Mn$ (\cref{sec:detector-axis-c}).  With
+the threshold $32 \cdot 3^{n-4}$ in place of $4 \cdot 3^{n-2}$, the
+statement at $n \ge 9$ would imply the lower bound of
+Conjecture~\mainnum{conj:lb-allN} of the main paper, for which there is no evidence at $n \ge 9$: the
+nine $n = 9$ corpus records have product $7776$, and the corpus has no
+$n = 9$ record below it.
+\begin{enumerate}[label=\textbf{Problem~\arabic*.},ref=\arabic*,leftmargin=*,series=openproblems]
+\item Prove or refute: on every candidate good cycle on an ordering
+of $\{2^3, 3^5, 4\}$ in which the three binary processors are
+pairwise non-adjacent, the sink kernel is nonempty.  A proof shows
+that no such ordering carries a valid system; a refutation is one
+candidate good cycle on such an ordering with an empty sink kernel.
+The sink kernel is nonempty on the four records of this kind in the
+corpus (\cref{sec:detector-n9-counterexamples}): in the order of the
+table of that section, their sink kernels have $12$, $16$, $38$ and
+$12$ nontrivial SCCs, and the largest SCCs have $1020$, $1050$,
+$1185$ and $930$ configurations.
+\end{enumerate}
+
+\subsection{A map-level invariant without a self-map}\label{sec:open-conley}
+
+The Conley index of \cref{sec:landscape-map} needs a self-map, and a
+candidate record has no valid one.  A direction that was not pursued
+is a map-level invariant that is defined from the partial rule table
+$\detOf(gc)$ without a completion, for example a partial-function
+Conley index or relation-valued homotopy.  We state no problem here,
+because we have no criterion that such an invariant would have to
+meet beyond that of a detector of \cref{sec:detector}.
+
+\subsection{A sheaf with non-local restriction maps}\label{sec:open-sheaf}
+
+The local-cellular sheaves tested in \cref{sec:landscape-sheaf} do
+not separate the two classes of records.  A direction that was not
+pursued is a sheaf whose restriction maps encode the propagation of
+convergence or of single-privilege violations non-locally, with its
+$H^1$ computed on the $97$ records of the corpus.  This is a remark
+on a direction and not a posed problem.
+
+% =====================================================================
+\appendix
+% =====================================================================
+
+\section{The circulation detector: formal construction}\label{app:detector}
+
+\subsection{Lifted-graph vertex set}\label{app:detector-vertex}
+
+For a candidate good cycle $gc = [c_0, \ldots, c_{L-1}]$ on
+$\mathbf{m}$, the lifted-defect graph of \cref{def:lifted} has the
+vertex set
+\[
+   V_{\mathrm{lift}}(gc) = \bigl\{ (k, q, a) : k \in \mathrm{Fin}(L),\,
+     q \in \mathrm{Fin}(n),\, a \in V_q,\,
+     a \ne c_k(q),\, c_k[q := a] \notin gc \bigr\}
+\]
+with projection $\pi(k, q, a) = c_k[q := a]$, where $V_q$ is the set
+of states that the processor $q$ takes on $gc$.  A configuration
+$c_k[q := a]$ with $a \ne c_k(q)$ is value-consistent with $gc$ if
+and only if $a \in V_q$, and the set $T$ of the projections of the
+vertices is therefore the set of the configurations of the Hamming-$1$
+tube $T_{N_1}(gc)$ (\cref{sec:prelim-objects}) that do not lie on
+$gc$.  The condition $c_k[q := a] \notin gc$ excludes, among others,
+the configuration $c_{k+1}$, which differs from $c_k$ in one
+coordinate.  A configuration $x \in T$ is the projection of one
+vertex for each step $k$ at which $x$ and $c_k$ differ in a single
+coordinate, and of no other vertex.  The vertex set, and with it the
+graph for $\delta = \detOf(gc)$, is determined by the sequence $gc$
+alone: the state counts $\mathbf{m}$ do not enter \cref{def:lifted},
+and two records with the same sequence of configurations have the same
+lifted-defect graph.
+
+\subsection{Edge taxonomy}\label{app:detector-edges}
+
+The edge rule of \cref{def:lifted} rests on two facts, which we prove
+for a vertex $v = (k, q, a)$ with projection $x$ and a processor $p$
+such that $\delta$ has a move entry at $(x, p)$ with a forced
+successor $x'$ that does not lie on $gc$.
+
+Suppose first that $p \notin \{q - 1, q, q + 1\}$.  The context of
+$p$ in $x$ is then the context of $p$ in $c_k$, on which
+$\detOf(gc)$, and hence $\delta$, takes the value $c_{k+1}(p)$.  The
+entry is a move entry, hence $c_{k+1}(p) \ne c_k(p)$, that is,
+$p = \mathrm{mov}_k$.  It follows that $x' = c_{k+1}[q := a]$ and
+that $a \ne c_k(q) = c_{k+1}(q)$, and $(k + 1, q, a)$ is therefore a
+vertex with projection $x'$.  A transport edge is thus fired by the
+mover of its step and advances the step index by one while the pair
+$(q, a)$ stays fixed.
+
+Suppose next that $p \in \{q - 1, q, q + 1\}$.  A vertex
+$(k', q', a')$ with projection $x'$ has as its defect coordinate $q'$
+the single coordinate at which $x'$ and $c_{k'}$ differ, and
+$a' = x'(q')$; each step index $k'$ therefore carries at most one
+vertex with projection $x'$, and the vertex of least step index with
+this projection is unique when one exists.  The context of $p$ in $x$
+contains the coordinate $q$ and differs from the context of $p$ in
+$c_k$.  An edge of type c\_self, c\_left or c\_right is therefore
+fired by a processor that need not be $\mathrm{mov}_k$, and its head
+need not have the step index $k + 1$.
+
+The two cases cover every processor $p$, and the four types are
+therefore the only ones.  The $97$ lifted-defect graphs of the corpus
+of \cref{sec:detector-corpus} have $23618$ vertices and $25850$ edges:
+$17338$ transport edges, $4898$ c\_right edges, $1697$ c\_left edges
+and $1917$ c\_self edges.  Of the $25850$ edges, $17954$ are fired by
+$\mathrm{mov}_k$ and $17462$ lead to the step $k + 1$
+(\texttt{check\_corpus.out} in the check directory of
+\cref{sec:detector}).  The function \texttt{build\_lifted\_graph} of
+the corpus drivers lists the vertices in the lexicographic order of
+$(k, q, a)$ and, for each vertex, the processors $p$ in increasing
+order.  It reserves a fifth type for a move entry at a processor
+outside $\{q - 1, q, q + 1\}$ other than $\mathrm{mov}_k$; by the
+first case no such entry exists, and the fifth type is empty on all
+$97$ records.
+
+\subsection{LP formulation}\label{app:detector-lp}
+
+The circulation detector is the linear program
+\[
+   \text{find } \Phi : E_{\mathrm{lift}} \to \mathbb{Q}_{\ge 0}
+   \text{ such that } B \Phi = 0 \text{ and }
+   \textstyle\sum_{e} \Phi_e = 1,
+\]
+where $B$ is the (vertex $\times$ edge) incidence matrix of the
+lifted-defect digraph, with $B_{v, e} = +1$ if the edge $e$ enters the
+vertex $v$, $B_{v, e} = -1$ if $e$ leaves $v$, and $B_{v, e} = 0$
+otherwise.  The positive-mass normalization
+$\sum_e \Phi_e = 1$ implements the $\Phi \ne 0$ condition as a
+linear constraint suitable for a standard LP solver.
+
+The corpus drivers solve the equivalent program that maximises
+$\sum_e \Phi_e$ subject to $B \Phi = 0$ and $0 \le \Phi_e \le 1$, with
+\texttt{scipy.optimize.linprog} (method HiGHS, floating point), and
+they report a record as LP-feasible when the optimum exceeds
+$10^{-9}$; the two programs have the same verdict, because a nonzero
+nonnegative circulation can be scaled.  Each verdict of the corpus is
+confirmed by an exact certificate that does not use the solver.  For
+each of the $83$ LP-feasible records, the file
+\texttt{lp\_certificates.json} of the check directory of
+\cref{sec:detector} holds a directed cycle of the lifted-defect graph,
+which \texttt{check\_corpus.py} verifies edge by edge and which gives
+the circulation that is constant on the edges of the cycle and zero
+elsewhere; for each of the $14$ LP-infeasible records it holds a
+topological order.  A rerun of the solver with the
+pinned versions returns the stored verdict on all $97$ records and a
+solution with values in $\{0, 1\}$ on each
+(\texttt{lp\_resolve.out}).
+
+Infeasibility verdicts on the corpus are also shipped as
+integer-valued topological-sort certificates, which are the
+Farkas witnesses for this LP form: for each of the $14$ LP-infeasible
+records (four small-$n$ absorbers w5..w8, six CLB ternary-strip
+records at $n \in \{5, \ldots, 10\}$, and the four LP-infeasible $n = 9$ candidate
+records of \cref{sec:detector-n9-counterexamples}), the artifact
+\texttt{farkas\_certificates.json} (\cref{app:manifest}) contains
+the vertex list, the edge list and an explicit vector
+$y : V_{\mathrm{lift}} \to \mathbb{Z}_{\ge 0}$ (\texttt{topo\_order})
+such that for every edge $(s, t) \in E_{\mathrm{lift}}$,
+$y[t] > y[s]$.  Any non-zero non-negative circulation $\Phi$ would
+satisfy
+\[
+   0 = y^\top (B \Phi) = \sum_{e \in E_{\mathrm{lift}}} \Phi_e \bigl(y[t(e)] - y[s(e)]\bigr)
+     \ge \sum_e \Phi_e \cdot 1 > 0,
+\]
+a contradiction; equivalently, the lifted-defect digraph is a DAG
+(a topological sort exists if and only if there is no directed
+cycle).  The standalone verifier \texttt{farkas\_verify.py}
+(\cref{app:manifest}) takes the certificate JSON, rechecks $y[t]
+> y[s]$ on every edge of every record, and exits
+with a status equal to the number of records that fail (expected
+$0$).  The check is combinatorial: it uses no LP solver, no
+floating-point arithmetic and no external dependency.  The vertex
+lists and the edge lists of the $14$ certificates equal those of the
+graphs recomputed from \cref{def:lifted}
+(\texttt{check\_corpus.out}).  The repository also contains
+\texttt{exact\_check.py}, a checker for rational LP solutions; no
+solution file is stored for it and no driver calls it, and the
+verdicts above do not depend on it.
+
+\subsection{Hoffman correspondence}\label{app:detector-hoffman}
+
+\begin{proposition}\label{prop:hoffman}
+The LP of \cref{app:detector-lp} is feasible if and only if the
+lifted-defect digraph contains a directed cycle.
+\end{proposition}
+\begin{proof}
+If the digraph contains a directed cycle with $r$ edges, the vector
+$\Phi$ with $\Phi_e = 1/r$ on these edges and $\Phi_e = 0$ on the
+others is feasible.  Conversely, let $\Phi$ be feasible, and let $e_0$
+be an edge with $\Phi_{e_0} > 0$.  The equation $B \Phi = 0$ states
+that at every vertex the flow on the entering edges equals the flow on
+the leaving edges, and the head of an edge with positive flow
+therefore has a leaving edge with positive flow.  Starting from $e_0$
+and choosing such an edge at each head gives an infinite walk on edges
+with positive flow; the digraph is finite, the walk therefore visits
+some vertex twice, and its part between two visits is a closed walk,
+which contains a directed cycle.
+\end{proof}
+
+Hoffman's circulation theorem~\cite{Hoffman1960} gives the
+corresponding criterion for circulations with lower and upper bounds
+on the edges.
+
+\subsection{The $29$-record corpus}\label{app:detector-corpus}
+
+The file \texttt{corpus.json} holds the $29$ records of the corpus of
+\cref{sec:detector-corpus} that the driver
+\texttt{probe\_wave4\_combined\_2026-05-03.py} (\cref{app:manifest})
+builds, namely the $19$ core records and the $10$ valid-system
+records.  The output of that driver, \texttt{phaseW4\_results.json},
+also stores the edge types in the support of the LP solution that the
+solver returned in that run.  \Cref{tab:corpus-full} lists the $29$
+records with their state vectors, products, lifted-graph edge counts,
+LP and restricted-LP verdicts, support fractions and hashes, and
+\cref{tab:corpus-sample} repeats ten of its rows.
+
+The support fractions of the candidate rows are those of the stored
+run; they describe the solution that the solver returned and are not
+determined by the record (\cref{app:detector-stats}).  Pooled over the
+$19$ candidate rows they are transport $65.7\%$, c\_right $33.2\%$,
+c\_left $0.3\%$ and c\_self $0.8\%$, and the means of the per-record
+fractions are $60.3\%$, $37.6\%$, $0.8\%$ and $1.3\%$.  The $29$
+records are records of the canonical $97$-record corpus, with the same
+stored values.  The identifier \texttt{f4b017b1f57687cc} of
+\texttt{corpus\_canonical.json} is its metadata field
+\texttt{overall\_hash\_16}, the first $16$ hexadecimal digits of the
+SHA-256 hash of the list of the triples (record id, record hash,
+Axis~C verdict) in compact JSON.  It is not a hash of the file, whose
+SHA-256 hash begins with \texttt{c242f7272c89ca0f}.  The script
+\texttt{check\_corpus.py} of the check directory of
+\cref{sec:detector} recomputes this identifier, the record hashes and
+the hash column of \cref{tab:corpus-full}; the stored record hash of
+the record on $(2, 2, 2, 2, 2, 3, 3, 5)$ predates the completion of
+its Axis~C fields and is the only one that the recipe does not
+reproduce.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{The $29$ records of \texttt{corpus.json}, with the values of
+\texttt{phaseW4\_results.json}, the output of
+\texttt{probe\_wave4\_combined\_2026-05-03.py}
+(\cref{sec:detector-corpus}).  Rows partition into $19$ sub-threshold
+candidates ($8$ at $n = 5$, $7$ at $n = 6$, $4$ at $n = 7$), $4$
+small-$n$ absorbers, and $6$ ternary-strip (CLB) witnesses.  Columns:
+row number; $n$; state vector $\mathbf{m}$; record class (sub =
+sub-threshold candidate, abs = small-$n$ absorber, tri = ternary
+strip); $\prod_i m_i$; reference threshold $\Bn$ of \cref{def:Bn} (equal
+to $\Mn$ at $n = 5$ and $n = 6$, an upper bound for $\Mn$ at the other $n$ shown);
+source of the good cycle $gc$
+(enum = the function \texttt{enumerate\_cycles} of the driver,
+witness = stored valid system); LP status; restricted LP status with
+c\_self edges deleted; lifted-graph edge count $|E|$; fractions of the
+support of the stored LP solution in the order (transport, c\_right,
+c\_left, c\_self), given as percentages; hash of the row (first $8$
+hexadecimal digits of the SHA-256 hash of the compact JSON object with
+the sorted keys \texttt{n}, \texttt{ms}, \texttt{product},
+\texttt{nE\_lift}, \texttt{feasible} and
+\texttt{supp\_edge\_type\_hist}, with the values of
+\texttt{phaseW4\_results.json} and with \texttt{null} as the last
+value on the LP-infeasible rows).}\label{tab:corpus-full}
+\begin{tabular}{r c l l r r l l l r l l}
+\toprule
+\# & $n$ & $\mathbf{m}$ & cls & $\prod m$ & $\Bn$ & $gc$ & LP & LP$^{-\mathrm{self}}$ & $|E|$ & flow \% & hash\\\midrule
+\multicolumn{12}{c}{\emph{Sub-threshold candidates (19; all LP feasible)}}\\\midrule
+ 1 & 5 & $(2,2,2,2,2)$       & sub & $32$  & $96$  & enum & f & f &  40 & 33.3/66.7/0.0/0.0 & \texttt{409d60b2}\\
+ 2 & 5 & $(2,2,2,2,4)$       & sub & $64$  & $96$  & enum & f & f &  40 & 33.3/66.7/0.0/0.0 & \texttt{cb2704f8}\\
+ 3 & 5 & $(2,2,2,3,2)$       & sub & $48$  & $96$  & enum & f & f &  60 & 50.0/50.0/0.0/0.0 & \texttt{20d5eaef}\\
+ 4 & 5 & $(2,2,2,4,2)$       & sub & $64$  & $96$  & enum & f & f &  60 & 57.1/42.9/0.0/0.0 & \texttt{648c3c2c}\\
+ 5 & 5 & $(2,2,3,2,2)$       & sub & $48$  & $96$  & enum & f & f &  60 & 42.9/50.0/7.1/0.0 & \texttt{490e6659}\\
+ 6 & 5 & $(2,2,3,3,2)$       & sub & $72$  & $96$  & enum & f & f &  76 & 50.0/43.8/0.0/6.2 & \texttt{14e72cb2}\\
+ 7 & 5 & $(2,2,5,2,2)$       & sub & $80$  & $96$  & enum & f & f &  83 & 61.1/33.3/0.0/5.6 & \texttt{1f1356f2}\\
+ 8 & 5 & $(2,3,2,2,3)$       & sub & $72$  & $96$  & enum & f & f &  60 & 50.0/42.9/7.1/0.0 & \texttt{52ef153f}\\
+ 9 & 6 & $(2,2,2,2,2,2)$     & sub & $64$  & $288$ & enum & f & f &  60 & 41.7/58.3/0.0/0.0 & \texttt{12494377}\\
+10 & 6 & $(2,2,2,2,6,2)$     & sub & $192$ & $288$ & enum & f & f & 119 & 77.5/22.5/0.0/0.0 & \texttt{106266e2}\\
+11 & 6 & $(2,2,2,5,2,2)$     & sub & $160$ & $288$ & enum & f & f & 124 & 67.5/32.5/0.0/0.0 & \texttt{214b19b5}\\
+12 & 6 & $(2,2,3,3,3,2)$     & sub & $216$ & $288$ & enum & f & f & 145 & 68.2/27.3/0.0/4.5 & \texttt{7c5cdd57}\\
+13 & 6 & $(2,3,3,2,3,2)$     & sub & $216$ & $288$ & enum & f & f & 168 & 59.1/31.8/0.0/9.1 & \texttt{bf466e5b}\\
+14 & 6 & $(2,5,2,3,2,2)$     & sub & $240$ & $288$ & enum & f & f & 145 & 69.0/31.0/0.0/0.0 & \texttt{deae2c28}\\
+15 & 6 & $(3,2,2,4,2,2)$     & sub & $192$ & $288$ & enum & f & f & 105 & 73.5/26.5/0.0/0.0 & \texttt{526cc40d}\\
+16 & 7 & $(2,2,2,2,2,2,2)$   & sub & $128$ & $864$ & enum & f & f &  84 & 75.0/25.0/0.0/0.0 & \texttt{58165611}\\
+17 & 7 & $(2,3,2,2,5,2,3)$   & sub & $720$ & $864$ & enum & f & f & 125 & 79.4/20.6/0.0/0.0 & \texttt{6ef77873}\\
+18 & 7 & $(2,4,2,3,2,2,3)$   & sub & $576$ & $864$ & enum & f & f & 125 & 79.4/20.6/0.0/0.0 & \texttt{4c8a499b}\\
+19 & 7 & $(3,2,2,2,2,3,4)$   & sub & $576$ & $864$ & enum & f & f & 110 & 78.1/21.9/0.0/0.0 & \texttt{072a5a36}\\\midrule
+\multicolumn{12}{c}{\emph{Small-$n$ absorber (4; all LP infeasible; product $32 \cdot 3^{n-4}$, equal to $\Mn$ at $n = 5$ and $n = 6$)}}\\\midrule
+20 & 5 & $(2,2,2,3,4)$       & abs & $96$   & $96$   & witness & i & n/a & 142 & n/a & \texttt{6651df35}\\
+21 & 6 & $(2,2,2,4,3,3)$     & abs & $288$  & $288$  & witness & i & n/a & 282 & n/a & \texttt{163da56f}\\
+22 & 7 & $(3,2,2,2,3,4,3)$   & abs & $864$  & $864$  & witness & i & n/a & 529 & n/a & \texttt{a8a25d37}\\
+23 & 8 & $(2,2,3,4,3,3,2,3)$ & abs & $2592$ & $2592$ & witness & i & n/a & 748 & n/a & \texttt{6e4bf101}\\\midrule
+\multicolumn{12}{c}{\emph{Ternary-strip (6; all LP infeasible; valid, product above $\Mn$ at every $n$ shown)}}\\\midrule
+24 & 5  & $(2,3,3,3,2)$                    & tri & $108$   & $96$    & witness & i & n/a &  70 & n/a & \texttt{1e3c1971}\\
+25 & 6  & $(2,3,3,3,3,2)$                  & tri & $324$   & $288$   & witness & i & n/a & 113 & n/a & \texttt{ce483a81}\\
+26 & 7  & $(2,3,3,3,3,3,2)$                & tri & $972$   & $864$   & witness & i & n/a & 168 & n/a & \texttt{d2b44411}\\
+27 & 8  & $(2,3,3,3,3,3,3,2)$              & tri & $2916$  & $2592$  & witness & i & n/a & 235 & n/a & \texttt{6fa61731}\\
+28 & 9  & $(2,3,3,3,3,3,3,3,2)$            & tri & $8748$  & $8748$  & witness & i & n/a & 314 & n/a & \texttt{63477fa4}\\
+29 & 10 & $(2,3,3,3,3,3,3,3,3,2)$          & tri & $26244$ & $26244$ & witness & i & n/a & 405 & n/a & \texttt{eed54a4a}\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\textit{Notes.} ``f'' $=$ feasible, ``i'' $=$ infeasible, ``n/a'' $=$
+the restricted-LP column only applies to LP-feasible records;
+``LP$^{-\mathrm{self}}$'' is the LP of \cref{app:detector-lp} with
+c\_self edges deleted from $E_{\mathrm{lift}}$.  The candidate rows
+are the core records of \cref{sec:detector-corpus}; the row numbers
+are those of this table and differ from the record ids of the corpus
+files.  On the ten valid-system rows the dictionary is the full rule
+table and $|E|$ counts the edges under it; with $\detOf(gc)$ in its
+place the graphs have $93$, $241$, $447$ and $632$ edges (rows
+$20$--$23$) and $56$, $97$, $150$, $215$, $292$ and $381$ edges (rows
+$24$--$29$), and they are acyclic as well.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Representative corpus records (sample of the $29$).}\label{tab:corpus-sample}
+\begin{tabular}{l l l l}
+\toprule
+class & $n$ & $\mathbf{m}$ & LP\\\midrule
+sub-threshold       & $5$ & $(2, 2, 2, 3, 2)$ & feasible\\
+sub-threshold       & $5$ & $(2, 2, 3, 3, 2)$ & feasible\\
+sub-threshold       & $6$ & $(2, 2, 3, 3, 3, 2)$ & feasible\\
+sub-threshold       & $7$ & $(3, 2, 2, 2, 2, 3, 4)$ & feasible\\
+small-$n$ absorber  & $5$ & $(2, 2, 2, 3, 4)$ & infeasible\\
+small-$n$ absorber  & $6$ & $(2, 2, 2, 4, 3, 3)$ & infeasible\\
+small-$n$ absorber  & $7$ & $(3, 2, 2, 2, 3, 4, 3)$ & infeasible\\
+small-$n$ absorber  & $8$ & $(2, 2, 3, 4, 3, 3, 2, 3)$ & infeasible\\
+ternary-strip (CLB) & $9$ & $(2, 3, 3, 3, 3, 3, 3, 3, 2)$ & infeasible\\
+ternary-strip (CLB) & $10$ & $(2, 3, 3, 3, 3, 3, 3, 3, 3, 2)$ & infeasible\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Edge-type support statistics and perturbation tests}\label{app:detector-stats}
+
+The support fractions of \cref{tab:corpus-full} are read off the
+solution that the LP solver returned in the stored run.  In that run
+c\_self edges are in the support on rows $6$, $7$, $12$ and $13$, and
+c\_left edges on rows $5$ and $8$; the supports of the $19$ candidate
+rows together hold $642$ edges, of which $422$ are transport edges,
+$213$ c\_right edges, $2$ c\_left edges and $5$ c\_self edges.  A
+rerun with the same versions of the solver
+(\texttt{lp\_resolve.out} in the check directory of
+\cref{sec:detector}) returns the stored verdict and the stored support
+size on every record of the corpus, and a different support on
+row~$13$, with $3$ c\_self edges in place of $2$.  With the c\_self
+edges deleted, the rerun returns supports of $427$ transport edges,
+$213$ c\_right edges and $2$ c\_left edges on the $19$ rows
+($66.5\%$, $33.2\%$ and $0.3\%$), which are the figures stored in
+\texttt{phaseW6\_t2\_structure.json}.
+
+Reversing the order of the configurations gives a candidate good
+cycle on $7$ of the $19$ core records; on the other $12$ the reversed
+sequence has conflicting dictionary entries.  On the $7$ records the
+reversal exchanges the numbers of c\_left and c\_right edges of the
+lifted-defect graph and leaves the numbers of transport and c\_self
+edges unchanged, and the support returned by the solver follows the
+same exchange on $6$ of them.
+
+The stored perturbation data (\texttt{phaseW3\_results.json}) cover
+three variants of the construction, each run on $11$ records, namely
+rows $1$--$5$ of \cref{tab:corpus-full} and the six ternary-strip
+records.  The first variant adds edges into a new vertex without
+out-edges for the forced successors that lie on $gc$, the second uses
+all states of $q$ in place of $V_q$ in the vertex set, and the third
+adds edges into a new vertex without out-edges for the forced
+successors that lie outside the tube.  No verdict changes in the $33$
+runs, in the stored data and in a rerun; the first and the third
+variant cannot change a verdict, because a vertex without out-edges
+lies on no directed cycle.
+
+\subsection{Status of the corpus separation}\label{app:detector-status}
+
+On the $29$ records of \cref{tab:corpus-full} the LP verdict coincides
+with the record class: the $19$ sub-threshold candidate records, all
+at $n \le 7$, are LP-feasible, and the $10$ valid-system records are
+LP-infeasible.  The second half of this statement holds for every
+valid system (\cref{sec:detector}).  The first half is a statement on
+$19$ records, which carry $18$ distinct sequences of configurations
+and $16$ cycles up to the symmetries of the ring
+(\cref{sec:detector-corpus}; \texttt{cycles\_up\_to\_symmetry.out} in
+the check directory).  Each verdict concerns one candidate
+cycle (\cref{rem:Bn-reference,sec:detector-summary}), and the
+statement does not extend to all candidate good cycles below the
+reference product (\cref{conj:tsided}).
+
+\section{Detailed failed-approach descriptions}\label{app:landscape-detail}
+
+Every approach recorded in this appendix was an attempt to prove a
+lower bound of the form $\Mn \ge \Bn$; those of \cref{app:lndsc-topo}
+are surveyed by family in \cref{sec:landscape}.  The bound
+$\Mn \ge 4 \cdot 3^{n-2}$, stated for $n \ge 9$, is false at $n = 9$
+and $n = 10$, where the systems of appendix~\mainnum{app:new-witnesses} of the main paper are valid
+with product below $\Bn$ (theorem~\mainnum{thm:non-extension} of the main paper); the bound
+$\Mn \ge 32 \cdot 3^{n-4}$ is proved with computation at $n = 5$ and
+$n = 6$ (theorem~\mainnum{thm:exact-values} of the main paper) and is a conjecture for $n \in \{7, 8\}$
+(Conjecture~\mainnum{conj:lb-allN} of the main paper).  Where an entry reports data at $n \ge 9$, the
+data describe the candidate cycles that were sampled and are not
+evidence for a lower bound.  The source of the entries is the project
+memo \texttt{docs/lean\_docs/lb\_all\_paths\_history.md}
+(\cref{app:manifest}): its $\S\S1$--$7$ correspond in order to the
+first seven subsections below, and its $\S10$ to
+\cref{app:lndsc-topo}.  A statement introduced by ``the memo records''
+rests on the memo alone.  A number given with the name of a result
+file was read from that file by the script
+\texttt{probes/audit\_v1.2/landscape/landscape\_raw\_check.py}, whose
+output is stored beside it; the files named in
+\cref{app:lndsc-fiveroute,app:lndsc-twist,app:lndsc-peel,app:lndsc-a1}
+are in \texttt{probes/sk\_phase0\_out/}, and those named in
+\cref{app:lndsc-topo} are in
+\texttt{docs/lean\_docs/topo\_revival/}.  The memo cites test plans
+that are not part of the release, and an acceptance threshold quoted
+below is the one that the memo reports.  The objects $\detOf$, $\SK$,
+the forced graph and the Hamming-1 tube are those of
+\cref{sec:prelim-objects}, and a term that is defined neither there
+nor below is used as in the memo.
+
+\subsection{Case analysis on the type of the good cycle}\label{app:lndsc-presk}
+
+The memo ($\S1$) records an approach that assumes a good cycle on a
+state vector with at least three binary processors and sub-threshold
+product, and that divides the good cycles into six cases: safe
+processor; zero winding with $\mathrm{cw} = 0$; zero winding with
+$\mathrm{cw} > 0$; sweep with consecutive binary processors; sweep
+with non-consecutive binary processors; odd winding.  It records that
+the proofs of the cases call one another, that this mutual recursion
+prevented a closed Lean proof, and that the formalization ended with
+$2$--$4$ \texttt{sorry} placeholders; the Lean files of the attempt
+are kept in \texttt{lean/attic/pre\_sk\_2026-04-14/}.  The memo
+records no argument for three
+cyclically consecutive binary processors at $n \ge 9$, and the
+statement that this case was meant to prove is false at $n = 9$ and
+$n = 10$: the systems of appendix~\mainnum{app:new-witnesses} of the main paper are valid, have
+three cyclically consecutive binary processors, and have product
+below $4 \cdot 3^{n-2}$.
+
+\subsection{A $10$-edge skeleton in the sink kernel}\label{app:lndsc-skpivot}
+
+The memo ($\S2$) records a proposed lemma: for every good cycle $C$
+with sub-threshold product at $n \ge 9$, the binary-cube projection of
+$\SK(C)$ contains a canonical $10$-edge skeleton.  It records that the
+$10$-edge form failed on computed records in which the binary
+processors are maximally spread, that a $4$-pole form replaced it, and
+that the skeleton was no longer needed for the main argument after the
+quantitative target $|\SK| \ge 2^{n-1}$ was dropped.  The lemma
+presupposes
+$\SK(C) \ne \emptyset$ for every good cycle with product below
+$4 \cdot 3^{n-2}$ at $n \ge 9$, and that statement fails on the good
+cycles of the two systems of appendix~\mainnum{app:new-witnesses} of the main paper, whose sink
+kernels are empty (\cref{rem:new-witnesses-axisc}).
+
+\subsection{Five arguments for a nonempty sink kernel}\label{app:lndsc-fiveroute}
+
+The memo ($\S3$) records five structurally distinct arguments for
+$\SK(gc) \ne \emptyset$ on good cycles with sub-threshold product: a
+direct argument at the level of single steps, which requires the
+target injectivity of \cref{app:lndsc-a1}; an orbit-level quotient,
+which reduces to target injectivity; a fiber-counting argument, which
+depends on it; an aggregate counting ansatz, which fails for a
+quantitative reason independent of target injectivity, at $n \ge 8$ on
+binary-dominated state vectors; and abstract cycle-decomposition
+arguments, which the memo reads as locating the obstruction in the
+interaction of $(C, \mu)$ with $\detOf$ and in neither component alone
+(\cref{obs:locus}).  The conjecture that remains from these arguments
+is strict target injectivity.  A
+sampled search from $26$ seeds, each a local pattern at which target
+injectivity could fail, visited $16{,}908{,}958$ terminal nodes and
+recorded no violation (\texttt{case\_b\_closure\_debt\_subset.json}).
+The seeds are on state vectors at $n \in \{5, 6, 7\}$, $7$ of them on
+vectors with three binary processors and $8$ on $(2, 3, 3, 3, 3, 3)$;
+the search ran to completion on $4$ seeds and stopped at its limit on
+the other $22$, and we have no proof of the conjecture.  Any form of the
+conjecture that gives $\SK(gc) \ne \emptyset$ for every good cycle
+with three consecutive binary processors and product below
+$4 \cdot 3^{n-2}$ at $n \ge 9$ is false, because the two systems of
+appendix~\mainnum{app:new-witnesses} of the main paper have such good cycles and empty sink
+kernels.
+
+\subsection{Transport lifts and the twist calculus}\label{app:lndsc-twist}
+
+Let $D_{\mathrm{tube}}$ denote the tube digraph, that is, the forced
+graph on the Hamming-1 tube $T_{N_1}(gc)$.  On the $1898$ sampled
+candidate cycles at $n \in \{5, \ldots, 8\}$, the stored field
+\texttt{margin\_inner} is negative
+on $37$ records, $32$ at $n = 5$ and $5$ at $n = 6$
+(\texttt{r4\_edge\_sink\_margin\_2026-04-19.json}), which we read as
+the failures of the forest bound; the result file does not name the
+bound.  The minimum
+number of Case-C edges is $6$ at each of $n = 6, 7, 8$ and $4$ at
+$n = 5$ (\texttt{r4b\_min\_caseC\_2026-04-19.json}).  The memo ($\S4$)
+records in addition that no directed cycle of $D_{\mathrm{tube}}$ was
+excluded and that the tube-index cocycle is multi-valued.  The twist
+calculus was designed to force a closed walk on $D_{\mathrm{tube}}$
+without escapes; the mean escape rate is $0.355$, $0.399$, $0.415$
+and $0.432$ at $n = 5, 6, 7, 8$
+(\texttt{forced\_closure\_2026-04-20.json}), and the calculus
+therefore does not force such a walk.
+
+\subsection{Nonemptiness of the peel of the Hamming-1 tube}\label{app:lndsc-peel}
+
+The proposed lemma states that the peel $\peelTube(gc)$ of the
+Hamming-1 tube is nonempty for every good cycle with sub-threshold
+product (the obligations \texttt{peelTube\_nonempty\_small\_n} and
+\texttt{peelTube\_nonempty\_large\_n} of \cref{app:lean-sk}).  The lemma
+is false at $n = 6$ and at $n = 7$: the randomized search of
+\cref{sec:open-tsided} returns candidate good cycles below the product
+on which the peel is empty (\cref{conj:tsided}).  On all
+$1898$ sampled records of the memo's test, each a candidate cycle at
+$n \in \{5, \ldots, 8\}$, the peel is nonempty.  By
+\cref{rem:detector-status} the peel of a candidate cycle is nonempty
+if and only if C1 is LP-feasible on it, and this test is therefore the
+test of C1 on a further sample.  On each of these records the forced graph
+on the tube has exactly one non-trivial strongly connected component,
+whose minimum size is $18$, $34$, $50$ and $80$ at $n = 5, 6, 7, 8$
+(\texttt{e16\_scc\_structure\_2026-04-20.json}).  In a
+rerun of \texttt{probes/probe\_sk\_smart\_walk\_2026-04-20.py}, the
+best of the five deterministic walk rules tested closes a cycle on
+$1322$ of $1891$ sampled records ($69.9\%$), and on $493$ records
+($26.1\%$) none of the five does; the number of records depends on a
+time limit of the enumeration, and the summary of the rerun is stored
+in \texttt{probes/audit\_v1.2/landscape/smart\_walk\_rerun.out}.  No
+local predicate tested characterizes membership in the component: over
+the $1898$ records, the minimum accuracy of the best single feature is
+$0.619$ and that of the best pair of features is $0.690$
+(\texttt{e17\_scc\_local\_char\_2026-04-20.json}).  A nonempty peel
+gives a nonempty sink kernel (statement
+\texttt{sk\_nonempty\_of\_peelTube} of the Lean development,
+\cref{app:lean-sk}).  Given that statement, the peel is empty on the good
+cycle of every valid system, in particular on those of the two systems
+of appendix~\mainnum{app:new-witnesses} of the main paper, and the claim that the peel is nonempty
+on every good cycle with product below $4 \cdot 3^{n-2}$ at $n \ge 9$
+is therefore false.
+
+\subsection{Target injectivity}\label{app:lndsc-a1}
+
+A candidate good cycle is \emph{target-injective} if no two of its
+steps have the same mover together with the same triple of values
+(left neighbor, mover, right neighbor) after the move.  The memo
+($\S6$) records $6289$ data points without a violation of target
+injectivity.  Of these, the $1898$ sampled candidate cycles at
+$n \in \{5, \ldots, 8\}$ are in \texttt{a1\_nearmiss\_2026-04-20.json}
+(no collision), and $501$ attempts at $n = 8$ and $n = 9$ are in
+\texttt{e19\_a1prime\_n8\_n9\_2026-04-20.json}, whose stored verdict is
+that the coverage is incomplete ($15$ of $72$ multisets sampled at
+$n = 8$ and $10$ of $146$ at $n = 9$).  The denominators $72$ and
+$146$ are the numbers of multisets that the enumerator of the probe
+script \nolinkurl{probes/probe_sk_a1prime_n8_n9_2026-04-20.py}
+returns for products below $4 \cdot 3^{n-2}$, that is, below $2916$
+and below $8748$; they are not the counts of
+table~\mainnum{tab:coverage-summary} of the main paper, which has $59$ multisets below
+$\Bn = 2592$ at $n = 8$ and $147$ below $8748$ at $n = 9$, one more
+than the enumerator of the probe returns.  The release contains no result
+file for the remaining $3890$.  No control is recorded for these tests
+or for the sampled search of \cref{app:lndsc-fiveroute}.  The memo
+also records three proof attempts that fail and a literature search
+that identified no theorem that applies directly: an argument by
+contradiction from a mover and a non-mover in the same context, which
+fails because such a pair cannot be assembled under unique privilege;
+the Moore pigeonhole argument, which fails because the orphans that
+it produces lie outside the cycle; and the HKR Index Lemma (the names are those of the memo), whose
+structural preconditions are absent (an oriented manifold with
+boundary, a rank-symmetry group action, a chromatic subdivision).  The
+statistics computed for the Index Lemma do not discriminate $2481$
+sampled cycles with product below $32 \cdot 3^{n-4}$ from $1674$
+sampled cycles with product equal to it, at $n \in \{5, \ldots, 8\}$
+(\texttt{e23\_index\_lemma\_2026-04-20.json}; the two classes are
+those of the probe script).
+
+\subsection{The Morse--Hamming conjecture}\label{app:lndsc-skmh}
+
+The conjecture states that a rule $f \supseteq \detOf(C)$ is
+self-stabilizing if and only if $f$ induces a complete discrete Morse
+vector field on the complement of $C$ with critical cells in $G(C)$.
+The memo ($\S7$) lists ten probes of the conjecture.  It marks two of
+them as broken; in seven the invariant computed is always zero, is
+determined by the ambient dimension, or is inverted by coverage
+scaling (\cref{sec:landscape-ambient}); and the tenth, a direct
+computation of $\SK$ by sink iteration, has the expected direction and
+is combinatorial.  The reading that the memo draws from these probes
+is that the lower bound has a combinatorial core:
+a topological invariant of the ambient space or of the complement is
+determined by $(n, L)$, is determined by coverage with the wrong
+direction, or reduces to $\SK$ through sink iteration.
+
+\subsection{Tests of topological invariants}\label{app:lndsc-topo}
+
+The memo ($\S10$) records six groups of tests of invariants of
+topological type, each of which was abandoned.
+\begin{enumerate}[leftmargin=*]
+\item Ambient invariants: none of the four tested invariants ($\pi_1$,
+the linking matrix, the orbit lengths of the forced map, the Cheeger
+constant) separates the candidate records from the reference records
+of \cref{sec:landscape}, on at most $8$ candidate and $2$ reference
+records
+(\texttt{wave1/phaseA\_results.json}; \cref{sec:landscape-ambient}).
+\item Lifted-defect circulation: the circulation LP of
+\cref{sec:detector-lp} separates $93$ of the $97$ records of the corpus
+(\cref{sec:detector-corpus}), and the attempts at an analytical proof
+stop at the steps of a tube walk that have no transport edge
+(\cref{sec:landscape-flow,sec:detector-tsided}).  In the
+Lean development the obligation \texttt{peelTube\_nonempty},
+unprovable as a single statement, is split into a small-$n$ arm and a
+large-$n$ arm that match \cref{def:Bn}; both arms are \texttt{sorry}
+placeholders, and both are false as stated: the small-$n$ arm fails on
+the cycles of \cref{conj:tsided}, and the large-$n$ arm contradicts
+theorem~\mainnum{thm:non-extension} of the main paper (\cref{app:lean-sk}).
+\item Balance identity: on the $19$ candidate records at
+$n \in \{5, 6, 7\}$ the $4$-type balance identity leaves a relative
+leading-order residual of $4.9\%$ on average
+(\texttt{wave3/phaseW3\_results.json}), above the $1\%$ that the memo
+reports as the requirement of the test plan.
+\item Small-$n$ tests and arithmetic inequality: on the same records
+the $3$-type balance identity leaves a residual of
+$2.7\%$ on average (\texttt{wave4/phaseW4\_results.json}), and the
+memo records that the best feature extracted in the
+arithmetic-inequality approach is the threshold condition itself
+(\cref{sec:landscape-arith}).
+\item Restricted class: the memo keeps one statement on a restricted
+class as a conjecture and records two further tests as
+inconclusive.  The statement is false as a statement on all candidate
+good cycles: five of the $19$ cycles of \cref{sec:open-tsided}, all at
+$n = 7$ and among them the cycle on $(3, 2, 2, 3, 4, 2, 2)$, lie in
+the restricted class and have acyclic lifted-defect graphs
+(\texttt{tsided\_counterexamples.out} in
+\nolinkurl{probes/audit_v1.2/detectors/}).  The statement concerns the good cycles with
+$\mathrm{longest\_ter\_run} \le 1$: if no two cyclically consecutive
+entries $m_i$ both equal $3$, then the lifted circulation LP admits a
+feasible flow supported on transport and sided-context
+($c_{\mathrm{left}}$, $c_{\mathrm{right}}$) edges alone, with no
+$c_{\mathrm{self}}$ edge.  A floating-point LP computation on the $97$
+cached cycles of \cref{sec:landscape-currency}
+(\texttt{probes/audit\_v1.2/landscape/lp\_restricted\_check.py}, with
+its output) agrees with the statement on every candidate record of the
+corpus in the subclass: on all $58$ records of the subclass among the $68$ candidate
+records at $n = 8$ ($59$ records) and $n = 9$ ($9$ records), and on
+all $74$ records of the subclass among the $87$ candidate records at
+$n \in \{5, \ldots, 9\}$.  The count $58$ was first obtained with
+\texttt{longest\_ter\_run\_restricted\_check.py}
+(\cref{app:manifest}), whose input file is not part of the release.
+The $4$ LP-infeasible records at $n = 9$ are
+the non-adjacent $\{2^3, 3^5, 4\}$ orientations, and all of them lie
+outside the subclass ($\mathrm{longest\_ter\_run} \in \{3, 4\}$).
+These four records are candidate cycles; the multiset
+$\{2^3, 3^5, 4\}$ admits a valid system on the orientation
+$(2, 2, 3, 4, 3, 3, 3, 3, 2)$, which also lies outside the subclass.
+\item Nerve and non-standard sheaves: a \v{C}ech $H^1$ computation
+through the nerve of the cover gives
+$\beta_1 \in \{27, 30, 9937, 11179\}$ on the four valid records on
+which it was run, where the target of \cref{sec:landscape-sheaf}
+requires $H^1 = 0$
+(\texttt{wave5/phaseW5\_addendum\_p7\_results.json}).  The ranges of
+the Conley-index ratio $\beta_1 / |N|$ and three non-standard sheaf
+formulations do not separate the candidate records from the valid
+records (\texttt{wave6/phaseW6\_t3\_results.json},
+\texttt{wave6/phaseW6\_t4\_results.json}), and a predicate on tube
+sizes for the records on which the $3$-type identity has
+zero residual reaches accuracy $0.421$ against a baseline of $0.947$
+on $19$ records (\texttt{wave6/phaseW6\_t1\_results.json}).  The
+circulation LP restricted to transport and sided edges is feasible on
+all $19$ candidate records of its test
+(\texttt{wave6/phaseW6\_t2\_results.json}), and in the computation of
+item~5 it gives the same verdict as the LP on all edges on each of the
+$97$ cached cycles (\cref{sec:detector-tsided}).  These are statements
+about the corpus, and both LPs are infeasible on the cycles of
+\cref{conj:tsided}.
+\end{enumerate}
+
+\section{The sink kernel in the Lean development \texttt{LeanMn}}\label{app:lean-sk}
+
+The main paper describes the Lean development \texttt{LeanMn}, its
+predicate and its build (appendix~\mainnum{app:lean} of the main paper).  This appendix describes the
+declarations of that development on the sink kernel, and the following
+table gives the formal counterparts of the statements of this note.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X l}
+\toprule
+statement of this note & formal name\\\midrule
+
+\multicolumn{2}{l}{\texttt{lean/LeanMn/LowerBound/SK/SinkKernel.lean}}\\
+soundness of the sink kernel: a nonempty $\SK(gc)$ excludes convergence (\cref{sec:detector-axis-c,rem:detector-status}) & \texttt{LeanMn.SK.not\_converges\_of\_SK\_nonempty}\\\addlinespace
+\multicolumn{2}{l}{\texttt{lean/LeanMn/LowerBound/SK/HammingTube.lean} (target \texttt{LeanMn.Research})}\\
+a nonempty peel $\peelTube(gc)$ gives a nonempty $\SK(gc)$ (\cref{rem:detector-status}) & \texttt{sk\_nonempty\_of\_peelTube}\\\addlinespace
+\midrule
+\cref{prop:hoffman} & not formalised\\
+\cref{lem:lift-projection} & not formalised\\
+\cref{conj:tsided} & not formalised; proved with computation (\nolinkurl{tsided_counterexamples.py})\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The directory
+\texttt{LeanMn/LowerBound/SK/} holds the sink kernel
+$\SK(gc)$ and the soundness theorem
+\texttt{LeanMn.SK.not\_converges\_of\_SK\_nonempty}, both built by
+\texttt{lake build LeanMn}; the Hamming-$1$ tube $T_{N_1}$ and its peel
+$\peelTube(gc)$; the bridge theorem
+\texttt{sk\_nonempty\_of\_peelTube}, which takes
+$\peelTube(gc).\mathrm{Nonempty}$ to $\SK(gc).\mathrm{Nonempty}$; and
+the slab-counting infrastructure on $\SK(gc)$.  The tube, the peel, and
+the bridge belong to the separate target \texttt{LeanMn.Research},
+which \texttt{lake build LeanMn} does not build, of which the
+repository stores no build output, and which contains
+\texttt{sorry} placeholders.  Two of the placeholders stand for the
+proofs of the declarations
+\texttt{peelTube\_nonempty\_small\_n} and
+\texttt{peelTube\_nonempty\_large\_n}, which assert that the peel is
+nonempty for every good cycle with product below $32 \cdot 3^{n-4}$
+when $5 \le n \le 8$, and below $4 \cdot 3^{n-2}$ when $n \ge 9$.  The
+declarations \texttt{sk\_nonempty\_via\_tube\_small\_n} and
+\texttt{sk\_nonempty\_via\_tube\_large\_n} apply the bridge to these
+two, and their proofs therefore depend on the placeholders.
+Both statements are false, and the statement of
+\texttt{peelTube\_nonempty\_small\_n} fails at $n = 6$ and at $n = 7$
+on the cycles of \cref{conj:tsided}.  For the cycle $gc_A$ on
+$(3, 2, 3, 3, 2, 2)$, with product $216 < 288$, the forced graph on the
+tube is acyclic, and the peel is therefore empty; the rule table that
+extends $\detOf(gc_A)$ by stay entries is a \texttt{System}, and under
+it every configuration of $gc_A$ has exactly one privileged processor;
+$gc_A$ therefore has the fields of \texttt{GoodCycle}
+(\texttt{tsided\_counterexamples.out} in
+\nolinkurl{probes/audit_v1.2/detectors/}).  This refutation compares
+the computation with the Lean definitions as we read them in the
+source files, and no Lean check of it was run; the Lean sources are
+unchanged, and the file \texttt{lean/KNOWN\_ISSUES.md} records the
+point.
+The large-$n$ statement contradicts theorem~\mainnum{thm:non-extension} of the main paper: the
+systems of appendix~\mainnum{app:new-witnesses} of the main paper at $n = 9$ and $n = 10$ are valid
+with product below $4 \cdot 3^{n-2}$, and by the soundness theorem the
+sink kernel of the good cycle of a valid system is empty.  The
+declaration \texttt{M\_n\_lower\_clouds\_large\_n} of the research
+target, which states the lower bound $4 \cdot 3^{n-2}$ for $n \ge 9$,
+depends on that obligation and contradicts theorem~\mainnum{thm:non-extension} of the main paper
+in the same way.  The small-$n$ obligation covers
+$n \in \{5, 6, 7, 8\}$, and a proof of it would have implied the bound
+$\Mn \ge 32 \cdot 3^{n-4}$ at these $n$.  This bound is proved with
+computation at $n = 5$ and $n = 6$ (theorem~\mainnum{thm:exact-values} of the main paper) and is
+unproved at $n \in \{7, 8\}$; since the obligation fails at $n = 6$
+and at $n = 7$, it gives no proof of the bound.  At $n = 5$ and at
+$n = 8$ we have neither a proof nor a counterexample of its statement
+(\cref{sec:open-tsided}).  No theorem stated in the main paper or in this note uses
+either obligation.
+
+\section{The detectors and the systems at $n = 9$ and $n = 10$}\label{app:note-witnesses}
+
+The two systems at $n = 9$ and $n = 10$ are those of
+appendix~\mainnum{app:new-witnesses} of the main paper.
+
+Each detector of \cref{sec:detector} certifies that one candidate
+cycle has no valid completion and does not enumerate the candidate
+cycles of a multiset.  The $n = 10$ sweep of
+\cref{sec:detector-axis-c} covered all $291$ multisets with
+product below $26244$, among them $\{2^3, 3^6, 4\}$, and Axis~C
+fired on every probe.  That multiset carries a valid system
+(theorem~\mainnum{thm:non-extension} of the main paper), and by sink-kernel monotonicity the
+sink kernel is empty on the good cycle of a valid system; the
+sweep therefore did not include that good cycle among its probes.
+Per-probe firing gives no information about a multiset, and the
+sweeps at $n = 10$ and $n = 11$ support no lower bound.
+
+\begin{remark}[Axis C and the two systems]\label{rem:new-witnesses-axisc}
+Sink-kernel monotonicity (\cref{sec:detector-axis-c}) is a theorem,
+and the sink kernel $\SK(\detOf)$ is therefore empty on the good
+cycles of both systems; \texttt{verify\_new\_witnesses.py} recomputes
+it by an exact computation on the forced-NG digraph and obtains the
+empty set in both cases.  The $n = 10$ sweep of
+\cref{sec:detector-axis-c} covered all $291$ multisets with product
+below $26244$, including $\{2^3, 3^6, 4\}$, and Axis~C fired on every
+probe.  A valid system exists on that multiset, and the DFS and SMT
+pipeline therefore did not surface its good cycle.  A detector that
+fires on every sampled candidate cycle of a multiset thus gives no
+information on whether the multiset admits a valid system.
+\end{remark}
+
+\section{Supplementary-files manifest of this note}\label{app:manifest}
+
+This manifest lists, by type, the files and directories that this note
+refers to by name and that belong to the detector computations and to
+the catalog of failed approaches.  The other files of the repository
+are listed in appendix~\mainnum{app:manifest} of the main paper.
+All paths are relative to the root of the repository, and the text
+uses the short file names.
+
+\subsection{Lean 4 source modules}\label{app:manifest-lean}
+\begin{itemize}[leftmargin=*]
+
+\item \texttt{lean/LeanMn/LowerBound/SK/}: definitions and lemmas on
+ the sink kernel, including the soundness theorem
+ \texttt{not\_converges\_of\_SK\_nonempty} (built by
+ \texttt{lake build LeanMn}), the
+ bridge \texttt{sk\_nonempty\_of\_peelTube}, the declarations
+ \texttt{sk\_nonempty\_via\_tube\_small\_n} and
+ \texttt{sk\_nonempty\_via\_tube\_large\_n} of the research target,
+ which depend on \texttt{sorry} placeholders, and the slab-counting
+ lemmas (\cref{sec:detector-axis-c,app:lean-sk}).  The directory also
+ holds four data files of \cref{sec:landscape-currency}:
+ \nolinkurl{cycles_97_cache.json}, \nolinkurl{currencies_97.csv},
+ \nolinkurl{phase1_separation_report.txt} and
+ \nolinkurl{phase1_separation_summary.json}.
+\item \texttt{lean/LeanMn/LowerBound/}: parent directory of the
+ lower-bound development (\cref{sec:prelim-objects}).
+\item \texttt{lean/KNOWN\_ISSUES.md}: list of wrong comments and of
+ statements of the frozen sources of \texttt{LeanMn} that are weaker
+ than or different from what a reader may expect, among them the false
+ statement of \texttt{peelTube\_nonempty\_small\_n} (\cref{app:lean-sk}).
+\item \nolinkurl{lean/attic/pre_sk_2026-04-14/}: Lean files of the
+ abandoned case analysis of \cref{app:lndsc-presk}.
+\end{itemize}
+
+\subsection{Python drivers, verifiers, and probes}\label{app:manifest-python}
+\begin{itemize}[leftmargin=*]
+\item \texttt{docs/topo\_revival/exact\_check.py}:
+ checker for rational LP solutions; no solution file is stored for it
+ and no driver calls it (\cref{app:detector-lp}).
+\item \texttt{docs/topo\_revival/farkas\_verify.py}:
+ standalone verifier of the Farkas certificates
+ (\cref{app:detector-lp}).
+\item \nolinkurl{probes/topo_revival/wave3/probe_wave3_combined_2026-04-26.py}: driver of the wave-3 runs of the circulation LP, among
+ them the variants of \cref{app:detector-stats}; the $29$ records of
+ \texttt{corpus.json} are built by the wave-4 driver of the next entry.
+\item \texttt{probes/topo\_revival/wave4/probe\_wave4\_combined\_2026-05-03.py}: driver that writes \texttt{phaseW4\_results.json}
+ (\cref{app:detector-corpus}).
+\item \texttt{docs/axisc/probe\_axisc\_n10\_sweep.py}: DFS enumerator
+ of candidate good cycles for the $n = 10$ sub-threshold sweep under
+ Axis~C (\cref{sec:detector-axis-c}).
+\item \texttt{docs/axisc/probe\_cycle\_smt.py} / \texttt{docs/axisc/sweep\_smt\_n10\_uncovered.py}: SMT cycle-existence encoder and SMT sweep driver, also run at
+ $n = 11$ with \texttt{-{}-in} / \texttt{-{}-out} redirected to the
+ $n = 11$ sweep inputs (\cref{sec:detector-axis-c}).
+\item \texttt{docs/topo\_revival/longest\_ter\_run\_restricted\_check.py}: restricted-class LP check on records with
+ $\mathrm{longest\_ter\_run} \le 1$; its input file is not part of
+ the release (\cref{app:lndsc-topo}).
+\item \texttt{probes/satlab/verify\_new\_witnesses.py}: script that
+ re-verifies the systems at $n = 9$ and $n = 10$ with both verifiers
+ and recomputes the values of table~\mainnum{tab:new-witnesses} of the main paper and the sink
+ kernels of \cref{rem:new-witnesses-axisc}
+ (appendix~\mainnum{app:new-witnesses-verify} of the main paper).
+\item \nolinkurl{probes/probe_sk_a1prime_n8_n9_2026-04-20.py}: the
+ probe script whose enumerator gives the numbers of multisets quoted
+ in \cref{app:lndsc-a1}.
+\item \nolinkurl{probes/probe_sk_smart_walk_2026-04-20.py}: the walk
+ rules of \cref{app:lndsc-peel}.
+\item \nolinkurl{probes/audit_v1.2/detectors/}: the check directory of
+ \cref{sec:detector}.  The reference implementation
+ \nolinkurl{detlib.py} of both detectors; the cycle files
+ \nolinkurl{cycles_97_cache.json} (a copy of the file of that name in
+ \nolinkurl{lean/LeanMn/LowerBound/SK/}) and \nolinkurl{corpus_cycles.json}
+ (built by \nolinkurl{build_corpus_cycles.py});
+ \nolinkurl{check_corpus.py}, which writes
+ \nolinkurl{lp_certificates.json} and \nolinkurl{check_corpus.json};
+ the reruns
+ \nolinkurl{lp_resolve.py} (which writes \nolinkurl{lp_resolve.json}),
+ \nolinkurl{regen_candidates.py},
+ \nolinkurl{selection_rerun.py}, \nolinkurl{n9_third_multiset.py},
+ \nolinkurl{n9_orderings_rerun.py}, \nolinkurl{sweep_check.py} and
+ \nolinkurl{sweep_sample_regen.py};
+ \nolinkurl{tsided_counterexamples.py}, which runs the seeded search
+ of \cref{sec:open-tsided} and writes
+ \nolinkurl{tsided_counterexamples.json}, the $19$ candidate good
+ cycles with an acyclic lifted-defect graph, and whose output is
+ \nolinkurl{tsided_counterexamples.out};
+ \nolinkurl{cycles_up_to_symmetry.py}, which counts the corpus cycles
+ up to the symmetries of the ring, with its output
+ \nolinkurl{cycles_up_to_symmetry.out}; the stored output of each
+ other script;
+ and \texttt{README.md} with the commands
+ (\cref{sec:detector,app:detector,sec:open-tsided,sec:open-axis-c}).
+\item \nolinkurl{probes/audit_v1.2/landscape/}: the scripts
+ \nolinkurl{currency_table.py}, \nolinkurl{landscape_raw_check.py},
+ \nolinkurl{lp_restricted_check.py},
+ \nolinkurl{all_binary_lower_bound.py} and \nolinkurl{bib_check.py},
+ each with its stored output, the output
+ \nolinkurl{smart_walk_rerun.out}, and \texttt{README.md}
+ (\cref{sec:landscape,tab:currency-reframe,app:lndsc-peel,app:lndsc-topo}).
+\end{itemize}
+
+\subsection{Data, corpus, and certificate artifacts}\label{app:manifest-data}
+\begin{itemize}[leftmargin=*]
+\item \texttt{corpus\_canonical.json}: canonical corpus of $97$ records with the LP and Axis~C verdicts
+ of each record; its identifier \texttt{f4b017b1f57687cc} is a digest
+ of the record list and not a hash of the file
+ (\cref{tab:corpus,sec:detector-axis-c,app:detector-corpus}).
+\item \texttt{corpus.json}: the $29$ records of the corpus that the
+ wave-4 driver builds, namely the $19$ core records and the $10$
+ valid-system records (\cref{app:detector-corpus,tab:corpus-full}).
+\item \nolinkurl{docs/lean_docs/topo_revival/wave4/phaseW4_results.json}: output of the driver
+ \texttt{probe\_wave4\_combined\_2026-05-03.py}, the source of the
+ corpus table (\cref{tab:corpus-full}).
+\item \nolinkurl{docs/topo_revival/farkas_certificates.json}:
+ integer-valued topological-sort (Farkas) certificates for the $14$
+ LP-infeasible records (\cref{app:detector-lp}).
+\item \texttt{docs/axisc/axc\_n10\_sweep\_results.json}: results of the Axis~C DFS sweep over the $291$ sub-threshold multisets
+ at $n = 10$, that is, the multisets with product below $26244$
+ (\cref{sec:detector-axis-c,rem:new-witnesses-axisc}).
+\item \nolinkurl{docs/axisc/axc_n10_smt_sweep_results.json}: results of the SMT
+ sweep over the $214$ budget-limited $n = 10$ multisets
+ (\cref{sec:detector-axis-c}).
+\item \texttt{docs/axisc/axc\_n11\_sweep\_results.json}: results of the Axis~C DFS sweep over the $564$ sub-threshold multisets
+ at $n = 11$ (\cref{sec:detector-axis-c}).
+\item \nolinkurl{docs/axisc/axc_n11_smt_sweep_results.json}: results of the SMT
+ sweep over the $474$ budget-limited $n = 11$ multisets ($473$
+ FOUND, $1$ UNKNOWN) (\cref{sec:detector-axis-c}).
+\item \texttt{docs/axisc/axis\_c\_forced\_ng\_full\_results.json}: Axis~C verdicts of a run on $72$ records, of which $71$ are records
+ of the canonical corpus (\cref{sec:detector-axis-c}).
+\item \nolinkurl{probes/sk_phase0_out/}: result files of the tests of
+ \cref{app:lndsc-fiveroute,app:lndsc-twist,app:lndsc-peel,app:lndsc-a1},
+ namely \nolinkurl{case_b_closure_debt_subset.json},
+ \nolinkurl{r4_edge_sink_margin_2026-04-19.json},
+ \nolinkurl{r4b_min_caseC_2026-04-19.json},
+ \nolinkurl{forced_closure_2026-04-20.json},
+ \nolinkurl{e16_scc_structure_2026-04-20.json},
+ \nolinkurl{e17_scc_local_char_2026-04-20.json},
+ \nolinkurl{a1_nearmiss_2026-04-20.json},
+ \nolinkurl{e19_a1prime_n8_n9_2026-04-20.json} and
+ \nolinkurl{e23_index_lemma_2026-04-20.json}.
+\item \nolinkurl{docs/lean_docs/topo_revival/}: result files of the
+ tests of \cref{sec:landscape,app:lndsc-topo} and of
+ \cref{sec:detector-supplementary,app:detector-stats}, namely
+ \nolinkurl{wave1/phaseA_results.json},
+ \nolinkurl{wave3/phaseW3_results.json},
+ \nolinkurl{wave4/phaseW4_results.json},
+ \nolinkurl{wave5/phaseW5_results.json},
+ \nolinkurl{wave5/phaseW5_addendum_p7_results.json},
+ \nolinkurl{wave6/phaseW6_t1_results.json} to
+ \nolinkurl{wave6/phaseW6_t4_results.json} and
+ \nolinkurl{wave6/phaseW6_t2_structure.json}.
+\end{itemize}
+
+\subsection{Markdown memos and notes}\label{app:manifest-md}
+\begin{itemize}[leftmargin=*]
+\item \texttt{docs/axisc/phase1\_n8\_summary.md}: summary of the extension of the sub-threshold corpus to the full
+ $n = 8$ sweep and to the nine candidate records at $n = 9$
+ (\cref{sec:detector-corpus,sec:detector-n9-counterexamples}).
+\item \texttt{docs/axisc/n9\_detector\_design.md}: design document,
+ marked in its header as a design that was not built, for a detector
+ at $n \ge 9$ on the orderings with three pairwise non-adjacent binary
+ processors.
+\item \texttt{docs/axisc/n9\_detector\_findings.md}: memo of the
+ original runs on the eight detector designs considered, Axis~C among
+ them.
+\item \texttt{docs/axisc/axisc\_n10\_n11\_findings.md}: combined memo on the $n = 10$ DFS and SMT sweeps under
+ Axis~C and on their $n = 11$ extension (\cref{sec:detector-axis-c}).
+\item \texttt{docs/corpus\_reconciliation.md}: record of the pass that
+ completed the Axis~C fields of the corpus records outside the run of
+ \nolinkurl{axis_c_forced_ng_full_results.json}
+ (\cref{sec:detector-axis-c}).
+\item \texttt{docs/currency/phase1\_verdict\_2026-04-23.md}: per-$n$ tables and method of the currency-reframing test
+ (\cref{tab:currency-reframe}).
+\item \texttt{docs/lean\_docs/lb\_all\_paths\_history.md}: glossary
+ (\S0.1) of the structural objects of
+ \cref{sec:prelim-objects}, and the $\S\S1$--$10$ catalog of
+ attempted lower-bound approaches behind
+ \cref{app:landscape-detail}.
+\end{itemize}
+
+% =====================================================================
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -12,7 +12,7 @@ artifacts listed in §0 below).
 
 A reader who wants to act on this doc needs the problem, the witnesses,
 the dead-ends catalog, the existing detector, and the task #1 counter-
-example data. All paths are relative to the STAGE repo root.
+example data. All paths are relative to the repository root.
 
 ### Problem + witnesses (start here if unfamiliar)
 
@@ -105,9 +105,8 @@ example data. All paths are relative to the STAGE repo root.
 
 ### Binding memories (do not violate — see §6 below)
 
-The following live in the agent's auto-memory
-(`~/.claude/projects/-Users-keston-Github-sandbox-internal/memory/`);
-they are project-level feedback from prior sessions and override any
+The following are notes of earlier sessions, which are not part of this
+repository; they are project-level feedback from prior sessions and override any
 design choice below that conflicts.
 
 - `feedback_no_case_splits_in_lean.md` — case-split proofs in Lean
@@ -131,12 +130,12 @@ design choice below that conflicts.
 
 ### Tools
 
-- **`claude/verifier.py`** — `verify_system(ms, fs)`, the gold-
+- **`probes/verifier.py`** — `verify_system(ms, fs)`, the gold-
   standard five-property check. Every witness file round-trips
   through this.
-- **`claude/verify_witnesses.py`** — small-n witnesses
+- **`docs/verify_witnesses.py`** — small-n witnesses
   `witness_n5..witness_n8`.
-- **`claude/clb_witness_8748.py`**, **`clb_verify_8748.py`** — the
+- **`probes/clb_witness_8748.py`**, **`clb_verify_8748.py`** — the
   CLB ternary-strip witness at n = 9 and its verifier.
 
 ---

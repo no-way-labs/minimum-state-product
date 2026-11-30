@@ -3,7 +3,7 @@ Cyclic Phase Decomposition — Verification with real CUP-2 systems.
 Uses cup2_theorem.py's build_system() and verifier.py.
 """
 import sys, os
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from itertools import product as iprod
 from cup2_theorem import build_system
 from verifier import privileged_set, apply_move

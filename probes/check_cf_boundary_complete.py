@@ -7,7 +7,7 @@ Uses the actual CUP-2 tables and infrastructure from cup2_theorem.py and verifie
 """
 
 import sys, os, time
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from verifier import verify_system
 from itertools import product as cartesian

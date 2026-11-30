@@ -6,6 +6,40 @@ June 1985. Problem 4, pp. 67–79 (= PDF pp. 71–83).
 
 Local PDF: `docs/arg_lcm/sources/stan-cs-85-1055.pdf`.
 
+> **Correction note, 2026-11-29 (v1.2).** Three statements of this memo
+> about the 1985 report are wrong and are corrected here. The text below is
+> otherwise the memo of April 2026.
+>
+> 1. **The model of the notes is not the central daemon.** Section 3 said
+>    that the notes work "with a central daemon (single-mover master
+>    clock)". The problem statement on p. 67 reads: a configuration in which
+>    k processors are able to move "can be followed by 2^k − 1 different
+>    configurations, since any subset of the moves might be made". On p. 70
+>    DEK says of a failed two-state attempt that "this would be a solution if
+>    we could force things so that only one processor moved at a time". The
+>    "master clock" of p. 69 is a common time step, not a rule that one
+>    processor moves per step. The notes also drop Dijkstra's requirement
+>    that every good configuration is reachable from every other (p. 70).
+>    ARG's statement, the quantity M_n of p. 68 and Knuth's two questions
+>    therefore concern a model with five properties and subset moves. The
+>    paper's model is the central daemon with six properties. A system that
+>    is valid in the model of the notes satisfies properties (1) to (5)
+>    under the central daemon; a system that is valid under the central
+>    daemon need not be valid in the model of the notes
+>    (`probes/audit_v1.2/encoding/models_1985.py` checks the systems of the
+>    paper).
+> 2. **"Four 2-state processors in a row".** Section 2 said that
+>    quasi-unidirectionality was "generalized by RFC/DEK to 'four 2-state
+>    processors in a row' impossibility". The notes contain one sentence
+>    (p. 75): "RFC said that with a slight variation, you could show that
+>    any larger circuit can't have four 2-state processors in a row." No
+>    argument is recorded.
+> 3. **Section 5, n = 9.** The multiset {2^3, 3^5, 4} at n = 9 is not
+>    "known INVALID": the ordering (2,2,3,4,3,3,3,3,2) carries a valid
+>    system with product 7776 (`witnesses/witness_n9_p7776.json`,
+>    `CORRECTION.md`). The comparison of Section 5 is a comparison of the
+>    functional L on two multisets and says nothing about validity.
+
 ---
 
 ## 1. Verbatim theorem statement
@@ -71,8 +105,10 @@ Relevant earlier material (pp. 67–78) that frames ARG's theorem:
 
 Let the ring have processors $P_0, P_1, \ldots, P_{n-1}$ with state
 counts $m_0, m_1, \ldots, m_{n-1}$. Each $P_i$ has transition function
-$f_i(p_{i-1}, p_i, p_{i+1})$, with a central daemon (single-mover
-master clock).
+$f_i(p_{i-1}, p_i, p_{i+1})$. In the notes any nonempty subset of the
+processors that are able to move may move in one step (p. 67); this
+memo first read the setting as a central daemon, which was wrong (see
+the correction note at the top).
 
 Let $B = \{i : m_i = 2\}$ be the set of binary positions, and let
 $k = |B|$. Call $B$ **non-adjacent** iff no two elements of $B$ are

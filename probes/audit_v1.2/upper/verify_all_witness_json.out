@@ -1,0 +1,69 @@
+witnesses/strip_clb_n10.json  ms=(2, 3, 3, 3, 3, 3, 3, 3, 3, 2)  cycle_length field=28
+  PASS  product=26244  good_cycle_length=28  total_configs=26244  bad_configs=26216
+  sat_valid_system.verify: valid, cycle length 28
+witnesses/strip_clb_n5.json  ms=(2, 3, 3, 3, 2)  cycle_length field=13
+  PASS  product=108  good_cycle_length=13  total_configs=108  bad_configs=95
+  sat_valid_system.verify: valid, cycle length 13
+witnesses/strip_clb_n6.json  ms=(2, 3, 3, 3, 3, 2)  cycle_length field=16
+  PASS  product=324  good_cycle_length=16  total_configs=324  bad_configs=308
+  sat_valid_system.verify: valid, cycle length 16
+witnesses/strip_clb_n7.json  ms=(2, 3, 3, 3, 3, 3, 2)  cycle_length field=19
+  PASS  product=972  good_cycle_length=19  total_configs=972  bad_configs=953
+  sat_valid_system.verify: valid, cycle length 19
+witnesses/strip_clb_n8.json  ms=(2, 3, 3, 3, 3, 3, 3, 2)  cycle_length field=22
+  PASS  product=2916  good_cycle_length=22  total_configs=2916  bad_configs=2894
+  sat_valid_system.verify: valid, cycle length 22
+witnesses/strip_clb_n9.json  ms=(2, 3, 3, 3, 3, 3, 3, 3, 2)  cycle_length field=25
+  PASS  product=8748  good_cycle_length=25  total_configs=8748  bad_configs=8723
+  sat_valid_system.verify: valid, cycle length 25
+witnesses/strip_cup2_n10.json  ms=(2, 3, 3, 3, 3, 3, 3, 3, 3, 2)  cycle_length field=28
+  PASS  product=26244  good_cycle_length=28  total_configs=26244  bad_configs=26216
+  sat_valid_system.verify: valid, cycle length 28
+witnesses/strip_cup2_n4.json  ms=(2, 3, 3, 2)  cycle_length field=10
+  PASS  product=36  good_cycle_length=10  total_configs=36  bad_configs=26
+  sat_valid_system.verify: valid, cycle length 10
+witnesses/strip_cup2_n5.json  ms=(2, 3, 3, 3, 2)  cycle_length field=13
+  PASS  product=108  good_cycle_length=13  total_configs=108  bad_configs=95
+  sat_valid_system.verify: valid, cycle length 13
+witnesses/strip_cup2_n6.json  ms=(2, 3, 3, 3, 3, 2)  cycle_length field=16
+  PASS  product=324  good_cycle_length=16  total_configs=324  bad_configs=308
+  sat_valid_system.verify: valid, cycle length 16
+witnesses/strip_cup2_n7.json  ms=(2, 3, 3, 3, 3, 3, 2)  cycle_length field=19
+  PASS  product=972  good_cycle_length=19  total_configs=972  bad_configs=953
+  sat_valid_system.verify: valid, cycle length 19
+witnesses/strip_cup2_n8.json  ms=(2, 3, 3, 3, 3, 3, 3, 2)  cycle_length field=22
+  PASS  product=2916  good_cycle_length=22  total_configs=2916  bad_configs=2894
+  sat_valid_system.verify: valid, cycle length 22
+witnesses/strip_cup2_n9.json  ms=(2, 3, 3, 3, 3, 3, 3, 3, 2)  cycle_length field=25
+  PASS  product=8748  good_cycle_length=25  total_configs=8748  bad_configs=8723
+  sat_valid_system.verify: valid, cycle length 25
+witnesses/witness_n10_p23328.json  ms=(2, 2, 3, 4, 3, 3, 3, 3, 3, 2)  cycle_length field=71
+  PASS  product=23328  good_cycle_length=71  total_configs=23328  bad_configs=23257
+  sat_valid_system.verify: valid, cycle length 71
+witnesses/witness_n3_p8.json  ms=(2, 2, 2)  cycle_length field=6
+  PASS  product=8  good_cycle_length=6  total_configs=8  bad_configs=2
+  sat_valid_system.verify: valid, cycle length 6
+witnesses/witness_n4_p24.json  ms=(2, 2, 2, 3)  cycle_length field=16
+  PASS  product=24  good_cycle_length=16  total_configs=24  bad_configs=8
+  sat_valid_system.verify: valid, cycle length 16
+witnesses/witness_n4_p32.json  ms=(2, 2, 2, 4)  cycle_length field=12
+  PASS  product=32  good_cycle_length=12  total_configs=32  bad_configs=20
+  sat_valid_system.verify: valid, cycle length 12
+witnesses/witness_n5_p96.json  ms=(2, 2, 2, 3, 4)  cycle_length field=18
+  PASS  product=96  good_cycle_length=18  total_configs=96  bad_configs=78
+  sat_valid_system.verify: valid, cycle length 18
+witnesses/witness_n6_p288.json  ms=(2, 2, 2, 4, 3, 3)  cycle_length field=35
+  PASS  product=288  good_cycle_length=35  total_configs=288  bad_configs=253
+  sat_valid_system.verify: valid, cycle length 35
+witnesses/witness_n7_p864.json  ms=(3, 2, 2, 2, 3, 4, 3)  cycle_length field=52
+  PASS  product=864  good_cycle_length=52  total_configs=864  bad_configs=812
+  sat_valid_system.verify: valid, cycle length 52
+witnesses/witness_n8_p2592.json  ms=(2, 2, 3, 4, 3, 3, 2, 3)  cycle_length field=55
+  PASS  product=2592  good_cycle_length=55  total_configs=2592  bad_configs=2537
+  sat_valid_system.verify: valid, cycle length 55
+witnesses/witness_n9_p7776.json  ms=(2, 2, 3, 4, 3, 3, 3, 3, 2)  cycle_length field=64
+  PASS  product=7776  good_cycle_length=64  total_configs=7776  bad_configs=7712
+  sat_valid_system.verify: valid, cycle length 64
+
+files: 22; both verifiers accept all of them: True
+exit status: 0

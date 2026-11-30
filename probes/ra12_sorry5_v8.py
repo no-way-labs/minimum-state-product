@@ -30,7 +30,7 @@ Let me check what calls consecutive_binary_isolated_false'.
 """
 
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 def verify_double_sweep_n9():
     """Complete verification of the n=9 double-sweep cycle."""

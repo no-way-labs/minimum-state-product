@@ -646,7 +646,15 @@ def main():
     # C1 + C2 summary
     for n in ns:
         m = c1_c2_manifest(n)
-        print(f"  n={n}: M_n={m['M_n_connected']} "
+        # The manifest field M_n_connected holds the reference product of
+        # v1.0.  It is the value of M_n for n <= 6 only.
+        if n <= 6:
+            what = "M_n"
+        elif n <= 8:
+            what = "reference product B_n (upper bound on M_n)"
+        else:
+            what = "ternary-strip product (not M_9)"
+        print(f"  n={n}: {what}={m['M_n_connected']} "
               f"multisets<{m['M_n_connected']}={m['multiset_count']} "
               f"D_n-orbit-reps={m['orientations_count']} "
               f"C1+C2-rehash={m['rehash']}")

@@ -21,10 +21,10 @@ from collections import defaultdict, deque
 import numpy as np
 
 
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
-CLAUDE_DIR = os.path.join(REPO_ROOT, "paper2_dev_010", "claude")
-if CLAUDE_DIR not in sys.path:
-    sys.path.insert(0, CLAUDE_DIR)
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+PROBES_DIR = os.path.join(REPO_ROOT, "probes")
+if PROBES_DIR not in sys.path:
+    sys.path.insert(0, PROBES_DIR)
 
 from cup2_theorem import build_system as build_cup2_system  # type: ignore
 from verifier import all_configs, apply_move, privileged_set, verify_system  # type: ignore

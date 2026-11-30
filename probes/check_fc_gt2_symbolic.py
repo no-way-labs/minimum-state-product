@@ -9,7 +9,7 @@ the cycle path.
 n=5, ms=[2,2,2,3,3]. Total configs = 2^3 * 3^2 = 72.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from cup2_theorem import build_system
 from itertools import product as iproduct
 

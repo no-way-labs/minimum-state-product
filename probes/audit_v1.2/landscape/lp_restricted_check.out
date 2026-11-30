@@ -1,0 +1,32 @@
+lp_restricted_check.py   numpy 2.4.0, scipy 1.17.0, python 3.13.2
+records: 97 (candidate 87, valid 10)
+check 1, LP on all edges against corpus_canonical.json lp_feasible: 96 records matched on (n, ordered vector, L); disagreements: []
+   records of the cache with no match in corpus_canonical.json: [(8, (2, 2, 2, 2, 3, 3, 2, 5), 22)]
+check 2, against phaseW6_t2_results.json (stored rows 19): 19 rows matched on (n, ordered vector, L); equal on (vertices, edges, both verdicts): 19
+edges by type, summed over the 97 records: {'c_left': 1670, 'c_right': 4835, 'c_self': 1903, 'transport': 17129}
+
+Verdicts by class.  full = LP on all edges; restricted = LP without c_self edges.
+   candidate  full feasible    restricted feasible    83
+   candidate  full infeasible  restricted infeasible  4
+   valid      full infeasible  restricted infeasible  10
+
+Candidate records by n and subclass (longest ternary run <= 1):
+   n = 8        records 59; in subclass 56, restricted feasible on 56; outside subclass  3, restricted feasible on  3; full feasible on 59
+   n = 9        records  9; in subclass  2, restricted feasible on  2; outside subclass  7, restricted feasible on  3; full feasible on  5
+   n = 8 and 9  records 68; in subclass 58, restricted feasible on 58; outside subclass 10, restricted feasible on  6; full feasible on 64
+   n = 5, 6, 7  records 19; in subclass 16, restricted feasible on 16; outside subclass  3, restricted feasible on  3; full feasible on 19
+   all n        records 87; in subclass 74, restricted feasible on 74; outside subclass 13, restricted feasible on  9; full feasible on 83
+
+Candidate records at n = 9:
+   ms=(2, 3, 2, 3, 3, 3, 2, 3, 4) L=47 vertices=618 edges=697 c_self edges=73 full=False restricted=False longest ternary run=3
+   ms=(2, 3, 2, 3, 3, 3, 2, 4, 3) L=47 vertices=610 edges=668 c_self edges=65 full=False restricted=False longest ternary run=3
+   ms=(2, 3, 2, 3, 2, 3, 3, 3, 4) L=47 vertices=618 edges=665 c_self edges=54 full=False restricted=False longest ternary run=3
+   ms=(2, 3, 2, 3, 3, 3, 3, 2, 4) L=44 vertices=582 edges=606 c_self edges=40 full=False restricted=False longest ternary run=4
+   ms=(2, 2, 3, 3, 2, 3, 4, 3, 3) L=51 vertices=601 edges=670 c_self edges=84 full=True restricted=True longest ternary run=2
+   ms=(2, 3, 2, 3, 2, 3, 2, 3, 6) L=53 vertices=682 edges=777 c_self edges=93 full=True restricted=True longest ternary run=1
+   ms=(2, 2, 3, 2, 6, 2, 3, 3, 3) L=39 vertices=519 edges=609 c_self edges=101 full=True restricted=True longest ternary run=3
+   ms=(2, 2, 2, 3, 2, 3, 6, 3, 3) L=53 vertices=634 edges=631 c_self edges=60 full=True restricted=True longest ternary run=2
+   ms=(2, 2, 3, 2, 3, 6, 3, 2, 3) L=53 vertices=634 edges=631 c_self edges=60 full=True restricted=True longest ternary run=1
+
+Valid records: full feasible on 0 of 10; restricted feasible on 0 of 10
+Records on which the two LPs give the same verdict: 97 of 97; records on which they differ: []

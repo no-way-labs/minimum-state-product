@@ -1,0 +1,36 @@
+{
+ "failed_checks": 0,
+ "vectors": [
+  {
+   "M3 noprune: rule families checked": 16777216,
+   "M3 pruned: nodes": 6167,
+   "M3 pruned: valid systems": 1196,
+   "checks": {
+    "M1 model set == pinned set": true,
+    "M2 free/tc model set == expected set": true,
+    "M2 min/unary model set == expected set": true,
+    "M2 zero/tc model set == expected set": true,
+    "M2 zero/unary model set == expected set": true,
+    "M3 --base set == systems with 0^n on the cycle": true,
+    "M3 noprune set == M3 pruned set": true,
+    "all listed systems valid (defcheck)": true
+   },
+   "m": [
+    2,
+    2,
+    2
+   ],
+   "with 0^n on the cycle": 900,
+   "with 0^n on the cycle and site 0 firing there to 1": 300
+  },
+  {
+   "M3 pruned: valid systems": 36886980,
+   "m": [
+    2,
+    2,
+    3
+   ],
+   "note": "more than --cap valid systems or time limit; exact comparison skipped"
+  }
+ ]
+}

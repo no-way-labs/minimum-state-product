@@ -11,7 +11,7 @@ Also: the sorry is gated by n >= 9. Need to check the n=9 case specifically.
 """
 
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from verifier import verify_system, all_configs, privileged_set, apply_move
 
 from itertools import product as iprod

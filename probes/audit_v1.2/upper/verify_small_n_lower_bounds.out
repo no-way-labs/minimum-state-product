@@ -1,0 +1,9 @@
+n=4  2,2,2,2      product 16 < 24  rank bits 4 (complete)  vars  388  clauses  1113  UNSATISFIABLE  0.0 s
+n=5  2,2,2,2,2    product 32 < 96  rank bits 5 (complete)  vars 1052  clauses  3280  UNSATISFIABLE  0.1 s
+n=5  2,2,2,2,3    product 48 < 96  rank bits 6 (complete)  vars 2150  clauses  6655  UNSATISFIABLE  0.2 s
+n=5  2,2,2,2,4    product 64 < 96  rank bits 6 (complete)  vars 3261  clauses 10269  UNSATISFIABLE  2.0 s
+n=5  2,2,2,3,3    product 72 < 96  rank bits 7 (complete)  vars 4234  clauses 13032  UNSATISFIABLE  3.3 s
+n=5  2,2,3,2,3    product 72 < 96  rank bits 7 (complete)  vars 4218  clauses 13004  UNSATISFIABLE  1.1 s
+n=5  2,2,2,2,5    product 80 < 96  rank bits 7 (complete)  vars 5284  clauses 16495  UNSATISFIABLE  106.7 s
+All 7 vectors are UNSATISFIABLE. M_4 >= 24 and M_5 >= 96.
+exit status: 0

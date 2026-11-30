@@ -1,0 +1,239 @@
+=== 1. random sample: seed 20261130, 12000 attempts ===
+distinct (state vector, sequence) pairs, all candidate good cycles with product below 32*3^(n-4):
+  n = 5: 2785 cycles; directed cycle in the lifted-defect graph on 2785; in the T+sided subgraph on 2785; sink kernel nonempty on 2785
+  n = 6: 3879 cycles; directed cycle in the lifted-defect graph on 3870; in the T+sided subgraph on 3870; sink kernel nonempty on 3879
+  n = 7: 1124 cycles; directed cycle in the lifted-defect graph on 1116; in the T+sided subgraph on 1116; sink kernel nonempty on 1124
+  total: 7788 cycles; T+sided subgraph acyclic on 17; sink kernel nonempty on 7788
+
+=== 2. cycles with an acyclic lifted-defect graph, each checked three ways ===
+cycle A: n = 6, state vector (3, 2, 3, 3, 2, 2), product 216 < 288, L = 23
+  own implementation: candidate good cycle True; 139 vertices, 158 edges {'c_left': 6, 'c_right': 43, 'c_self': 13, 'transport': 96}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 106 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 151 of 193 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 151
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle B: n = 7, state vector (3, 3, 2, 3, 3, 2, 2), product 648 < 864, L = 23
+  own implementation: candidate good cycle True; 197 vertices, 173 edges {'c_left': 2, 'c_right': 31, 'transport': 140}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 159 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 220 of 625 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 220
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle S1: n = 7, state vector (3, 2, 2, 3, 4, 2, 2), product 576 < 864, L = 28
+  own implementation: candidate good cycle True; 224 vertices, 246 edges {'c_left': 52, 'c_right': 11, 'c_self': 24, 'transport': 159}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 172 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 309 of 548 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 309
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 1
+  verdict: counterexample confirmed
+
+cycle S2: n = 6, state vector (3, 3, 2, 2, 3, 2), product 216 < 288, L = 23
+  own implementation: candidate good cycle True; 139 vertices, 158 edges {'c_left': 6, 'c_right': 43, 'c_self': 13, 'transport': 96}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 106 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 151 of 193 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 151
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle S3: n = 7, state vector (3, 3, 2, 2, 3, 3, 2), product 648 < 864, L = 24
+  own implementation: candidate good cycle True; 200 vertices, 181 edges {'c_left': 33, 'c_right': 2, 'transport': 146}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 163 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 197 of 624 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 197
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle S4: n = 7, state vector (4, 3, 2, 2, 2, 4, 2), product 768 < 864, L = 31
+  own implementation: candidate good cycle True; 266 vertices, 282 edges {'c_left': 18, 'c_right': 50, 'c_self': 25, 'transport': 189}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 205 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 292 of 737 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 292
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 1
+  verdict: counterexample confirmed
+
+cycle S5: n = 6, state vector (3, 2, 2, 3, 2, 3), product 216 < 288, L = 22
+  own implementation: candidate good cycle True; 136 vertices, 150 edges {'c_left': 6, 'c_right': 39, 'c_self': 12, 'transport': 93}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 103 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 115 of 194 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 115
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle S6: n = 6, state vector (3, 3, 2, 2, 3, 2), product 216 < 288, L = 23
+  own implementation: candidate good cycle True; 137 vertices, 160 edges {'c_left': 6, 'c_right': 44, 'c_self': 13, 'transport': 97}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 105 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 136 of 193 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 136
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle S7: n = 7, state vector (4, 2, 3, 3, 2, 2, 2), product 576 < 864, L = 23
+  own implementation: candidate good cycle True; 187 vertices, 182 edges {'c_left': 5, 'c_right': 32, 'c_self': 5, 'transport': 140}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 153 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 164 of 553 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 164
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle S8: n = 7, state vector (2, 3, 2, 2, 4, 3, 2), product 576 < 864, L = 29
+  own implementation: candidate good cycle True; 231 vertices, 257 edges {'c_left': 15, 'c_right': 53, 'c_self': 25, 'transport': 164}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 177 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 299 of 547 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 299
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 1
+  verdict: counterexample confirmed
+
+cycle S9: n = 7, state vector (3, 2, 2, 3, 5, 2, 2), product 720 < 864, L = 34
+  own implementation: candidate good cycle True; 298 vertices, 314 edges {'c_left': 24, 'c_right': 50, 'c_self': 38, 'transport': 202}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 219 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 368 of 686 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 368
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 1
+  verdict: counterexample confirmed
+
+cycle S10: n = 6, state vector (2, 3, 2, 3, 3, 2), product 216 < 288, L = 21
+  own implementation: candidate good cycle True; 133 vertices, 142 edges {'c_left': 4, 'c_right': 37, 'c_self': 11, 'transport': 90}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 100 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 103 of 195 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 103
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle S11: n = 7, state vector (4, 3, 2, 4, 2, 2, 2), product 768 < 864, L = 31
+  own implementation: candidate good cycle True; 278 vertices, 280 edges {'c_left': 41, 'c_right': 14, 'c_self': 30, 'transport': 195}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 209 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 215 of 737 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 215
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 1
+  verdict: counterexample confirmed
+
+cycle S12: n = 7, state vector (2, 2, 3, 3, 2, 3, 3), product 648 < 864, L = 23
+  own implementation: candidate good cycle True; 195 vertices, 175 edges {'c_left': 1, 'c_right': 33, 'transport': 141}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 158 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 194 of 625 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 194
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle S13: n = 6, state vector (2, 3, 2, 2, 3, 3), product 216 < 288, L = 21
+  own implementation: candidate good cycle True; 133 vertices, 142 edges {'c_left': 37, 'c_right': 4, 'c_self': 11, 'transport': 90}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 100 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 103 of 195 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 103
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle S14: n = 6, state vector (2, 3, 2, 3, 3, 2), product 216 < 288, L = 23
+  own implementation: candidate good cycle True; 139 vertices, 158 edges {'c_left': 7, 'c_right': 42, 'c_self': 13, 'transport': 96}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 106 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 140 of 193 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 140
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle S15: n = 6, state vector (2, 3, 2, 2, 3, 3), product 216 < 288, L = 22
+  own implementation: candidate good cycle True; 136 vertices, 150 edges {'c_left': 39, 'c_right': 6, 'c_self': 12, 'transport': 93}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 103 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 115 of 194 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 115
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle S16: n = 6, state vector (3, 3, 2, 2, 3, 2), product 216 < 288, L = 23
+  own implementation: candidate good cycle True; 137 vertices, 160 edges {'c_left': 6, 'c_right': 44, 'c_self': 13, 'transport': 97}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 105 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 136 of 193 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 136
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+cycle S17: n = 6, state vector (2, 2, 3, 2, 3, 3), product 216 < 288, L = 23
+  own implementation: candidate good cycle True; 137 vertices, 160 edges {'c_left': 6, 'c_right': 44, 'c_self': 13, 'transport': 97}
+    directed cycle in the lifted-defect graph: False; in the T+sided subgraph: False
+    tube T: 105 configurations; directed cycle in the forced graph on T: False
+    sink kernel: 136 of 193 non-good configurations
+    every configuration of the cycle has exactly one forced move under detOf: True
+  detlib.py: is_candidate_cycle True, 0 dictionary conflicts, same graph as above: True
+    find_directed_cycle: None; topological order found and verified: True; sink kernel 136
+  corpus driver (wave 4): same vertex and edge lists as detlib: True; LP feasible: False
+  longest cyclic run of entries 3 in the state vector: 2
+  verdict: counterexample confirmed
+
+classes under rotation and reflection of the ring, renaming of states and choice of start: 15 [['A', 'S2'], ['B'], ['S1'], ['S10', 'S13'], ['S11'], ['S12'], ['S14'], ['S16'], ['S3'], ['S4'], ['S5', 'S15'], ['S6', 'S17'], ['S7'], ['S8'], ['S9']]
+cycles on a state vector with longest cyclic run of entries 3 at most 1: ['S1', 'S4', 'S8', 'S9', 'S11']
+19 cycles written to tsided_counterexamples.json; all confirmed: True

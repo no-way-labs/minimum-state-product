@@ -1,0 +1,6 @@
+Part 1: 18432 traversals simulated (n = 5..8, both directions, all block values, outer values); P_2 and P_3 entries equal the stated tables: True
+Part 2: families of traversals with both phases: 258300 with both directions, of which consistent: 0; 1800 with one direction, of which consistent: 144
+Part 2b/3: on every consistent one-direction family the value of P_1 (LR) or P_4 (RL) before a traversal is fixed by the phase and opposite in the two phases, and the claim on P_1 outside traversals holds: True
+Part 4: 36864 lifted traversals (n = 5..8; LR and mirrored): each of the four moves is a forced flip entry, the walk ends at g_5^*, and U has the two privileged processors P_1 and P_4: True
+Part 5: for 5 <= n <= 200 the processors that see coordinate 2 are exactly P_1, P_2, P_3, and P_5 is not in the block: True
+ALL CHECKS PASSED

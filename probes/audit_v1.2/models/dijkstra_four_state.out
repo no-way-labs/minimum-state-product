@@ -1,0 +1,11 @@
+n=3 ms=(2, 4, 2) tie-break A: configs=16 product=4^2=16 deadlocks=0 cycles=[8] one_privilege=10 valid=True
+n=3 ms=(2, 4, 2) tie-break B: configs=16 product=4^2=16 deadlocks=0 cycles=[8] one_privilege=10 valid=True
+n=4 ms=(2, 4, 4, 2) tie-break A: configs=64 product=4^3=64 deadlocks=0 cycles=[12] one_privilege=16 valid=True
+n=4 ms=(2, 4, 4, 2) tie-break B: configs=64 product=4^3=64 deadlocks=0 cycles=[12] one_privilege=16 valid=True
+n=5 ms=(2, 4, 4, 4, 2) tie-break A: configs=256 product=4^4=256 deadlocks=0 cycles=[16] one_privilege=22 valid=True
+n=5 ms=(2, 4, 4, 4, 2) tie-break B: configs=256 product=4^4=256 deadlocks=0 cycles=[16] one_privilege=22 valid=True
+n=6 ms=(2, 4, 4, 4, 4, 2) tie-break A: configs=1024 product=4^5=1024 deadlocks=0 cycles=[20] one_privilege=28 valid=True
+n=6 ms=(2, 4, 4, 4, 4, 2) tie-break B: configs=1024 product=4^5=1024 deadlocks=0 cycles=[20] one_privilege=28 valid=True
+
+all eight systems valid on properties (1) to (6): True
+exit status: 0

@@ -1,0 +1,8 @@
+RESULT NONE m=2,2,2,2,3 prune=1 base=0 all=0 fixed=0 nodes=37690157 leaves=0 valid=0 cpu=103.21
+RESULT NONE m=2,2,2,2,3 prune=1 base=1 all=0 fixed=0 nodes=8037 leaves=0 valid=0 cpu=0.03
+RESULT TIMEOUT m=2,2,2,2,4 prune=1 base=0 all=0 fixed=0 nodes=35061760 leaves=0 valid=0 cpu=150.00
+RESULT NONE m=2,2,2,2,4 prune=1 base=1 all=0 fixed=0 nodes=538255 leaves=0 valid=0 cpu=2.37
+RESULT TIMEOUT m=2,2,2,3,3 prune=1 base=0 all=0 fixed=0 nodes=29523968 leaves=0 valid=0 cpu=150.02
+RESULT NONE m=2,2,2,3,3 prune=1 base=1 all=0 fixed=0 nodes=1013836 leaves=0 valid=0 cpu=5.00
+RESULT TIMEOUT m=2,2,3,2,3 prune=1 base=0 all=0 fixed=0 nodes=32014336 leaves=0 valid=0 cpu=150.08
+RESULT NONE m=2,2,3,2,3 prune=1 base=1 all=0 fixed=0 nodes=116050 leaves=0 valid=0 cpu=0.62

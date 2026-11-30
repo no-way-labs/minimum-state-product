@@ -1,0 +1,6 @@
+state vector (4, 2, 2, 2, 3); blocks of four binaries start at [1]
+enumeration complete: False; search nodes: 64466944; time 300.0 s
+cycles: 348736; lengths: {10: 2, 11: 20, 12: 93, 13: 310, 14: 981, 15: 2869, 16: 7162, 17: 15348, 18: 29091, 19: 47061, 20: 61751, 21: 64191, 22: 53312, 23: 33674, 24: 14885, 25: 6088, 26: 4994, 27: 3611, 28: 2216, 29: 805, 30: 159, 31: 67, 32: 46}
+moves of P_2 of the first block per cycle (number of traversals): {2: 347376, 4: 1360}
+(cycle, block) pairs checked: 348736; passed: 95092; failed: 253644; direction LR/RL: {'LR': 94696, 'RL': 396}
+negative control, reasons of failure: {'a move of P_2 or P_3 outside a traversal': 172088, 'P_1 not tied to the phase': 59286, 'P_1 moves outside a traversal': 22270}

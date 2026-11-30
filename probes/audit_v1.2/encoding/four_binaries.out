@@ -1,0 +1,18 @@
+four_binaries.py   kissat 4.0.4, cadical 3.1.0, python 3.15.0
+part n6: three n = 6 vectors, kissat and cadical
+   2,2,2,2,2,3  product 96  four consecutive binaries=True root 0 rank bits 7 vars 5562 clauses 17770 sha256[:16] 8c61ef4b347cca62
+        kissat  UNSATISFIABLE  0.7 s (limit 600 s)
+        cadical UNSATISFIABLE  0.7 s (limit 600 s)
+   2,2,2,2,2,4  product 128 four consecutive binaries=True root 0 rank bits 7 vars 8320 clauses 26821 sha256[:16] 2abe97ec2cfec89f
+        kissat  UNSATISFIABLE  6.2 s (limit 600 s)
+        cadical UNSATISFIABLE  6.7 s (limit 600 s)
+   2,2,2,2,3,3  product 144 four consecutive binaries=True root 0 rank bits 8 vars 10644 clauses 33597 sha256[:16] 2f9af638d161fa43
+        kissat  UNSATISFIABLE  10.4 s (limit 600 s)
+        cadical UNSATISFIABLE  11.0 s (limit 600 s)
+--- part n6 done in 36 s
+part p96: n = 5, root at the non-binary site
+   2,2,2,2,5    product 80  four consecutive binaries=True root 4 rank bits 7 vars 5284 clauses 16495 sha256[:16] c48e82c6e10d604b
+        kissat  UNSATISFIABLE  56.2 s (limit 840 s)
+   2,2,2,2,6    product 96  four consecutive binaries=True root 4 rank bits 7 vars 7034 clauses 22222 sha256[:16] f587467a982433b7
+        kissat  UNKNOWN  840.0 s (limit 840 s)
+--- part p96 done in 896 s

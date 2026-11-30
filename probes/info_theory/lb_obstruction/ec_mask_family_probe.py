@@ -11,9 +11,9 @@ from itertools import product as iproduct
 import numpy as np
 
 
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
-LB_DIR = os.path.join(REPO_ROOT, "paper2_dev_010", "info_theory", "lb_obstruction")
-INFO_DIR = os.path.join(REPO_ROOT, "paper2_dev_010", "info_theory")
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+LB_DIR = os.path.join(REPO_ROOT, "probes", "info_theory", "lb_obstruction")
+INFO_DIR = os.path.join(REPO_ROOT, "probes", "info_theory")
 for path in [LB_DIR, INFO_DIR]:
     if path not in sys.path:
         sys.path.insert(0, path)

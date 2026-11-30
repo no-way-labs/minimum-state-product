@@ -6,17 +6,54 @@ authors:
   - family-names: Aquino-Michaels
     given-names: Keston
     affiliation: "No Way Labs"
-version: "1.1"
+version: "1.2"
 date-released: "2026-11-30"
-doi: "10.5281/zenodo.24667729"
+# The doi field holds the concept DOI, which resolves to the latest version.
+# The DOI of the v1.2 record is assigned when the release is archived.
+doi: "10.5281/zenodo.19744462"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24667729"
+    description: "Zenodo record of v1.1"
 license: MIT
 repository-code: "https://github.com/no-way-labs/minimum-state-product"
 abstract: >-
-  Companion artifact for "Minimum State Products on Dijkstra's Token
-  Ring: Small-n Values and the Upper Bound 32·3^(n-4) through n = 10"
-  (v1.1, corrected; see CORRECTION.md). Contains the paper source, a
-  Lean 4 / Mathlib formalization, a self-contained Lean 4 project in
-  which the kernel checks valid systems at n = 9 and n = 10, an
-  independent Python verifier, the full exploratory research record
-  (~1,900 probes, ~584k LoC), and the research memos documenting
-  attempted lower-bound approaches.
+  Companion artifact for the paper "Minimum State Products on Dijkstra's
+  Token Ring: Exact Values for n <= 6 and the Bounds
+  24^(n/4) <= M_n <= 32·3^(n-4) for 5 <= n <= 10" (v1.2, corrected; see
+  CORRECTION.md). Abstract of the paper:
+  Consider a ring of n processors in which processor i has m_i states
+  and changes its state by a rule that reads its own state and the
+  states of its two neighbours. In the setting of Dijkstra (1974), with
+  a central daemon and with the set of legitimate configurations taken
+  as part of the system, such a system is valid when this set satisfies
+  six properties: liveness, mutual exclusion, closure, convergence,
+  fairness and connectedness. Let M_n be the minimum of the product
+  m_0 ... m_(n-1) over the valid systems on n processors. We determine
+  M_3 = 8, M_4 = 24 and M_5 = 96. The three upper bounds are given by
+  explicit systems whose properties are checked by enumeration, and the
+  lower bound at n = 5 is proved with computation, which enters through
+  two proofs of unsatisfiability that the LRAT checker of the Lean 4
+  standard library accepts. The value M_6 = 288 is proved with computation as
+  well: its lower bound rests on eleven unsatisfiability answers of two
+  SAT solvers, for which no proof of unsatisfiability was checked.
+  Explicit systems give M_n <= 32·3^(n-4) for 5 <= n <= 10; for each of
+  them the Lean kernel checks a predicate that states liveness, mutual
+  exclusion, closure, convergence and fairness for a good set given as
+  one explicit cycle. We prove that for n >= 5 no
+  state vector with four cyclically consecutive two-state processors
+  carries a valid system, and hence
+  M_n >= 2^(n - ceil(n/4)) 3^(ceil(n/4)) >= 24^(n/4). This bound also
+  holds without the connectedness property, and in the model of
+  Problem 4 of Knuth's 1985 problem seminar, in which any nonempty
+  subset of the privileged processors may move in one step. The minimum
+  M_n^sub of that model therefore satisfies
+  liminf_n (M_n^sub)^(1/n) >= 24^(1/4) > 2, which answers the second
+  question of Problem 4 positively; a search of the literature after 1985 found no published
+  proof, and one lower bound announced for a related model, of which we
+  obtained the abstract only. In the subset-move model a variant of Dijkstra's three-state solution with one two-state
+  processor is valid for 3 <= n <= 13 by enumeration, which gives
+  M_n^sub <= 2·3^(n-1) for these n. Without the connectedness property
+  the minimum at n = 5 is 96 as well (proved with computation). For
+  n >= 7 the gap between the lower and the upper bound is open, and the
+  question whether limsup_n M_n^(1/n) < 3 is open.

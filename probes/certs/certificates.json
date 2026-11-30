@@ -1,0 +1,675 @@
+{
+ "meta": {
+  "cadical": "3.1.0",
+  "check_lrat.lean sha256": "8fd65d2f5086e7f86ee043a5f24b419864613a77392d47aab03acf167ab97e73",
+  "date": "2026-11-30",
+  "drat checker": "drat_fwd.c of this directory (forward RUP/RAT, not an established tool); drat-trim, dpr-trim, cake_lpr, lrat-check, gratchk are not installed and are not Homebrew formulas",
+  "drat_fwd source sha256": "8e9cb9c028947ecee6d6999e3e8d8d17c3e36896971c0e425d593d9853812499",
+  "enc1 source sha256": "3529d7d6934c5a77eb5f07f6f86754ab97f0ec81bf1ca18a934d6f765cd95de7",
+  "enc2 source sha256": "5bb6bca4d50cc9aa2be4227b13e38546c1d98666dd9eb91e453e5b0d03d0fc05",
+  "kissat": "4.0.4",
+  "largest resident set size of a child process in the last run (MB)": 845,
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean-max-bytes": 30000000,
+  "lrat checker": "Std.Tactic.BVDecide.LRAT.check (Lean standard library), after Lean.Meta.Tactic.BVDecide.LRAT.trim; driver check_lrat.lean",
+  "machine": "Darwin arm64",
+  "negative controls": "Lean LRAT check: proof of (2,2,2,2) against the CNF of (2,2,2,2,2): rejected; drat_fwd: proof of (2,2,2,2) against the CNF of (2,2,2,2,2): rejected; Lean LRAT check: first two thirds of the proof of (2,2,2,2,2): rejected; drat_fwd: first two thirds of the proof of (2,2,2,2,2): rejected",
+  "python": "3.15.0"
+ },
+ "records": [
+  {
+   "cadical": {
+    "cpu_s": 0.01,
+    "proof": "proofs/enc1_2_2_2_2.cadical.lrat",
+    "proof_bytes": 41433,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "2d64864f5adbeee3df459fe1e02153e9c2a55f76c4e4b5ff65058d711b916fb0",
+    "status": "UNSATISFIABLE",
+    "wall_s": 0.01
+   },
+   "cnf": "cnf/enc1_2_2_2_2.cnf",
+   "cnf_bytes": 17093,
+   "cnf_checksum": 723807227880072120,
+   "cnf_clauses": 1113,
+   "cnf_literals": 3597,
+   "cnf_sha256": "a91d5f20d5c58244b795f4c65283c3ba9c8a763bc13bc4a61e380065c9c4b3e5",
+   "cnf_vars": 388,
+   "encoding": "enc1",
+   "kissat": {
+    "cpu_s": 0.02,
+    "drat_fwd": {
+     "cpu_s": 0.0,
+     "exit": 0,
+     "stats": "formula: 388 variables, 1113 clauses | lemmas checked: 998 (RAT: 16, RAT candidates: 0) | deletions applied: 713, ignored (fewer than 2 literals): 0, without a match: 0 | propagations: 18923, compactions: 0, cpu: 0.00 s",
+     "verdict": "VERIFIED",
+     "wall_s": 0.11
+    },
+    "proof": "proofs/enc1_2_2_2_2.kissat.drat",
+    "proof_bytes": 14063,
+    "proof_format": "binary DRAT",
+    "proof_sha256": "f12b58e10852f3ef4be4085ec0ef07f2f7d3f8d6e32b4b11822440587f4b8d73",
+    "status": "UNSATISFIABLE",
+    "wall_s": 0.02
+   },
+   "lean": {
+    "check_ms": "2",
+    "cpu_s": 0.33,
+    "exit": 0,
+    "formula_read_matches_file": true,
+    "lrat_steps": "982",
+    "rat_steps": "0",
+    "stderr_tail": "",
+    "verdict": "VERIFIED",
+    "wall_s": 0.32
+   },
+   "m": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "product": 16,
+   "rank_bits": 4,
+   "root_site": 0
+  },
+  {
+   "acyc": "tc",
+   "cadical": {
+    "cpu_s": 0.01,
+    "proof": "proofs/enc2_2_2_2_2_zero_tc.cadical.lrat",
+    "proof_bytes": 35260,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "02ab1abeeb1035f9629fb9a9872b23c0ad4810ce1670c3188988dec89838b7d3",
+    "status": "UNSATISFIABLE",
+    "wall_s": 0.01
+   },
+   "cnf": "cnf/enc2_2_2_2_2_zero_tc.cnf",
+   "cnf_bytes": 17592,
+   "cnf_checksum": 990404530094134665,
+   "cnf_clauses": 1285,
+   "cnf_literals": 3705,
+   "cnf_sha256": "8fc635e6067eaf4710a780e2355c3611f133f348b145d5ea352a57b5446a66ce",
+   "cnf_vars": 352,
+   "encoding": "enc2 zero/tc",
+   "lean": {
+    "check_ms": "1",
+    "cpu_s": 0.33,
+    "exit": 0,
+    "formula_read_matches_file": true,
+    "lrat_steps": "912",
+    "rat_steps": "0",
+    "stderr_tail": "",
+    "verdict": "VERIFIED",
+    "wall_s": 0.32
+   },
+   "m": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "product": 16,
+   "root": "zero"
+  },
+  {
+   "cadical": {
+    "cpu_s": 0.04,
+    "proof": "proofs/enc1_2_2_2_2_2.cadical.lrat",
+    "proof_bytes": 402516,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "8c2445986d2143268e6fcff8a3432f229685d9e455e5810a8031049d94665fac",
+    "status": "UNSATISFIABLE",
+    "wall_s": 0.04
+   },
+   "cnf": "cnf/enc1_2_2_2_2_2.cnf",
+   "cnf_bytes": 54164,
+   "cnf_checksum": 230544856942249703,
+   "cnf_clauses": 3280,
+   "cnf_literals": 10973,
+   "cnf_sha256": "a3adecb2f22a2784661850f8b76c8e71cf621fc026eef81e50418166fb52cf3d",
+   "cnf_vars": 1052,
+   "encoding": "enc1",
+   "kissat": {
+    "cpu_s": 0.04,
+    "drat_fwd": {
+     "cpu_s": 0.02,
+     "exit": 0,
+     "stats": "formula: 1052 variables, 3280 clauses | lemmas checked: 3712 (RAT: 170, RAT candidates: 176) | deletions applied: 2421, ignored (fewer than 2 literals): 0, without a match: 0 | propagations: 222808, compactions: 0, cpu: 0.01 s",
+     "verdict": "VERIFIED",
+     "wall_s": 0.02
+    },
+    "proof": "proofs/enc1_2_2_2_2_2.kissat.drat",
+    "proof_bytes": 91799,
+    "proof_format": "binary DRAT",
+    "proof_sha256": "5c6d8825827053f010519238a726d3b6f2e5dac90f870c712364ae97f3b99245",
+    "status": "UNSATISFIABLE",
+    "wall_s": 0.04
+   },
+   "lean": {
+    "check_ms": "12",
+    "cpu_s": 0.39,
+    "exit": 0,
+    "formula_read_matches_file": true,
+    "lrat_steps": "11820",
+    "rat_steps": "0",
+    "stderr_tail": "",
+    "verdict": "VERIFIED",
+    "wall_s": 0.38
+   },
+   "m": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "product": 32,
+   "rank_bits": 5,
+   "root_site": 0
+  },
+  {
+   "acyc": "tc",
+   "cadical": {
+    "cpu_s": 0.01,
+    "proof": "proofs/enc2_2_2_2_2_2_zero_tc.cadical.lrat",
+    "proof_bytes": 23433,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "190aeefb6b28e5d4119bd6d85b196ca84f5555a72eec879392918adfa207439f",
+    "status": "UNSATISFIABLE",
+    "wall_s": 0.01
+   },
+   "cnf": "cnf/enc2_2_2_2_2_2_zero_tc.cnf",
+   "cnf_bytes": 85512,
+   "cnf_checksum": 772315080711617175,
+   "cnf_clauses": 5830,
+   "cnf_literals": 17163,
+   "cnf_sha256": "6c5dd430c1a879869246705e855c3d3081d4d4f07710bbd027261ddd41d48377",
+   "cnf_vars": 1224,
+   "encoding": "enc2 zero/tc",
+   "lean": {
+    "check_ms": "1",
+    "cpu_s": 0.42,
+    "exit": 0,
+    "formula_read_matches_file": true,
+    "lrat_steps": "713",
+    "rat_steps": "0",
+    "stderr_tail": "",
+    "verdict": "VERIFIED",
+    "wall_s": 0.41
+   },
+   "m": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "product": 32,
+   "root": "zero"
+  },
+  {
+   "cadical": {
+    "cpu_s": 0.1,
+    "proof": "proofs/enc1_2_2_2_2_3.cadical.lrat",
+    "proof_bytes": 999611,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "c9707d009f99b6cf37a98abf953ede9ff94eb1091404f02305969ae0d3b7fa41",
+    "status": "UNSATISFIABLE",
+    "wall_s": 0.1
+   },
+   "cnf": "cnf/enc1_2_2_2_2_3.cnf",
+   "cnf_bytes": 118981,
+   "cnf_checksum": 1921078269448540134,
+   "cnf_clauses": 6655,
+   "cnf_literals": 22642,
+   "cnf_sha256": "dc9e476fa9a84b105905c06d7a1a82ad016a4d6b087da2cc4fddd6b9bb704ded",
+   "cnf_vars": 2150,
+   "encoding": "enc1",
+   "kissat": {
+    "cpu_s": 0.14,
+    "drat_fwd": {
+     "cpu_s": 0.08,
+     "exit": 0,
+     "stats": "formula: 2150 variables, 6655 clauses | lemmas checked: 12477 (RAT: 499, RAT candidates: 594) | deletions applied: 8708, ignored (fewer than 2 literals): 0, without a match: 0 | propagations: 1320065, compactions: 0, cpu: 0.08 s",
+     "verdict": "VERIFIED",
+     "wall_s": 0.08
+    },
+    "proof": "proofs/enc1_2_2_2_2_3.kissat.drat",
+    "proof_bytes": 460597,
+    "proof_format": "binary DRAT",
+    "proof_sha256": "0769ab7879895eceeb1d3b7e12fdbeab7e9fa03677a5499695219d711793c623",
+    "status": "UNSATISFIABLE",
+    "wall_s": 0.14
+   },
+   "lean": {
+    "check_ms": "22",
+    "cpu_s": 0.48,
+    "exit": 0,
+    "formula_read_matches_file": true,
+    "lrat_steps": "21118",
+    "rat_steps": "0",
+    "stderr_tail": "",
+    "verdict": "VERIFIED",
+    "wall_s": 0.47
+   },
+   "m": [
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "product": 48,
+   "rank_bits": 6,
+   "root_site": 0
+  },
+  {
+   "acyc": "tc",
+   "cadical": {
+    "cpu_s": 0.06,
+    "proof": "proofs/enc2_2_2_2_2_3_zero_tc.cadical.lrat",
+    "proof_bytes": 286906,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "832dd9baeb9f1cd51e0c79d2f34d0e68f1de3e49f90e4abc1dc98ff60b557af2",
+    "status": "UNSATISFIABLE",
+    "wall_s": 0.06
+   },
+   "cnf": "cnf/enc2_2_2_2_2_3_zero_tc.cnf",
+   "cnf_bytes": 239048,
+   "cnf_checksum": 1113413039697233767,
+   "cnf_clauses": 15030,
+   "cnf_literals": 44473,
+   "cnf_sha256": "99b6137860be03bf615315f05b9ddcfbe70ce5d43ead785635a7aead2d022b2a",
+   "cnf_vars": 2668,
+   "encoding": "enc2 zero/tc",
+   "lean": {
+    "check_ms": "11",
+    "cpu_s": 0.63,
+    "exit": 0,
+    "formula_read_matches_file": true,
+    "lrat_steps": "4560",
+    "rat_steps": "0",
+    "stderr_tail": "",
+    "verdict": "VERIFIED",
+    "wall_s": 0.62
+   },
+   "m": [
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "product": 48,
+   "root": "zero"
+  },
+  {
+   "cadical": {
+    "cpu_s": 1.17,
+    "proof": "proofs/enc1_2_2_2_2_4.cadical.lrat",
+    "proof_bytes": 11469214,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "5bd38d12e2248fed30c5e40b8388cb90b343cfc07f8a77cfca104855bd0021aa",
+    "status": "UNSATISFIABLE",
+    "wall_s": 1.18
+   },
+   "cnf": "cnf/enc1_2_2_2_2_4.cnf",
+   "cnf_bytes": 187510,
+   "cnf_checksum": 2181792923028996866,
+   "cnf_clauses": 10269,
+   "cnf_literals": 35014,
+   "cnf_sha256": "bd334bd8452f16660ef25f6b7b104347a519010fa158ab58572e26b5d4dd1c16",
+   "cnf_vars": 3261,
+   "encoding": "enc1",
+   "kissat": {
+    "cpu_s": 1.16,
+    "drat_fwd": {
+     "cpu_s": 1.05,
+     "exit": 0,
+     "stats": "formula: 3261 variables, 10269 clauses | lemmas checked: 99132 (RAT: 1590, RAT candidates: 2128) | deletions applied: 91580, ignored (fewer than 2 literals): 0, without a match: 0 | propagations: 19423454, compactions: 1, cpu: 1.05 s",
+     "verdict": "VERIFIED",
+     "wall_s": 1.05
+    },
+    "proof": "proofs/enc1_2_2_2_2_4.kissat.drat",
+    "proof_bytes": 5218472,
+    "proof_format": "binary DRAT",
+    "proof_sha256": "d141fda8e98640ca6e779d2fafd3cebe9d6b249f24c72372676809e7af7c2fb8",
+    "status": "UNSATISFIABLE",
+    "wall_s": 1.16
+   },
+   "lean": {
+    "check_ms": "263",
+    "cpu_s": 0.94,
+    "exit": 0,
+    "formula_read_matches_file": true,
+    "lrat_steps": "112227",
+    "rat_steps": "0",
+    "stderr_tail": "",
+    "verdict": "VERIFIED",
+    "wall_s": 0.93
+   },
+   "m": [
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "product": 64,
+   "rank_bits": 6,
+   "root_site": 0
+  },
+  {
+   "acyc": "tc",
+   "cadical": {
+    "cpu_s": 2.03,
+    "proof": "proofs/enc2_2_2_2_2_4_zero_tc.cadical.lrat",
+    "proof_bytes": 10685614,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "5d075fe6af7c667b888c1f0061e03606be9bd51c126c952667d8845707e208a1",
+    "status": "UNSATISFIABLE",
+    "wall_s": 2.03
+   },
+   "cnf": "cnf/enc2_2_2_2_2_4_zero_tc.cnf",
+   "cnf_bytes": 501830,
+   "cnf_checksum": 1961305543105498998,
+   "cnf_clauses": 30454,
+   "cnf_literals": 90383,
+   "cnf_sha256": "36147e44294c7611cbc82256d816c6f8c6ec2948f20de5cf4b1a15f7a6369014",
+   "cnf_vars": 4656,
+   "encoding": "enc2 zero/tc",
+   "lean": {
+    "check_ms": "301",
+    "cpu_s": 1.39,
+    "exit": 0,
+    "formula_read_matches_file": true,
+    "lrat_steps": "111214",
+    "rat_steps": "0",
+    "stderr_tail": "",
+    "verdict": "VERIFIED",
+    "wall_s": 1.38
+   },
+   "m": [
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "product": 64,
+   "root": "zero"
+  },
+  {
+   "cadical": {
+    "cpu_s": 2.35,
+    "proof": "proofs/enc1_2_2_2_3_3.cadical.lrat",
+    "proof_bytes": 22811392,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "fa934af096b4ffa5638328a03bc298dfb3ce203f8fa1a6c9a738802536875e9a",
+    "status": "UNSATISFIABLE",
+    "wall_s": 2.35
+   },
+   "cnf": "cnf/enc1_2_2_2_3_3.cnf",
+   "cnf_bytes": 242189,
+   "cnf_checksum": 537110770133650089,
+   "cnf_clauses": 13032,
+   "cnf_literals": 44861,
+   "cnf_sha256": "0b7cb42f45edeca39946e604d966ffb3694d576ce8f9eab70b48e5ea63f120ae",
+   "cnf_vars": 4234,
+   "encoding": "enc1",
+   "kissat": {
+    "cpu_s": 2.0,
+    "drat_fwd": {
+     "cpu_s": 1.79,
+     "exit": 0,
+     "stats": "formula: 4234 variables, 13032 clauses | lemmas checked: 142541 (RAT: 1760, RAT candidates: 2331) | deletions applied: 129392, ignored (fewer than 2 literals): 0, without a match: 0 | propagations: 34155414, compactions: 2, cpu: 1.79 s",
+     "verdict": "VERIFIED",
+     "wall_s": 1.79
+    },
+    "proof": "proofs/enc1_2_2_2_3_3.kissat.drat",
+    "proof_bytes": 8890583,
+    "proof_format": "binary DRAT",
+    "proof_sha256": "73fa391ba07921db22a21109831a416050a42bf8d70d330574385fd2db9837d7",
+    "status": "UNSATISFIABLE",
+    "wall_s": 2.0
+   },
+   "lean": {
+    "check_ms": "464",
+    "cpu_s": 1.35,
+    "exit": 0,
+    "formula_read_matches_file": true,
+    "lrat_steps": "182215",
+    "rat_steps": "0",
+    "stderr_tail": "",
+    "verdict": "VERIFIED",
+    "wall_s": 1.33
+   },
+   "m": [
+    2,
+    2,
+    2,
+    3,
+    3
+   ],
+   "product": 72,
+   "rank_bits": 7,
+   "root_site": 0
+  },
+  {
+   "acyc": "tc",
+   "cadical": {
+    "cpu_s": 4.76,
+    "proof": "proofs/enc2_2_2_2_3_3_zero_tc.cadical.lrat",
+    "proof_bytes": 25062881,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "eec1609e5f5e55b07349e50061c50c393d1779fcb4ef6a2e6e349ef766970b64",
+    "status": "UNSATISFIABLE",
+    "wall_s": 4.76
+   },
+   "cnf": "cnf/enc2_2_2_2_3_3_zero_tc.cnf",
+   "cnf_bytes": 639324,
+   "cnf_checksum": 681677097117129743,
+   "cnf_clauses": 38310,
+   "cnf_literals": 113811,
+   "cnf_sha256": "7981bb499781d8e3c8bd7906b86ab995f8c92b959fbd9f2eaa1993d4c72cfdba",
+   "cnf_vars": 5828,
+   "encoding": "enc2 zero/tc",
+   "lean": {
+    "check_ms": "842",
+    "cpu_s": 2.35,
+    "exit": 0,
+    "formula_read_matches_file": true,
+    "lrat_steps": "205898",
+    "rat_steps": "0",
+    "stderr_tail": "",
+    "verdict": "VERIFIED",
+    "wall_s": 2.34
+   },
+   "m": [
+    2,
+    2,
+    2,
+    3,
+    3
+   ],
+   "product": 72,
+   "root": "zero"
+  },
+  {
+   "cadical": {
+    "cpu_s": 0.67,
+    "proof": "proofs/enc1_2_2_3_2_3.cadical.lrat",
+    "proof_bytes": 6014906,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "71f27f8143306cbeb86bd9b7c40eb755c4753dc7edd815298b9b5fc37db801bc",
+    "status": "UNSATISFIABLE",
+    "wall_s": 0.67
+   },
+   "cnf": "cnf/enc1_2_2_3_2_3.cnf",
+   "cnf_bytes": 241770,
+   "cnf_checksum": 2111508552192299415,
+   "cnf_clauses": 13004,
+   "cnf_literals": 44793,
+   "cnf_sha256": "547a71ecd46b7cd4b43e66dfed14a78562d1cc3f666d0c42cec09129cfe630f3",
+   "cnf_vars": 4218,
+   "encoding": "enc1",
+   "kissat": {
+    "cpu_s": 0.68,
+    "drat_fwd": {
+     "cpu_s": 0.6,
+     "exit": 0,
+     "stats": "formula: 4218 variables, 13004 clauses | lemmas checked: 58417 (RAT: 1636, RAT candidates: 2169) | deletions applied: 50569, ignored (fewer than 2 literals): 0, without a match: 0 | propagations: 11555546, compactions: 0, cpu: 0.60 s",
+     "verdict": "VERIFIED",
+     "wall_s": 0.6
+    },
+    "proof": "proofs/enc1_2_2_3_2_3.kissat.drat",
+    "proof_bytes": 2735587,
+    "proof_format": "binary DRAT",
+    "proof_sha256": "58f620462d32f955733d3d615f8071e31a2098e20093a02277b2dc79f626592f",
+    "status": "UNSATISFIABLE",
+    "wall_s": 0.68
+   },
+   "lean": {
+    "check_ms": "130",
+    "cpu_s": 0.86,
+    "exit": 0,
+    "formula_read_matches_file": true,
+    "lrat_steps": "62649",
+    "rat_steps": "0",
+    "stderr_tail": "",
+    "verdict": "VERIFIED",
+    "wall_s": 0.85
+   },
+   "m": [
+    2,
+    2,
+    3,
+    2,
+    3
+   ],
+   "product": 72,
+   "rank_bits": 7,
+   "root_site": 0
+  },
+  {
+   "acyc": "tc",
+   "cadical": {
+    "cpu_s": 1.5,
+    "proof": "proofs/enc2_2_2_3_2_3_zero_tc.cadical.lrat",
+    "proof_bytes": 5427499,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "22f61f1f44f16ddb59fbd5c5d6b3bd4922a29d1bf585ecc5ab8c23b803127215",
+    "status": "UNSATISFIABLE",
+    "wall_s": 1.5
+   },
+   "cnf": "cnf/enc2_2_2_3_2_3_zero_tc.cnf",
+   "cnf_bytes": 634732,
+   "cnf_checksum": 1901575816787367592,
+   "cnf_clauses": 38262,
+   "cnf_literals": 113703,
+   "cnf_sha256": "1339ea4b0b8c7447b863c26ed5a421b1bf4e60abcf0a7fddc65482d173e1151e",
+   "cnf_vars": 5802,
+   "encoding": "enc2 zero/tc",
+   "lean": {
+    "check_ms": "157",
+    "cpu_s": 1.48,
+    "exit": 0,
+    "formula_read_matches_file": true,
+    "lrat_steps": "63162",
+    "rat_steps": "0",
+    "stderr_tail": "",
+    "verdict": "VERIFIED",
+    "wall_s": 1.47
+   },
+   "m": [
+    2,
+    2,
+    3,
+    2,
+    3
+   ],
+   "product": 72,
+   "root": "zero"
+  },
+  {
+   "cadical": {
+    "cpu_s": 94.93,
+    "proof": "proofs/enc1_2_2_2_2_5.cadical.lrat",
+    "proof_bytes": 672510009,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "71a515a05cac0867581b8df859553bf070ac1286433894ce3784769ed9c5f5a5",
+    "status": "UNSATISFIABLE",
+    "wall_s": 95.88
+   },
+   "cnf": "cnf/enc1_2_2_2_2_5.cnf",
+   "cnf_bytes": 308465,
+   "cnf_checksum": 1435035443231589339,
+   "cnf_clauses": 16495,
+   "cnf_literals": 56770,
+   "cnf_sha256": "766063087ea8508f840bd394c152810dd319aeafb7862b6c1f4f61deeaf10ecd",
+   "cnf_vars": 5284,
+   "encoding": "enc1",
+   "kissat": {
+    "cpu_s": 61.84,
+    "drat_fwd": {
+     "cpu_s": 76.22,
+     "exit": 0,
+     "stats": "formula: 5284 variables, 16495 clauses | lemmas checked: 2808528 (RAT: 2176, RAT candidates: 3008) | deletions applied: 2754157, ignored (fewer than 2 literals): 0, without a match: 0 | propagations: 775503752, compactions: 63, cpu: 76.22 s",
+     "verdict": "VERIFIED",
+     "wall_s": 76.23
+    },
+    "proof": "proofs/enc1_2_2_2_2_5.kissat.drat",
+    "proof_bytes": 234908885,
+    "proof_format": "binary DRAT",
+    "proof_sha256": "80ef1d79794195592707299415743019714ab823b1c9c651cffcd946fc671f45",
+    "status": "UNSATISFIABLE",
+    "wall_s": 61.86
+   },
+   "lean": {
+    "verdict": "NOT RUN (proof larger than --lean-max-bytes)"
+   },
+   "m": [
+    2,
+    2,
+    2,
+    2,
+    5
+   ],
+   "product": 80,
+   "rank_bits": 7,
+   "root_site": 0
+  },
+  {
+   "acyc": "tc",
+   "cadical": {
+    "cpu_s": 26.79,
+    "proof": "proofs/enc2_2_2_2_2_5_zero_tc.cadical.lrat",
+    "proof_bytes": 121547184,
+    "proof_format": "binary LRAT",
+    "proof_sha256": "a55f0c7093eaa1a74e9aa5751dadda1f6a47fd7fac825658fa8ec25e2e20f0e2",
+    "status": "UNSATISFIABLE",
+    "wall_s": 26.92
+   },
+   "cnf": "cnf/enc2_2_2_2_2_5_zero_tc.cnf",
+   "cnf_bytes": 907247,
+   "cnf_checksum": 425689789899113490,
+   "cnf_clauses": 53666,
+   "cnf_literals": 159557,
+   "cnf_sha256": "9f0e1952e831eb35e74f1201743345d910db1584f6bbd15556f49a52ab5da8ca",
+   "cnf_vars": 7196,
+   "encoding": "enc2 zero/tc",
+   "lean": {
+    "verdict": "NOT RUN (proof larger than --lean-max-bytes)"
+   },
+   "m": [
+    2,
+    2,
+    2,
+    2,
+    5
+   ],
+   "product": 80,
+   "root": "zero"
+  }
+ ]
+}

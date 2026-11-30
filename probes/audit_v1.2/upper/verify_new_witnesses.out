@@ -1,0 +1,34 @@
+witnesses/witness_n9_p7776.json
+  state vector          (2, 2, 3, 4, 3, 3, 3, 3, 2)
+  product               7776   (v1.0 value 4*3^(n-2) = 8748)
+  rule tables           total, outputs in range (200 entries)
+  v1.0 verifier         docs/verify_witnesses.py reports:
+  PASS  product=7776  good_cycle_length=64  total_configs=7776  bad_configs=7712
+  graph verifier        sat_valid_system.verify reports: valid, cycle length 64
+  good cycle length     64
+  firings per site      [2, 6, 14, 16, 6, 6, 7, 5, 2]
+  bad configurations    7712
+  longest bad path      125
+  detOf                 127 of the 200 rule entries are read off the cycle (46 moves, 81 stays)
+  forced-NG digraph     7712 vertices, 16214 edges
+  sink kernel           empty
+  values in the paper   all match
+
+witnesses/witness_n10_p23328.json
+  state vector          (2, 2, 3, 4, 3, 3, 3, 3, 3, 2)
+  product               23328   (v1.0 value 4*3^(n-2) = 26244)
+  rule tables           total, outputs in range (227 entries)
+  v1.0 verifier         docs/verify_witnesses.py reports:
+  PASS  product=23328  good_cycle_length=71  total_configs=23328  bad_configs=23257
+  graph verifier        sat_valid_system.verify reports: valid, cycle length 71
+  good cycle length     71
+  firings per site      [2, 6, 14, 16, 6, 6, 9, 7, 3, 2]
+  bad configurations    23257
+  longest bad path      151
+  detOf                 142 of the 227 rule entries are read off the cycle (51 moves, 91 stays)
+  forced-NG digraph     23257 vertices, 52481 edges
+  sink kernel           empty
+  values in the paper   all match
+
+Both systems are valid. M_9 <= 7776 and M_10 <= 23328.
+exit status: 0

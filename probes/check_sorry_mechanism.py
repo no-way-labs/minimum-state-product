@@ -85,7 +85,7 @@ Let me check: does phase_len = 1 occur in actual sub-threshold systems?
 # ms = (2,3,3,3,3,3,3,3,2), product = 8748
 
 import sys, random
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 def check_normal_form(J, K):
     if J % 2 == 0 and K % 2 == 0:

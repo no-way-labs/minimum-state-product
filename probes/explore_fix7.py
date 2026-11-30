@@ -4,7 +4,7 @@ Compute ALL possible TP-preserving boundary transitions (superset of CΦ).
 If the condensation approach works on this larger set, cphi_bridge becomes trivial.
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system, T_bot, T_low, T_mid, T_high, T_top
 from collections import defaultdict, deque
 

@@ -1,0 +1,13 @@
+state vector (2,2,2): rule families 16777216
+families with no sink: 5764801
+valid by the literal six properties (some G): 1196
+valid by the graph criterion (one directed cycle, every site moves on it): 1196
+disagreements between the two: 0
+families with more than one admissible G: 0
+valid families whose G is not the vertex set of the cycle: 0
+families with one directed cycle and a cycle configuration of out-degree above 1: 0
+good-cycle length 6: 1184 families
+good-cycle length 8: 12 families
+without property (6): valid literally (some G with (1) to (5)): 1196
+without property (6): valid by the cycle criterion: 1196
+without property (6): disagreements: 0

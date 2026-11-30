@@ -1,0 +1,6 @@
+cycles_97_cache.json sha256 02fd3f820ee06dddaf76084a8d18153e129220c6126beaaaf19683ad04a4f903
+byte-identical to lean/LeanMn/LowerBound/SK/cycles_97_cache.json: True
+cache records 97 distinct keys 97
+record 66 regenerated in 7.7 s, L = 46
+cache records not in the corpus: [(8, (2, 2, 2, 2, 3, 3, 2, 5), 22)]
+wrote probes/audit_v1.2/detectors/corpus_cycles.json records 97 sha256 a6cf60f1c068bf63b5efc36a4490631e0b3e9a19d717f69abf748ef0814b697e

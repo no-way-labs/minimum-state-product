@@ -1,4 +1,4 @@
-"""Test Sol 3 v1 for n=3..14 and look for patterns in cycle length and good config count."""
+"""Test Sol 3 v1 for n=3..13 (n = 14 is in the loop and is skipped as too large) and look for patterns in cycle length and good config count."""
 
 import os
 import sys

@@ -44,7 +44,7 @@ one of b's two neighbors doesn't fire during the excursion.
 This is exactly: left(b) fires 0 in the excursion, OR right(b) fires 0.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def has_provider_via_one_sided_excursion(word, ms, n):

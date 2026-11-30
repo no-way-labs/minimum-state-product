@@ -1,0 +1,11 @@
+relaxed_cnf.py   kissat 4.0.4, python 3.15.0
+   control   2,2,2      product 8  root 2 vars 368 clauses 860 sha256[:16] a8c5b421705830f4  SATISFIABLE  0.0 s  model: valid without connectedness=True, with connectedness=True, cycle lengths [6]
+   control   2,2,2,2    product 16 root 3 vars 1360 clauses 3589 sha256[:16] c6c2cf03ca139785  SATISFIABLE  0.0 s  model: valid without connectedness=True, with connectedness=False, cycle lengths [8, 8]
+   control   2,2,2,3    product 24 root 3 vars 3004 clauses 8109 sha256[:16] 534bbdcea317e7c4  SATISFIABLE  0.1 s  model: valid without connectedness=True, with connectedness=False, cycle lengths [10, 10]
+   below 96  2,2,2,2,2  product 32 root 4 vars 4752 clauses 13270 sha256[:16] 94fb57c47370ebae  UNSATISFIABLE  0.1 s
+   below 96  2,2,2,2,3  product 48 root 4 vars 9956 clauses 28070 sha256[:16] 861f132d9dd288ef  UNSATISFIABLE  0.4 s
+   below 96  2,2,2,2,4  product 64 root 4 vars 15072 clauses 43542 sha256[:16] f0914192a0a0dca7  UNSATISFIABLE  3.6 s
+   below 96  2,2,2,3,3  product 72 root 4 vars 19900 clauses 56518 sha256[:16] 2b9487e75c902a10  UNSATISFIABLE  9.5 s
+   below 96  2,2,3,2,3  product 72 root 4 vars 19884 clauses 56490 sha256[:16] 230404a8521b7643  UNSATISFIABLE  2.0 s
+   below 96  2,2,2,2,5  product 80 root 4 vars 24772 clauses 71698 sha256[:16] ab964d7c0bbf42c5  UNSATISFIABLE  301.9 s
+   control   2,2,2,3,4  product 96 root 4 vars 29712 clauses 85974 sha256[:16] a3b88544fa2ec244  SATISFIABLE  3.0 s  model: valid without connectedness=True, with connectedness=True, cycle lengths [19]

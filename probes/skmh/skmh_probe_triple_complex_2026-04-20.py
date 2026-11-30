@@ -38,12 +38,12 @@ import numpy as np
 sys.setrecursionlimit(100000)
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_CLAUDE = os.path.normpath(
-    os.path.join(_HERE, "..", "..", "..", "claude"))
+_PROBES = os.path.normpath(
+    os.path.join(_HERE, ".."))
 spec = importlib.util.spec_from_file_location(
     "probe_a",
     os.path.join(
-        _CLAUDE,
+        _PROBES,
         "probe_sk_hamming1_empty_discriminator_2026-04-17.py"))
 probe_a = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(probe_a)

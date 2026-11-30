@@ -41,9 +41,9 @@ from itertools import product as iproduct
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLAUDE_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", "claude"))
+PROBES_DIR = os.path.abspath(os.path.join(HERE, "..", ".."))
 DOCS_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", "docs"))
-sys.path.insert(0, CLAUDE_DIR); sys.path.insert(0, DOCS_DIR)
+sys.path.insert(0, PROBES_DIR); sys.path.insert(0, DOCS_DIR)
 from verifier import verify_system  # type: ignore
 import verify_witnesses as vw  # type: ignore
 

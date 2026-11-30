@@ -1,0 +1,13 @@
+  n    product  valid  cycle   good  fixes     time
+  5        108   True     13     23      2     0.0s
+  6        324   True     16     32      3     0.0s
+  7        972   True     19     43      4     0.0s
+  8       2916   True     22     56      5     0.0s
+  9       8748   True     25     71      6     0.1s
+ 10      26244   True     28     88      7     0.3s
+ 11      78732   True     31    107      8     1.1s
+ 12     236196   True     34    128      9     3.9s
+ 13     708588   True     37    151     10    14.5s
+ 14    2125764   True     40    176     11    53.6s
+RESULT: PASS
+exit status: 0

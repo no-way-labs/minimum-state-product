@@ -15,7 +15,7 @@
     * `claimedLowerBound_false : ¬ ClaimedLowerBound`
 
   GENERATED FILE.  Data source: `witnesses/witness_n9_p7776.json`.
-  Generator: `probes/satlab/gen_lean_counterexample.py` (tag 9, small kernel, big kernel, prefix 5).
+  Generator: `satlab/gen_lean_counterexample.py` (tag 9, small kernel, big kernel, prefix 5).
   Do not edit by hand; change the generator and run it again.
 
   Shape of the proof.
@@ -54,6 +54,17 @@ namespace N9
 local macro "small_check" : tactic => `(tactic| decide +kernel)
 -- The pass over all configurations.
 local macro "big_check" : tactic => `(tactic| decide +kernel)
+
+-- `decide (x ∈ l)` takes a proof of `LawfulBEq`.  The proof that Lean 4.36
+-- finds for `Nat` (`Std.LawfulBEqOrd.lawfulBEq` with `Nat.instLawfulEqOrd`)
+-- depends on `Classical.choice`.  The two instances below are proved from
+-- `DecidableEq` and take precedence, so that the checks of this file depend
+-- on `propext` and `Quot.sound` only.
+local instance (priority := high) lawfulBEqNat : LawfulBEq Nat where
+  eq_of_beq := of_decide_eq_true
+  rfl := of_decide_eq_self_eq_true _
+local instance (priority := high) lawfulBEqListNat : LawfulBEq (List Nat) :=
+  List.instLawfulBEq
 
 /-! ## Data (generated from the witness file) -/
 
@@ -972,7 +983,7 @@ theorem M9_le_7776 :
     ∃ ms : List Nat, ms.length = 9 ∧ HasValidSystem ms ∧ listProd ms = 7776 :=
   ⟨ms9, ms9_length, hasValidSystem_ms9, ms9_prod⟩
 
-/-- The lower bound stated in v1.0 of the paper fails at `n = 9`:
+/-- The lower bound claimed in paper2 fails at `n = 9`:
     `listProd ms9 = 7776 < 8748 = 4 * 3 ^ (9 - 2)`. -/
 theorem claimedLowerBound_false : ¬ ClaimedLowerBound := by
   intro h

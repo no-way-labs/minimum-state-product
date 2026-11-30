@@ -5,7 +5,7 @@ Strategy: use the CLB/CUP-2 construction which gives known valid systems,
 extract good cycles, and verify the cyclic phase decomposition.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from itertools import product as iprod
 
 # ============================================================================

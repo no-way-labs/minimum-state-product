@@ -6,7 +6,7 @@ Option C: Find the cycle, check if fc handles it
 Option E: Find a DIFFERENT rank on the 617-edge graph (not DAG-rank, but a lex combo)
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from collections import defaultdict, deque
 

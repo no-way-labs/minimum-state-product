@@ -133,7 +133,7 @@ Or maybe I need a completely different proof strategy.
 Let me look more carefully at the CE walks.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def check_binary_provider(word, ms, n):

@@ -12,11 +12,12 @@
 
   `IsValidSelfStabilizingSystem gc ms det` says that the rule `det` on the
   alphabet sizes `ms` is self-stabilizing with good cycle `gc`.
-  `ClaimedLowerBound` is the lower bound on `listProd ms` stated for `n ≥ 9`
-  in v1.0 of the paper; `N9Counterexample.lean` and `N10Counterexample.lean`
-  refute it.
+  `ClaimedLowerBound` is the lower bound on `listProd ms` claimed in paper2
+  for `n ≥ 9`; `N9Counterexample.lean` and `N10Counterexample.lean` refute it.
 
-  This file has no imports.
+  The definitions have the same meaning as the ones in `paper7_dev_010`
+  (`Paper7Verifier.GOrb`, `Protocol`, `LowerBound`, `UniversalProtocol`,
+  `BasinGapPigeonhole`).  This file has no imports.
 -/
 
 namespace TokenRing
@@ -231,7 +232,10 @@ theorem mem_enumerateConfigs (ms c : List Nat) (hlen : c.length = ms.length)
     cases c with
     | nil =>
       have h : 0 = rest.length + 1 := hlen
-      omega
+      -- Not `omega`: it would prove the goal `[] ∈ enumerateConfigs _` by
+      -- contradiction through a `Decidable` instance, and on Lean 4.36 the
+      -- `LawfulBEq Nat` proof in that instance depends on `Classical.choice`.
+      exact absurd h.symm (Nat.succ_ne_zero _)
     | cons head tail =>
       have h0 : head < mi := hb 0 (Nat.succ_pos _)
       have htl : tail.length = rest.length := by

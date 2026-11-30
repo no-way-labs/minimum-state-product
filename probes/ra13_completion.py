@@ -20,7 +20,7 @@ from math import prod
 import sys
 
 # Import verifier if available
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 def check_ec(good, word, n):
     L = len(word)

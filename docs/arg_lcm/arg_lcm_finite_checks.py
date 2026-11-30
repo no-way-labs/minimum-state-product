@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Strengthening #10 — finite-computation verification of the two
-observations that rule out ARG's 1985 LCM bound as the mechanism for
-the n = 9 phase transition.
+observations of the paper on ARG's 1985 LCM statement (sec:lower-arg).
+Version 1.0 presented them as ruling out that statement as the mechanism of
+an "n = 9 phase transition"; v1.1 withdrew the claim of such a transition, and
+the observations describe the hypotheses and the functional only.
 
 Shipped as an executable reference implementation for the paper's
 §5.3 (sec:lower-arg). The paper's prose statement is verified here

@@ -588,7 +588,7 @@ def smart_reversal_analysis():
 
 if __name__ == "__main__":
     import sys
-    sys.path.insert(0, './claude')
+    sys.path.insert(0, './probes')
 
     # Quick sanity check
     print("=== Provider existence verification ===")

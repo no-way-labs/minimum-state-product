@@ -1,0 +1,43 @@
+=== Verifying Dijkstra's Solution 3 ===
+  n=3: VALID
+    Cycle length: 12
+    mutual_exclusion: 24 good configs
+    convergence: 3 bad configs, no cycles
+    fairness: cycle length 12, all 3 processors visited
+  n=4: VALID
+    Cycle length: 18
+    mutual_exclusion: 36 good configs
+    convergence: 45 bad configs, no cycles
+    fairness: cycle length 18, all 4 processors visited
+  n=5: VALID
+    Cycle length: 24
+    mutual_exclusion: 48 good configs
+    convergence: 195 bad configs, no cycles
+    fairness: cycle length 24, all 5 processors visited
+  n=6: VALID
+    Cycle length: 30
+    mutual_exclusion: 60 good configs
+    convergence: 669 bad configs, no cycles
+    fairness: cycle length 30, all 6 processors visited
+  n=7: VALID
+    Cycle length: 36
+    mutual_exclusion: 72 good configs
+    convergence: 2115 bad configs, no cycles
+    fairness: cycle length 36, all 7 processors visited
+
+=== Verifying Dijkstra's Solution 1 ===
+  n=3, K=4: VALID
+    Cycle length: 12
+  n=4, K=5: VALID
+    Cycle length: 20
+  n=5, K=6: VALID
+    Cycle length: 30
+  n=6, K=7: VALID
+    Cycle length: 42
+
+=== Gray code verification for n=3,4 ===
+  n=3, Gray code: VALID
+    Product = 8, cycle length = 8
+  n=4, Gray code: INVALID
+    Properties: {'liveness': (True, ''), 'mutual_exclusion_closure': (False, 'no closed set of single-privilege configs')}
+exit status: 0

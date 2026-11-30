@@ -95,7 +95,7 @@ The fc=2 binary automatically provides the passthrough and the provider.
 Let me check computationally.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def check_binary_fc2_always_exists():

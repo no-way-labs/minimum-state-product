@@ -1,0 +1,257 @@
+{
+ "disagreements": [],
+ "rows": [
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    2,
+    2
+   ],
+   "product": 8
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    2,
+    3
+   ],
+   "product": 12
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    2,
+    4
+   ],
+   "product": 16
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    3,
+    3
+   ],
+   "product": 18
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    2,
+    5
+   ],
+   "product": 20
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    2,
+    6
+   ],
+   "product": 24
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    3,
+    4
+   ],
+   "product": 24
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    3,
+    3,
+    3
+   ],
+   "product": 27
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "UNSAT",
+    "M2 free/tc": "UNSAT",
+    "M2 min/tc": "UNSAT",
+    "M2 min/unary": "UNSAT",
+    "M2 zero/tc": "UNSAT",
+    "M2 zero/unary": "UNSAT",
+    "M3": "UNSAT",
+    "M3 base": "UNSAT"
+   },
+   "m": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "product": 16
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    2,
+    2,
+    3
+   ],
+   "product": 24
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    2,
+    2,
+    4
+   ],
+   "product": 32
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    2,
+    3,
+    3
+   ],
+   "product": 36
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    3,
+    2,
+    3
+   ],
+   "product": 36
+  }
+ ]
+}

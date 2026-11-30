@@ -1,0 +1,176 @@
+==================== 1. records
+records 97 | by class {'at_clb': 6, 'at_smallN': 4, 'sub': 78, 'sub_n9table7': 9}
+by (class, n) [(('at_clb', 5), 1), (('at_clb', 6), 1), (('at_clb', 7), 1), (('at_clb', 8), 1), (('at_clb', 9), 1), (('at_clb', 10), 1), (('at_smallN', 5), 1), (('at_smallN', 6), 1), (('at_smallN', 7), 1), (('at_smallN', 8), 1), (('sub', 5), 8), (('sub', 6), 7), (('sub', 7), 4), (('sub', 8), 59), (('sub_n9table7', 9), 9)]
+candidate records 87 | valid-system records 10
+every candidate record has product < B_n: True
+stored LP verdicts: feasible 83 infeasible 14 | by class [(('at_clb', False), 6), (('at_smallN', False), 4), (('sub', True), 78), (('sub_n9table7', False), 4), (('sub_n9table7', True), 5)]
+stored Axis C verdicts: fires 87 silent 10 | by class [(('at_clb', False), 6), (('at_smallN', False), 4), (('sub', True), 78), (('sub_n9table7', True), 9)]
+source field of the records: {'wave4_rebuild': 25, 'phase1+axis_c_full': 71, 'phase1+axis_c_full+na_patch': 1}
+
+==================== 2. lifted-defect graph from the printed definition, all 97 records
+  one vertex per step at Hamming distance 1                      97 of 97
+  candidate_cycle_ok                                             97 of 97
+  nV == stored nV_lift                                           97 of 97
+  nE == stored nE_lift                                           97 of 97
+  edge types == stored edge_type_hist                            97 of 97
+  directed cycle == stored lp_feasible                           97 of 97
+  covering property                                              97 of 97
+  directed cycle == directed cycle of forced moves in the tube   97 of 97
+  edges in the 97 graphs: {'edges': 25850, 'fired by mov_k': 17954, 'target step k+1': 17462, 'c_right': 4898, 'transport': 17338, 'c_left': 1697, 'c_self': 1917}
+  vertices in the 97 graphs: 23618 | by position of mov_k: {'mov_k = q': 1115, 'mov_k = q+1': 1199, 'mov_k = q+1, edge fired by mov_k': 196, 'mov_k = q, edge fired by mov_k': 32, 'mov_k = q-1': 3226, 'mov_k = q-1, edge fired by mov_k': 388, 'mov_k not adjacent to q': 18078, 'mov_k not adjacent to q, edge fired by mov_k': 17338}
+  directed cycle by class: [(('at_clb', False), 6), (('at_smallN', False), 4), (('sub', True), 78), (('sub_n9table7', False), 4), (('sub_n9table7', True), 5)]
+  feasible 83 infeasible 14
+  directed cycle without c_self edges, by (class, with all edges, without c_self): [(('at_clb', False, False), 6), (('at_smallN', False, False), 4), (('sub', True, True), 78), (('sub_n9table7', False, False), 4), (('sub_n9table7', True, True), 5)]
+  directed cycle with transport edges only: 0 of 97
+  corpus.json: 29 records; identical to the records of corpus_canonical.json with the same id: True
+  edges over the 29 records of corpus.json: 4795 | over the 19 candidate records among them: 1789
+  c_self share of the edges, 19 core records: max 0.1488 ([2, 3, 3, 2, 3, 2])
+  c_self share of the edges, 87 candidate records: max 0.1658
+  valid-system records, edges with the full table / with detOf(gc) only, and verdicts:
+     id  1 at_clb    n= 5 (2, 3, 3, 3, 2)  full table: nE 70 cycle False | detOf only: nE 56 cycle False
+     id  2 at_smallN n= 5 (2, 2, 2, 3, 4)  full table: nE 142 cycle False | detOf only: nE 93 cycle False
+     id 11 at_clb    n= 6 (2, 3, 3, 3, 3, 2)  full table: nE 113 cycle False | detOf only: nE 97 cycle False
+     id 12 at_smallN n= 6 (2, 2, 2, 4, 3, 3)  full table: nE 282 cycle False | detOf only: nE 241 cycle False
+     id 20 at_clb    n= 7 (2, 3, 3, 3, 3, 3, 2)  full table: nE 168 cycle False | detOf only: nE 150 cycle False
+     id 21 at_smallN n= 7 (3, 2, 2, 2, 3, 4, 3)  full table: nE 529 cycle False | detOf only: nE 447 cycle False
+     id 26 at_clb    n= 8 (2, 3, 3, 3, 3, 3, 3, 2)  full table: nE 235 cycle False | detOf only: nE 215 cycle False
+     id 27 at_smallN n= 8 (2, 2, 3, 4, 3, 3, 2, 3)  full table: nE 748 cycle False | detOf only: nE 632 cycle False
+     id 87 at_clb    n= 9 (2, 3, 3, 3, 3, 3, 3, 3, 2)  full table: nE 314 cycle False | detOf only: nE 292 cycle False
+     id 97 at_clb    n=10 (2, 3, 3, 3, 3, 3, 3, 3, 3, 2)  full table: nE 405 cycle False | detOf only: nE 381 cycle False
+
+==================== 3. Axis C (sink kernel of the forced-NG digraph), all 97 records
+  all stored Axis C numbers reproduced                           97 of 97
+  fires == stored axc_sk_nonempty                                97 of 97
+  fires by class: [(('at_clb', False), 6), (('at_smallN', False), 4), (('sub', True), 78), (('sub_n9table7', True), 9)]
+  directed cycle of the lifted graph and sink kernel empty: 0
+  Axis C fires and lifted graph acyclic: [(93, (2, 3, 2, 3, 2, 3, 3, 3, 4), 47), (94, (2, 3, 2, 3, 3, 3, 2, 3, 4), 47), (95, (2, 3, 2, 3, 3, 3, 2, 4, 3), 47), (96, (2, 3, 2, 3, 3, 3, 3, 2, 4), 44)]
+  valid-system records, sink kernel with detOf(gc) only (entries kept of rule entries; misses; size):
+     id  1 at_clb    n= 5 (2, 3, 3, 3, 2)  detOf entries 39 of 87 (removed 48) | misses 282 | forced edges 71 | SK size 0
+     id  2 at_smallN n= 5 (2, 2, 2, 3, 4)  detOf entries 51 of 84 (removed 33) | misses 168 | forced edges 82 | SK size 0
+     id 11 at_clb    n= 6 (2, 3, 3, 3, 3, 2)  detOf entries 48 of 114 (removed 66) | misses 1062 | forced edges 272 | SK size 0
+     id 12 at_smallN n= 6 (2, 2, 2, 4, 3, 3)  detOf entries 82 of 114 (removed 32) | misses 480 | forced edges 394 | SK size 0
+     id 20 at_clb    n= 7 (2, 3, 3, 3, 3, 3, 2)  detOf entries 57 of 141 (removed 84) | misses 3834 | forced edges 953 | SK size 0
+     id 21 at_smallN n= 7 (3, 2, 2, 2, 3, 4, 3)  detOf entries 99 of 146 (removed 47) | misses 1812 | forced edges 1354 | SK size 0
+     id 26 at_clb    n= 8 (2, 3, 3, 3, 3, 3, 3, 2)  detOf entries 66 of 168 (removed 102) | misses 13446 | forced edges 3218 | SK size 0
+     id 27 at_smallN n= 8 (2, 2, 3, 4, 3, 3, 2, 3)  detOf entries 108 of 168 (removed 60) | misses 6876 | forced edges 4682 | SK size 0
+     id 87 at_clb    n= 9 (2, 3, 3, 3, 3, 3, 3, 3, 2)  detOf entries 75 of 195 (removed 120) | misses 46170 | forced edges 10667 | SK size 0
+     id 97 at_clb    n=10 (2, 3, 3, 3, 3, 3, 3, 3, 3, 2)  detOf entries 84 of 222 (removed 138) | misses 156006 | forced edges 34964 | SK size 0
+  n = 9 candidate records:
+     id 88 (2, 2, 2, 3, 2, 3, 6, 3, 3) L 53 LP feasible | binaries 4 adjacent pairs 2 min gap 1 between [[], [], [3], [3, 6, 3, 3]]
+          |NG| 7723 |SK| 2015 ratio 0.2609 nontrivial SCCs 1 largest SCC 486 | detOf entries 119 of 224 rule entries = 53.1% | L/(n*product) = 0.0757%
+     id 89 (2, 2, 3, 2, 3, 6, 3, 2, 3) L 53 LP feasible | binaries 4 adjacent pairs 1 min gap 1 between [[], [3], [3, 6, 3], [3]]
+          |NG| 7723 |SK| 2015 ratio 0.2609 nontrivial SCCs 1 largest SCC 486 | detOf entries 119 of 210 rule entries = 56.7% | L/(n*product) = 0.0757%
+     id 90 (2, 2, 3, 2, 6, 2, 3, 3, 3) L 39 LP feasible | binaries 4 adjacent pairs 1 min gap 1 between [[], [3], [6], [3, 3, 3]]
+          |NG| 7737 |SK| 1748 ratio 0.2259 nontrivial SCCs 2 largest SCC 565 | detOf entries 107 of 195 rule entries = 54.9% | L/(n*product) = 0.0557%
+     id 91 (2, 2, 3, 3, 2, 3, 4, 3, 3) L 51 LP feasible | binaries 3 adjacent pairs 1 min gap 1 between [[], [3, 3], [3, 4, 3, 3]]
+          |NG| 7725 |SK| 2440 ratio 0.3159 nontrivial SCCs 37 largest SCC 602 | detOf entries 120 of 192 rule entries = 62.5% | L/(n*product) = 0.0729%
+     id 92 (2, 3, 2, 3, 2, 3, 2, 3, 6) L 53 LP feasible | binaries 4 adjacent pairs 0 min gap 2 between [[3], [3], [3], [3, 6]]
+          |NG| 7723 |SK| 5438 ratio 0.7041 nontrivial SCCs 71 largest SCC 1955 | detOf entries 133 of 198 rule entries = 67.2% | L/(n*product) = 0.0757%
+     id 93 (2, 3, 2, 3, 2, 3, 3, 3, 4) L 47 LP infeasible | binaries 3 adjacent pairs 0 min gap 2 between [[3], [3], [3, 3, 3, 4]]
+          |NG| 7729 |SK| 3856 ratio 0.4989 nontrivial SCCs 38 largest SCC 1185 | detOf entries 130 of 189 rule entries = 68.8% | L/(n*product) = 0.0672%
+     id 94 (2, 3, 2, 3, 3, 3, 2, 3, 4) L 47 LP infeasible | binaries 3 adjacent pairs 0 min gap 2 between [[3], [3, 3, 3], [3, 4]]
+          |NG| 7729 |SK| 2682 ratio 0.3470 nontrivial SCCs 12 largest SCC 1020 | detOf entries 127 of 183 rule entries = 69.4% | L/(n*product) = 0.0672%
+     id 95 (2, 3, 2, 3, 3, 3, 2, 4, 3) L 47 LP infeasible | binaries 3 adjacent pairs 0 min gap 2 between [[3], [3, 3, 3], [4, 3]]
+          |NG| 7729 |SK| 2862 ratio 0.3703 nontrivial SCCs 16 largest SCC 1050 | detOf entries 129 of 183 rule entries = 70.5% | L/(n*product) = 0.0672%
+     id 96 (2, 3, 2, 3, 3, 3, 3, 2, 4) L 44 LP infeasible | binaries 3 adjacent pairs 0 min gap 2 between [[3], [3, 3, 3, 3], [4]]
+          |NG| 7732 |SK| 2037 ratio 0.2635 nontrivial SCCs 12 largest SCC 930 | detOf entries 123 of 184 rule entries = 66.8% | L/(n*product) = 0.0629%
+
+==================== 4. how many distinct cycles
+  candidate records: 87
+  distinct configuration sequences: 54 | up to the starting point of the sequence: 54
+  groups of records that carry one and the same sequence: [[28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46], [47, 48, 49, 50, 51, 52, 53], [54, 55, 56, 57, 58], [60, 61, 62], [3, 4], [64, 65], [83, 84]]
+  candidate records whose cycle leaves a state of some site unused: 58
+  candidate records whose cycle uses two states at every site: 23 [3, 4, 13, 22, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]
+     n = 5: 8 records, 7 distinct sequences
+     n = 6: 7 records, 7 distinct sequences
+     n = 7: 4 records, 4 distinct sequences
+     n = 8: 59 records, 27 distinct sequences
+     n = 9: 9 records, 9 distinct sequences
+  LP-feasible candidate records: 83, distinct sequences 50 | LP-infeasible candidate records: 4, distinct sequences 4
+  19 core records (n <= 7): distinct sequences 18
+  records with one sequence have one lifted graph size and one LP verdict: True
+  records with one sequence have one sink-kernel size: True | sizes in the groups of more than one record: [(3, 4, 20), (28, 46, 240), (47, 53, 331), (54, 58, 920), (60, 62, 766), (64, 65, 362), (83, 84, 435)]
+  valid-system records whose cycle leaves a state unused: []
+  records sharing (n, state vector): []
+  records whose state vectors are rotations of one another: [[(4, (2, 2, 2, 2, 4)), (6, (2, 2, 2, 4, 2))], [(5, (2, 2, 2, 3, 2)), (7, (2, 2, 3, 2, 2))]]
+  multisets that occur twice among the 19 core records: {(5, (2, 2, 2, 2, 4)): [4, 6], (5, (2, 2, 2, 2, 3)): [5, 7], (5, (2, 2, 2, 3, 3)): [8, 10], (6, (2, 2, 2, 3, 3, 3)): [16, 17], (7, (2, 2, 2, 2, 3, 3, 4)): [24, 25]}
+  distinct multisets among the 19 core records: 14
+
+==================== 5. selection of the candidate records
+  n = 5: 26 ordered state vectors with product < 96 (5 multisets); stride 2; the 8 picked: [(2, 2, 2, 2, 2), (2, 2, 2, 2, 4), (2, 2, 2, 3, 2), (2, 2, 2, 4, 2), (2, 2, 3, 2, 2), (2, 2, 3, 3, 2), (2, 2, 5, 2, 2), (2, 3, 2, 2, 3)]
+         picked vectors with a corpus record: 8; without: []
+         corpus records at this n are exactly the picked vectors with a record: True
+  n = 6: 147 ordered state vectors with product < 288 (12 multisets); stride 16; the 8 picked: [(2, 2, 2, 2, 2, 2), (2, 2, 2, 2, 6, 2), (2, 2, 2, 5, 2, 2), (2, 2, 3, 3, 3, 2), (2, 2, 8, 2, 2, 2), (2, 3, 3, 2, 3, 2), (2, 5, 2, 3, 2, 2), (3, 2, 2, 4, 2, 2)]
+         picked vectors with a corpus record: 7; without: [(2, 2, 8, 2, 2, 2)]
+         corpus records at this n are exactly the picked vectors with a record: True
+  n = 7: 820 ordered state vectors with product < 864 (27 multisets); stride 91; the 8 picked: [(2, 2, 2, 2, 2, 2, 2), (2, 2, 2, 2, 10, 2, 2), (2, 2, 2, 8, 3, 2, 2), (2, 2, 4, 2, 5, 2, 2), (2, 3, 2, 2, 5, 2, 3), (2, 4, 2, 3, 2, 2, 3), (3, 2, 2, 2, 2, 3, 4), (3, 2, 8, 2, 2, 2, 2)]
+         picked vectors with a corpus record: 4; without: [(2, 2, 2, 2, 10, 2, 2), (2, 2, 2, 8, 3, 2, 2), (2, 2, 4, 2, 5, 2, 2), (3, 2, 8, 2, 2, 2, 2)]
+         corpus records at this n are exactly the picked vectors with a record: True
+  n = 8: multisets with product < 2592: 59; corpus candidate records at n = 8: 59; one per multiset: True
+  n = 9: candidate records by multiset: {(2, 2, 2, 2, 3, 3, 3, 3, 6): 4, (2, 2, 2, 3, 3, 3, 3, 3, 4): 5} | products at n = 9: {8748: 1, 7776: 9}
+     orderings of (2, 2, 2, 3, 3, 3, 3, 3, 4) up to rotation and reflection: 28
+     orderings of (2, 2, 2, 2, 3, 3, 3, 3, 6) up to rotation and reflection: 38
+     orderings of (2, 2, 2, 2, 2, 3, 3, 3, 9) up to rotation and reflection: 28
+  n = 10 records: [(97, 'at_clb')]
+  stored parameters of the run at n = 8 and n = 9 (docs/axisc/axis_c_forced_ng_full_results.json): {'n8_budget': 8.0, 'n8_max_orderings': 30, 'n9_budget': 15.0, 'n9_max_orderings': 150}
+  records of that file: 72; with the state vector and cycle length of a corpus record: 71; other: [(8, (2, 2, 2, 2, 3, 3, 2, 5), 22)]
+  meta.patch_note of corpus_canonical.json: One n=8 ms=[2, 2, 2, 2, 2, 3, 3, 5] L=46 record had no Axis-C verdict because the phase1 LP-sweep and the axis_c_full sweep chose different cyclic orderings of the same multiset; patched on 2026-04-23.
+
+==================== 6. hashes
+  meta.overall_hash_16 = f4b017b1f57687cc
+  first 16 hex digits of sha256 of the compact JSON list of {id, hash, axc} (sorted keys): f4b017b1f57687cc | equal: True
+  sha256 of the file corpus_canonical.json: c242f7272c89ca0ff309030aa300659b058448d022ac89946a01d65093186333
+  sha256 of the file corpus.json          : 41028fd8ba34839337b78793f241a21afe0d291ee812d8c23cf6576968828c89
+  per-record field "hash" = first 8 hex digits of sha256 of the compact JSON object with keys n, ms, L, product, class,
+  lp_feasible, axc_sk_nonempty, nE_lift, axc_n_edges (sorted keys): reproduced on 96 of 97; not on [(66, '238b34c7', '0e1251c8')]
+     record 66: the recipe without the two Axis C fields gives 238b34c7 (stored 238b34c7)
+  hashes of tab:corpus-full recomputed from phaseW4_results.json (null support histogram on infeasible rows):
+     [(3, '409d60b2'), (4, 'cb2704f8'), (5, '20d5eaef'), (6, '648c3c2c'), (7, '490e6659'), (8, '14e72cb2'), (9, '1f1356f2'), (10, '52ef153f'), (13, '12494377'), (14, '106266e2'), (15, '214b19b5'), (16, '7c5cdd57'), (17, 'bf466e5b'), (18, 'deae2c28'), (19, '526cc40d'), (22, '58165611'), (23, '6ef77873'), (24, '4c8a499b'), (25, '072a5a36'), (2, '6651df35'), (12, '163da56f'), (21, 'a8a25d37'), (27, '6e4bf101'), (1, '1e3c1971'), (11, 'ce483a81'), (20, 'd2b44411'), (26, '6fa61731'), (87, '63477fa4'), (97, 'eed54a4a')]
+  rows for which the fields of corpus.json alone give the same value: 6 of 29
+
+==================== 7. stored LP statistics (floating-point optima of the original runs)
+  phaseW4_results.json: records 29 | p05_edges_total 4795 | p05_other_total 0
+  19 core records, support of the stored optimum, pooled edge counts: {'c_right': 213, 'transport': 422, 'c_left': 2, 'c_self': 5} of 642
+     pooled % (transport, c_right, c_left, c_self): ['65.73', '33.18', '0.31', '0.78']
+     mean of the per-record %: ['60.33', '37.58', '0.75', '1.34']
+     records with c_self in the support: [([2, 2, 3, 3, 2], {'c_self': 1, 'c_right': 7, 'transport': 8}), ([2, 2, 5, 2, 2], {'c_self': 1, 'c_right': 6, 'transport': 11}), ([2, 2, 3, 3, 3, 2], {'c_right': 6, 'transport': 15, 'c_self': 1}), ([2, 3, 3, 2, 3, 2], {'transport': 13, 'c_right': 7, 'c_self': 2})]
+     records with c_left in the support: [([2, 2, 3, 2, 2], {'c_right': 7, 'transport': 6, 'c_left': 1}), ([2, 3, 2, 2, 3], {'c_right': 6, 'transport': 7, 'c_left': 1})]
+  phaseW6_t2_structure.json (LP with the c_self edges deleted), 19 records, pooled flow by type: {'c_right': 213.0, 'transport': 427.0, 'c_left': 2.0} of 642.0 ['c_left 0.31%', 'c_right 33.18%', 'transport 66.51%']
+  phaseW6_t2_results.json: rows 19 | feasible without c_self: 19
+  phaseW3_results.json perturbation: runs 33 | variants {'v2a': 11, 'v2b': 11, 'v2c': 11} | records per variant {'v2a': 11, 'v2b': 11, 'v2c': 11}
+     verdicts that differ from the unperturbed run: 0
+     records: [('at', (2, 3, 3, 3, 2)), ('at', (2, 3, 3, 3, 3, 2)), ('at', (2, 3, 3, 3, 3, 3, 2)), ('at', (2, 3, 3, 3, 3, 3, 3, 2)), ('at', (2, 3, 3, 3, 3, 3, 3, 3, 2)), ('at', (2, 3, 3, 3, 3, 3, 3, 3, 3, 2)), ('sub', (2, 2, 2, 2, 2)), ('sub', (2, 2, 2, 2, 4)), ('sub', (2, 2, 2, 3, 2)), ('sub', (2, 2, 2, 4, 2)), ('sub', (2, 2, 3, 2, 2))]
+     reverse_cycle entries: 3 [(2, 2, 2, 2, 2, 2), (2, 2, 2, 2, 6, 2), (2, 2, 2, 5, 2, 2)]
+  phaseW5_results.json sharpness:
+     n = 5: candidate records [((5, 2, 2, 2, 2), 80, 13, 'feasible'), ((2, 5, 2, 2, 2), 80, 18, 'feasible'), ((2, 2, 5, 2, 2), 80, 18, 'feasible')] | valid-system record ((2, 3, 3, 3, 2), 108, 'infeasible')
+     n = 6: candidate records [((4, 4, 2, 2, 2, 2), 256, 22, 'feasible'), ((4, 2, 4, 2, 2, 2), 256, 18, 'feasible')] | valid-system record ((2, 3, 3, 3, 3, 2), 324, 'infeasible')
+     n = 7: candidate records [] | valid-system record ((2, 3, 3, 3, 3, 3, 2), 972, 'infeasible')
+  phaseW5_results.json random_multiset:
+     n = 5: attempted 5, with a cycle 5, feasible 5: [((2, 3, 3, 2, 2), 72, 16), ((2, 2, 5, 2, 2), 80, 18), ((2, 2, 3, 2, 3), 72, 14), ((5, 2, 2, 2, 2), 80, 13), ((3, 2, 2, 2, 2), 48, 11)]
+     n = 6: attempted 5, with a cycle 5, feasible 5: [((2, 2, 2, 4, 3, 2), 192, 23), ((2, 2, 5, 3, 2, 2), 240, 22), ((2, 2, 2, 2, 2, 8), 256, 12), ((3, 2, 2, 4, 2, 2), 192, 17), ((4, 2, 2, 2, 3, 2), 192, 18)]
+     n = 7: attempted 5, with a cycle 2, feasible 2: [((4, 2, 2, 5, 2, 2, 2), 640, 17), ((3, 2, 2, 5, 2, 2, 3), 720, 17)]
+
+==================== 8. shipped certificates docs/topo_revival/farkas_certificates.json
+  records 14 | by class {'at_smallN': 4, 'at_clb': 6, 'sub_n9_counter': 4}
+     w5       corpus id  2 n= 5 (2, 2, 2, 3, 4) L=18 |V| 100 |E| 142 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     w6       corpus id 12 n= 6 (2, 2, 2, 4, 3, 3) L=35 |V| 216 |E| 282 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     w7       corpus id 21 n= 7 (3, 2, 2, 2, 3, 4, 3) L=52 |V| 428 |E| 529 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     w8       corpus id 27 n= 8 (2, 2, 3, 4, 3, 3, 2, 3) L=55 |V| 566 |E| 748 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     clb_n5   corpus id  1 n= 5 (2, 3, 3, 3, 2) L=13 |V| 78 |E| 70 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     clb_n6   corpus id 11 n= 6 (2, 3, 3, 3, 3, 2) L=16 |V| 128 |E| 113 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     clb_n7   corpus id 20 n= 7 (2, 3, 3, 3, 3, 3, 2) L=19 |V| 190 |E| 168 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     clb_n8   corpus id 26 n= 8 (2, 3, 3, 3, 3, 3, 3, 2) L=22 |V| 264 |E| 235 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     clb_n9   corpus id 87 n= 9 (2, 3, 3, 3, 3, 3, 3, 3, 2) L=25 |V| 350 |E| 314 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     clb_n10  corpus id 97 n=10 (2, 3, 3, 3, 3, 3, 3, 3, 3, 2) L=28 |V| 448 |E| 405 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     n9ce_1   corpus id 94 n= 9 (2, 3, 2, 3, 3, 3, 2, 3, 4) L=47 |V| 618 |E| 697 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     n9ce_2   corpus id 95 n= 9 (2, 3, 2, 3, 3, 3, 2, 4, 3) L=47 |V| 610 |E| 668 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     n9ce_3   corpus id 93 n= 9 (2, 3, 2, 3, 2, 3, 3, 3, 4) L=47 |V| 618 |E| 665 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+     n9ce_4   corpus id 96 n= 9 (2, 3, 2, 3, 3, 3, 3, 2, 4) L=44 |V| 582 |E| 606 | vertex list equal: True | edge list equal: True | order increases on every edge: True
+  certificates that match the recomputed graph and are valid: 14 of 14
+  LP-infeasible corpus records: [1, 2, 11, 12, 20, 21, 26, 27, 87, 93, 94, 95, 96, 97] | records of the bundle: [1, 2, 11, 12, 20, 21, 26, 27, 87, 93, 94, 95, 96, 97]
+
+==================== 9. the edge rule printed in v1.0 and v1.1 (target at step k+1, fired by mov_k only)
+  reading 1 (move given by the dictionary at the context present): records whose graph has a directed cycle: 0 of 97 (stored LP-feasible verdicts: 83)
+  reading 2 (in addition the mover may write its cycle value): records whose graph has a directed cycle: 0 of 97 (stored LP-feasible verdicts: 83)
+
+wrote check_corpus.json and lp_certificates.json (83 feasible, 14 infeasible)

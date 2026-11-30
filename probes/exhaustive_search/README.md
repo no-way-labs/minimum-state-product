@@ -1,4 +1,4 @@
-# Appendix C exhaustive-search driver
+# Appendix B exhaustive-search driver
 
 Correction 2026-11-29 (v1.1): v1.0 of this file and of `REJECTION_STREAM.md`
 described rejection streams and counts for n = 5, ..., 9 as shipped or
@@ -7,7 +7,7 @@ are not a lower-bound certificate for any n ≥ 5. See `../../CORRECTION.md`.
 Both files now describe what this directory and `artifacts/rejections/`
 contain.
 
-This is the driver bundle of Appendix C of the paper (`paper/main.tex`,
+This is the driver bundle of Appendix B of the paper (`paper/main.tex`,
 `app:exhaust-repro`). For each n from 3 to 9 it enumerates every multiset of
 n integers ≥ 2 with product below a target, and every ordering of each
 multiset modulo the dihedral group `D_n` (rotation + reflection). It can then
@@ -15,8 +15,9 @@ search each ordering for a valid system.
 
 The targets are the values that v1.0 took for M_n: 8, 24, 96, 288, 864, 2592
 and 8748 (`mn_connected` in `multiset_enum.py`, printed as `M_n` by the
-scripts). Of these, 8, 24 and 96 are M_3, M_4 and M_5. The values 288, 864
-and 2592 are upper bounds on M_6, M_7 and M_8. The value 8748 is not M_9: a
+scripts). Of these, 8, 24, 96 and 288 are M_3, M_4, M_5 and M_6 (M_6 = 288 since v1.2, by
+a computation that does not use this driver). The values 864 and 2592 are
+upper bounds on M_7 and M_8. The value 8748 is not M_9: a
 valid system with product 7776 exists.
 
 ## Scripts

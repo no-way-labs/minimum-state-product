@@ -32,7 +32,7 @@ T_low = {
 # Instead, let me use the verifier.py approach.
 
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 # Actually, let me just directly implement the CUP-2 rules.
 # From cup2_final_verify.py or similar

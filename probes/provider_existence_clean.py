@@ -12,7 +12,7 @@ The provider at (t, a, s) has:
 Key question: what STRUCTURAL feature of the walk guarantees this?
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from collections import Counter
 
 

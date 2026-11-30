@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify old table (TMidVal(2,1,1)=2) has working 6-tuple DAG."""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import T_bot, T_low, T_high, T_top
 from collections import defaultdict, deque
 

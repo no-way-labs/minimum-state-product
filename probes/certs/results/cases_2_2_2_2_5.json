@@ -1,0 +1,4549 @@
+[
+ {
+  "cnf_sha256": "766063087ea8508f840bd394c152810dd319aeafb7862b6c1f4f61deeaf10ecd",
+  "encoding": "enc1",
+  "lean": {
+   "cadical_cases_cpu_s": 523.13,
+   "case_lrat_bytes_total": 2643038912,
+   "cases": [
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.72,
+     "cnf_sha256": "ac20dca84e2d10e19e22ef1c2c8d3c872ff24d08bb4e8c77ecf44c344cf65f5d",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 33183088,
+     "units": [
+      118,
+      123,
+      128
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.06,
+     "cnf_sha256": "29d52d31dd11f1853a2e7aff8951bf443909317f52610546c2956f25c2f26e63",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.05,
+     "lrat_bytes": 10267688,
+     "lrat_sha256": "86ee3bdfd52c72c5c236d74ba104561bd373d826134807e2ae87516d9638f3cb",
+     "units": [
+      118,
+      123,
+      128,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.5,
+     "cnf_sha256": "dd8961afbc438e03e188cc3fba320a48fc152f06c5b53ba61a708cf581188a4a",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.22,
+     "lrat_bytes": 13586345,
+     "lrat_sha256": "40a7203dcb4e2c142ddace9d445f1669486e26dfab0d926cdb7108360a4eac17",
+     "units": [
+      118,
+      123,
+      128,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.51,
+     "cnf_sha256": "890c6fd868915f19ab5e54f8fee51bfc68a54141c770522aa65c980297d2764a",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.71,
+     "lrat_bytes": 21560767,
+     "lrat_sha256": "5adbe96cf3d166af08f9309adf44128c9d75887219515e92f507619c53119a38",
+     "units": [
+      118,
+      123,
+      128,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.79,
+     "cnf_sha256": "2bf397daf5d6a49ddc4578c98857de2050be57fc7b8befa3f2515d8e33abfe36",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.29,
+     "lrat_bytes": 13034397,
+     "lrat_sha256": "8f03923435ea4bd716a55cca9b05e8160a7404839e44cebe1c97a730c3fff79e",
+     "units": [
+      118,
+      123,
+      128,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.43,
+     "cnf_sha256": "4b21a832191d6ce92b3401643c11f63c939bf0b74f6630c5c626fdc20fb2002e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.22,
+     "lrat_bytes": 12405983,
+     "lrat_sha256": "acf7cc369951bd39f7ecc6d601f25058a6a48f71efe1d5d0e38850ea7e89e814",
+     "units": [
+      118,
+      123,
+      128,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.28,
+     "cnf_sha256": "c469eb00f3d6c45d7e97502210f2daa2e2395ce00f5b7ac49f87e22c96a358b5",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 42344667,
+     "units": [
+      118,
+      123,
+      129
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.86,
+     "cnf_sha256": "254f6bfeb40f964ea706a62b05f0baaab7d9a834850ecce1e42c98637d0ee537",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.53,
+     "lrat_bytes": 15685727,
+     "lrat_sha256": "a43da2a3116b03366e7a1c1a3e0cbff7ecd21813d96088c591b9a9dd08f43907",
+     "units": [
+      118,
+      123,
+      129,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.32,
+     "cnf_sha256": "10694fb00bcd82b489204553e2eb06544ba5ea4cb4e4978e93ed41111f7efda2",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.68,
+     "lrat_bytes": 18970512,
+     "lrat_sha256": "a4f784f30ad9466d37c3316603881d569160989591baa9e3572f098609b3e354",
+     "units": [
+      118,
+      123,
+      129,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.04,
+     "cnf_sha256": "b0bd3300c06f029aeccd8a900efc9b83dc1a9deb6f0c91ac23615f0bdd45b362",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.71,
+     "lrat_bytes": 24146784,
+     "lrat_sha256": "3ac0756a0f1bd4c22fec6393090ee0bbd8ea414f5edf9f21646e7a5277cd8dd1",
+     "units": [
+      118,
+      123,
+      129,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.75,
+     "cnf_sha256": "7fdad72654d42000d20073a8a5adfa42322ff03d27e205b2d18c02448fdc22ba",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.39,
+     "lrat_bytes": 14808012,
+     "lrat_sha256": "b8e65c57d61acde8c0d83164956aee9edf1c9ce24c027a8bad469aa91184703c",
+     "units": [
+      118,
+      123,
+      129,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.29,
+     "cnf_sha256": "86c31d781a8e7cb5633238230e613646996c4038d21e708faa56d1595560c9f4",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.44,
+     "lrat_bytes": 19264613,
+     "lrat_sha256": "913b96a5f7068c84d98e38d361cfe7233a4008ae8e784941ed3e17a440fc39ea",
+     "units": [
+      118,
+      123,
+      129,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.77,
+     "cnf_sha256": "ac0dcdb73be991ecfd0a57fdfc039f038abb38882e7dd5a60692c77eab493a08",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 44186001,
+     "units": [
+      118,
+      123,
+      130
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.24,
+     "cnf_sha256": "fbe6d7b994c88a7fac9b43fd598313853a576749efc7a21a27141c8e401fb2ef",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.45,
+     "lrat_bytes": 16939120,
+     "lrat_sha256": "605357b8c41bc6c38feab7069c4ecb4c8e659cfb8c2bdb16e8c4251afb5e1f7f",
+     "units": [
+      118,
+      123,
+      130,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.62,
+     "cnf_sha256": "6feacdb30ba053f83ff61ea3887cf071af23050097dcf23aea9309d6eb20ae3b",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.65,
+     "lrat_bytes": 19546460,
+     "lrat_sha256": "b4b88a106543e056981bbd6802285befc1f8b9081c4df284d3ff6aaa9375e307",
+     "units": [
+      118,
+      123,
+      130,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.89,
+     "cnf_sha256": "f17a6b8b990153d7d9aca0305588f01a4d48ae456b559e9967d82f0f3f20d441",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.11,
+     "lrat_bytes": 28540487,
+     "lrat_sha256": "3cca3ec6e90a4fe67386e620f3559dad1a3138083afe34bd08e657ac87b52fcc",
+     "units": [
+      118,
+      123,
+      130,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.58,
+     "cnf_sha256": "3ae6cbb1b548143d6a223811798cefac143d4da5c8c86071c098e216b5999300",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.58,
+     "lrat_bytes": 16774944,
+     "lrat_sha256": "3349214f3bbe32e8695707dcb022702173caf51fb1c6b7acf6b0a265f649c116",
+     "units": [
+      118,
+      123,
+      130,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.01,
+     "cnf_sha256": "9cb3f1cacb5bef422e211964b87db057d8aec318c52412da84bdb3c4392b26a8",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.46,
+     "lrat_bytes": 16202452,
+     "lrat_sha256": "b2df7094c49b7921daf2250f9b34838924d8f1de26d147d136a382f9370deceb",
+     "units": [
+      118,
+      123,
+      130,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.22,
+     "cnf_sha256": "ccb066b3b160c8f96182b4d83d385375612ebbc658316eca6e9189c4b032aa50",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 41007540,
+     "units": [
+      118,
+      123,
+      131
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.9,
+     "cnf_sha256": "0b185feb377dd459179ca46f169a812d0a5585f4aa86d5ae0114bf501e20df0e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.95,
+     "lrat_bytes": 19151986,
+     "lrat_sha256": "866fe1b6b139b898fbb51a3ac2a25924b327b1d32445901ded86403f462b2009",
+     "units": [
+      118,
+      123,
+      131,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.97,
+     "cnf_sha256": "f0e753288f9ef7b72f72ce1a706cdf372051cd6f1624726c73b8a94483c41f3c",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.95,
+     "lrat_bytes": 18019698,
+     "lrat_sha256": "066560f29a49e7a30642e613ed7823d972780e0174e1d50afd32ae5f4f4eaca9",
+     "units": [
+      118,
+      123,
+      131,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.03,
+     "cnf_sha256": "fda02c6f51aef8317e54c5c450ecdc51204b2572fa9dea42e1aa8b3a77e5a13c",
+     "lean": "NOT RUN (proof too large, split depth exhausted)",
+     "lrat_bytes": 33074142,
+     "units": [
+      118,
+      123,
+      131,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.45,
+     "cnf_sha256": "639d92f354278bcd3a0323045690fa686ed4eba42c7199aff4040a2140a8de78",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.7,
+     "lrat_bytes": 19671649,
+     "lrat_sha256": "87844f89c945f42394d264b3d78e496a92303bd088df40c81d236aea33669b87",
+     "units": [
+      118,
+      123,
+      131,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.02,
+     "cnf_sha256": "194c7b7898a7c71834382def40762ca93eb16f98b9e26a1011e1081bc2a1a221",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.48,
+     "lrat_bytes": 15481169,
+     "lrat_sha256": "e91b96c6a2d211866a53210c40b35bca0fa7c3f210ad0c924604403bce18d435",
+     "units": [
+      118,
+      123,
+      131,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.57,
+     "cnf_sha256": "7d731d983acd3b547724a2c7a11984cf41f411e49d2c9cc79e688564e256367d",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 47569451,
+     "units": [
+      118,
+      123,
+      132
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.21,
+     "cnf_sha256": "4dad35a7aacd8201f1026d19d30e0af22af5a5d400ccef631557cd519d5a63c9",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.44,
+     "lrat_bytes": 17006702,
+     "lrat_sha256": "369be878a75e0dd6742e3fea40358b761ed8f9f511fb2e0266b663ea6bca994b",
+     "units": [
+      118,
+      123,
+      132,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.19,
+     "cnf_sha256": "168b1c9b4a248457538c69cae6ba3e70db5b0fa501ff8b12852530b1bb9397ff",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.51,
+     "lrat_bytes": 17514620,
+     "lrat_sha256": "898091d21616d78aca9557a557dee45e4cf36652e74dfa4812e5c2552ef6bca9",
+     "units": [
+      118,
+      123,
+      132,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.1,
+     "cnf_sha256": "43f4a73cee4ae7a23c57e9dd410aa404944a06a834355b2701bfb8eacc6741c6",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.74,
+     "lrat_bytes": 23520382,
+     "lrat_sha256": "f8d6e16ce6d8bf4b806250b12e92cbf9362da8b0dde501de31ed65aca702d58f",
+     "units": [
+      118,
+      123,
+      132,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.97,
+     "cnf_sha256": "1bb3104119920e8d8643cf08b695e1f2f535c011d147489ede7ec76d9e261144",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.37,
+     "lrat_bytes": 15164680,
+     "lrat_sha256": "93032205e682a71c3c07e1a93b2440a3086efc6f011583ca92444c1f48d450f2",
+     "units": [
+      118,
+      123,
+      132,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.27,
+     "cnf_sha256": "27517dcab9ebb2fee70a6c01ceed94bdc08df6f71fb1c70804786caf239b53d3",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.48,
+     "lrat_bytes": 17736743,
+     "lrat_sha256": "45862faee6de4dba33ff8b3fab55bd87828b5b40f5d602b7146afbfb6f6568c3",
+     "units": [
+      118,
+      123,
+      132,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.92,
+     "cnf_sha256": "3a203e07a9cd7b6653aab7d26e275e4941f7b41d8cff4a127a603f73ededce61",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.64,
+     "lrat_bytes": 22375299,
+     "lrat_sha256": "17ac3db9b11fcfd103707d7a6b8cb3e57f8464a987c745054957bd73d1bc6dca",
+     "units": [
+      118,
+      124,
+      128
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.19,
+     "cnf_sha256": "9a99036834050141f2e92c3d2d4880f1ca1a89ee274245d8586d055e3deac4ea",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 49391430,
+     "units": [
+      118,
+      124,
+      129
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.92,
+     "cnf_sha256": "8c3995fda32713bae5e1e721342c2cd20c0297b14d8b56d95f2b8ef2e117fad6",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.65,
+     "lrat_bytes": 23793842,
+     "lrat_sha256": "caa05e2abd959144d9036a6ab617a2e335f00537cc3a0485db0bbb25f42c2e56",
+     "units": [
+      118,
+      124,
+      129,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.4,
+     "cnf_sha256": "a0a2c5cf9ca4acd3d7f82cf3194450e41f0d84a462cd4bba51432d35c667587b",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.28,
+     "lrat_bytes": 12196785,
+     "lrat_sha256": "fb82aa50f00477470d2226968abc0a3ef70f3b1cf3fb8d622122b955ce6dc9d6",
+     "units": [
+      118,
+      124,
+      129,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.93,
+     "cnf_sha256": "0b0a2c457dc7f9c830cfc42c5f05b78e4f21e613ff05326922a81dfd0f460ebb",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.89,
+     "lrat_bytes": 24653032,
+     "lrat_sha256": "43d7d2aee2937b5f16a00dbc1972865d6fa05833088ea7570afb81cd6df72f7e",
+     "units": [
+      118,
+      124,
+      129,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.19,
+     "cnf_sha256": "f0abc22d245c1839f8196a84f3febc0cef095f481fde902e0881669a2c352379",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.52,
+     "lrat_bytes": 17070089,
+     "lrat_sha256": "cb4036bec1beb157907875d453ef411adda1d796472a0f3d750fc56fcd30dd0f",
+     "units": [
+      118,
+      124,
+      129,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.0,
+     "cnf_sha256": "4cb422e786b467bcdbda24d0f5c63819acc9f4898a3fc8befb9e3b7041bde77c",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.69,
+     "lrat_bytes": 22955924,
+     "lrat_sha256": "0b6ad30fffd77f7cb39f825cdb977278aa5569b27d530275382aaaea307fed3d",
+     "units": [
+      118,
+      124,
+      129,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.58,
+     "cnf_sha256": "788dc325124e4b6a46359cbb68ae9b8bb8bb9375055f87cf119646862d563703",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 31854790,
+     "units": [
+      118,
+      124,
+      130
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.59,
+     "cnf_sha256": "db3f74c24d1a8584355daa959adc55204c2c798c579be01d037af2e40ebec9c3",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.4,
+     "lrat_bytes": 11878436,
+     "lrat_sha256": "ed1b50be4651ff312a52f1c4c63e22611fb1d6174eda95524059f0bd3e135cf7",
+     "units": [
+      118,
+      124,
+      130,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.13,
+     "cnf_sha256": "6783346773c49cfe2bbcd8468f42b8beba4f219443f7801f6ea539b1712d8ba5",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.2,
+     "lrat_bytes": 8662126,
+     "lrat_sha256": "7f761f6931a6fe6061457eb0db871da794a4dd8c2932774e72da6d751674f3da",
+     "units": [
+      118,
+      124,
+      130,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.95,
+     "cnf_sha256": "c9be5eb0ecd2b7265d39eb85623956caddbf54668b93bddbfdb65cfadaa864e0",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.35,
+     "lrat_bytes": 15077990,
+     "lrat_sha256": "a7678ec22c55dd469f39c5240b7c6382ed4b0b5a0d26d828d0cf438a015a4367",
+     "units": [
+      118,
+      124,
+      130,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.19,
+     "cnf_sha256": "5a8aa7bb4d6914816dd3c405797c31f8c35fbbd6913419226a5dd18f97bf5848",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.2,
+     "lrat_bytes": 9615776,
+     "lrat_sha256": "569138a9aa210aecfac83d8a38418bc5d7092b2f474f6a1383e9b7462c422af1",
+     "units": [
+      118,
+      124,
+      130,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.99,
+     "cnf_sha256": "2bb74a1a04f75d9a2b41c87e576d530fca361f34d3184f389aa6ce6f5adcb74b",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.63,
+     "lrat_bytes": 11462937,
+     "lrat_sha256": "00c1293373c403b78c36378dfa9614d78a2bafecf80b20c1510917438bea4d1f",
+     "units": [
+      118,
+      124,
+      130,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.87,
+     "cnf_sha256": "78009e2f168c5140a7cfa288ec5a4a578d9a117c50a6035ba7b638ad2dd66ba8",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.15,
+     "lrat_bytes": 26808313,
+     "lrat_sha256": "1b23317387d18f7b3bf390ddb25a7e48b41a67f70bc05e743d213db2e216a183",
+     "units": [
+      118,
+      124,
+      131
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.38,
+     "cnf_sha256": "b2cf4d82730d79133a155feae876bca0b15ec1a4a8d711a115301ba77b225711",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.24,
+     "lrat_bytes": 29687824,
+     "lrat_sha256": "303adfd15fec3c241179c44758544364c27b65e2dc152054d0bdd04a6b5445ca",
+     "units": [
+      118,
+      124,
+      132
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.89,
+     "cnf_sha256": "5b44743a66b7d90b539654c2b41c5afbbfc312b2e4b8ca9099b34b713476878d",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.94,
+     "lrat_bytes": 26089581,
+     "lrat_sha256": "b90e18bd6614f4f7bea610af7146bd7f77bdc9e63ed44461523367668c83db18",
+     "units": [
+      118,
+      125,
+      128
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.75,
+     "cnf_sha256": "1a5429f70129c16892013feeebc3aad8b69171ccdbc895fbf0553e55dd53a471",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 40173264,
+     "units": [
+      118,
+      125,
+      129
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.19,
+     "cnf_sha256": "5453c45cf7377d75867522205ae62ca27bc47a493ff1c309b1196c136698ec5c",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.74,
+     "lrat_bytes": 14755118,
+     "lrat_sha256": "a05c227db2ca5bc6c8d233d6aea3035c7b85395b4ffb82811b8c434d3ea748f1",
+     "units": [
+      118,
+      125,
+      129,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.08,
+     "cnf_sha256": "03d38bb2b0844e35ac6bdc5fb6d31740c40dd56e12eda74b91c88e5cff56dc69",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 0.91,
+     "lrat_bytes": 553568,
+     "lrat_sha256": "633f8283bddbc5e97a99728cd647748efb3fc6bac1b367a9c1056c3eb4280c78",
+     "units": [
+      118,
+      125,
+      129,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.93,
+     "cnf_sha256": "2e5670b3c17ba8b5e60de7fb12406427a3fa136bc40e2787dc57cd7dfd1a9799",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.51,
+     "lrat_bytes": 14446935,
+     "lrat_sha256": "d4a53ff15a98a4a9c5e498de67a99e2feaf251a97e69d4897dad68d8878930ed",
+     "units": [
+      118,
+      125,
+      129,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.2,
+     "cnf_sha256": "d560dbbfec8e1d29047a6a4f082e1a0c7a05dde3d0f23a12fe79698f09a2b027",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.27,
+     "lrat_bytes": 8669892,
+     "lrat_sha256": "c4b0ab9d607ef27d142c7dc7ffd7971efa4dd3a43c5771dd781a65d7a55f4a75",
+     "units": [
+      118,
+      125,
+      129,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.34,
+     "cnf_sha256": "1284d339f448387f12a74cc9cec4b350b77695a511133d7ccff91587f779564b",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.53,
+     "lrat_bytes": 9967610,
+     "lrat_sha256": "9492056b11e74c5e84d2a6ff6cd18d936872e55b631be8a3205d625bc3d9da8d",
+     "units": [
+      118,
+      125,
+      129,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.36,
+     "cnf_sha256": "ee52f42d2594a03ca16216ceb0e6bc9274eff00e84d135be2eb49c5f5ffaadcd",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 30879399,
+     "units": [
+      118,
+      125,
+      130
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.54,
+     "cnf_sha256": "3036fc7bb636afd82f0d40e623f0685c0fb4723ea06addfa57d77bf90b63315d",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.73,
+     "lrat_bytes": 17357312,
+     "lrat_sha256": "07e35239a2682d8f252a638dc9831cfbc15e225c24fe8d055b98c04f1664b293",
+     "units": [
+      118,
+      125,
+      130,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.06,
+     "cnf_sha256": "bac1f85e55ccb009f7713a752f8c8c2e489799e44759b7d0fd433c03d9e89e9f",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 0.94,
+     "lrat_bytes": 326459,
+     "lrat_sha256": "8445d1af3f3d3edc9271768eb56b945f601d351ecc73e24cc729bccd97bb8ca7",
+     "units": [
+      118,
+      125,
+      130,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.32,
+     "cnf_sha256": "a0f3187b18defc270786e0e18694ecfbbd4242a109ae3c080511a6e0a8b6b44e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.64,
+     "lrat_bytes": 17147070,
+     "lrat_sha256": "3ccdbd72a08c6ae8406d5bdf8d6e7609c49963f6f6508e58f857c31a04f95d55",
+     "units": [
+      118,
+      125,
+      130,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.17,
+     "cnf_sha256": "f6cd22d7988606ce21eacf4abbc7172a727470c58c2512bd604212282117c702",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.32,
+     "lrat_bytes": 8926381,
+     "lrat_sha256": "b9d260b27dd6b3ea3c5e8b9f04b3b77c0545da9e6970b017a1e6b036faa1e9c3",
+     "units": [
+      118,
+      125,
+      130,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.6,
+     "cnf_sha256": "d314a9eea8ed3fe94cf7dcc621590621d46cd589b67cac3784e2eaa3c8720d23",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.35,
+     "lrat_bytes": 11650739,
+     "lrat_sha256": "765461713fa7e66e69160172d780412799336dd8dd8521da91bca84a3e3fd989",
+     "units": [
+      118,
+      125,
+      130,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.78,
+     "cnf_sha256": "499cac0a1d05ef13f2b9b38d4a5762a57462057e3debdb668493d0f97a61d5ab",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 44189847,
+     "units": [
+      118,
+      125,
+      131
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.2,
+     "cnf_sha256": "66cbf802ce49f4626cff1e7fd35c5414aedc15306c713a876c5e6d889a055b81",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.74,
+     "lrat_bytes": 15107373,
+     "lrat_sha256": "ba2416f8f2f6dbd35a0888c409ce71f4060d413ad854d5a64610cf316a4bfc32",
+     "units": [
+      118,
+      125,
+      131,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.05,
+     "cnf_sha256": "d6abcbcc514de2d332ea6aff09a7841c6a2e46396feb2a3713c80f4922f4f25e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 0.98,
+     "lrat_bytes": 261693,
+     "lrat_sha256": "e1a3351406da75629d266fe38902e9918177be3cf098c06c1718e1e69a140a8f",
+     "units": [
+      118,
+      125,
+      131,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.83,
+     "cnf_sha256": "73600bde97dd28f2d345b43f34b3f50d029877eabb4a91189af32365650f18d9",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.52,
+     "lrat_bytes": 12248566,
+     "lrat_sha256": "f34a3c66b0df36d011262b7e68d150a201a3d39b4b347544326bc0a1a56e8301",
+     "units": [
+      118,
+      125,
+      131,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.36,
+     "cnf_sha256": "6b6fd70633d44a6377945abfd6161dc7dd4310081fd8d948aec30a49d00d161f",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.38,
+     "lrat_bytes": 10529254,
+     "lrat_sha256": "a116ca2fb0ac3ea730c0ed58c9f1677e7e39b6366e3c41d9c7c30e5adbe5020c",
+     "units": [
+      118,
+      125,
+      131,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.3,
+     "cnf_sha256": "10198eafa2d38cf4d65191b536221346db3f99c051aa30a1fe20c6bf555ef5fd",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.34,
+     "lrat_bytes": 9526807,
+     "lrat_sha256": "e3379d99fbd192ec923270a22e2274e544956b468253bdb430d4bcff7c9eab9c",
+     "units": [
+      118,
+      125,
+      131,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.35,
+     "cnf_sha256": "bf9b61e9f1d7898eefbc649205d5a203a53d6d89dc6a3b217cc6b1995e09b177",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 43462643,
+     "units": [
+      118,
+      125,
+      132
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.81,
+     "cnf_sha256": "5588da6373d5b042bd9743c57bcb543d72ec95f181f8c81fbb6e88cae1ed6d8c",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.7,
+     "lrat_bytes": 20391749,
+     "lrat_sha256": "da7974787a8cd2948dd6096cce9780d360f8da1ffbe56abc5e02efcf1b6ce6b9",
+     "units": [
+      118,
+      125,
+      132,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.04,
+     "cnf_sha256": "9bf578be53d26b79e33319f882edbaf95bc156fbbd45f78f250ab3d5b30dec6c",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 0.88,
+     "lrat_bytes": 209133,
+     "lrat_sha256": "64a9baf6f16175be550928727df1ba72cc493d2b25cf6d90df71353bbb0dcbf4",
+     "units": [
+      118,
+      125,
+      132,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.45,
+     "cnf_sha256": "68f02d51a7e5d6b03fc525bd799183e8d393076cf8d60a0bd45a8a874176ad5f",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.31,
+     "lrat_bytes": 11127707,
+     "lrat_sha256": "47d3c8e05143cb6b27a29c49f0ccbdd113a7a71f358a6f9d318b69835ad40547",
+     "units": [
+      118,
+      125,
+      132,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.48,
+     "cnf_sha256": "ba74beaaea0810b819bb25771d89c4bb4c60ee4ec7aaf748d5f3c551b268ffc0",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.33,
+     "lrat_bytes": 10793123,
+     "lrat_sha256": "9a7b0e50cb7220875e0b25e9e3414fa91d86c10be5df9b19d39e9d1bbedc80f3",
+     "units": [
+      118,
+      125,
+      132,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.13,
+     "cnf_sha256": "85011b645206e5c1a229ea6d47b6bdc1f1e06a03469c560d79667c5f33f380d6",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.26,
+     "lrat_bytes": 8459555,
+     "lrat_sha256": "8aba9465799e0b699f3e644d43168d5b67b3db3dbca59f5bc4d7adac007d8d03",
+     "units": [
+      118,
+      125,
+      132,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.15,
+     "cnf_sha256": "59802e6469b496810b22901e6eb6c6a97ad18e2f239644483a6802244bd3ad5e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.86,
+     "lrat_bytes": 22502256,
+     "lrat_sha256": "6288b03190fa78a25a508329c9d861cd06519c90492cc391fb079ae2725920ae",
+     "units": [
+      118,
+      126,
+      128
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.56,
+     "cnf_sha256": "d814f8f3fa0f71c67ff0ea804fd06f4f22337b5340770ed03481e2fca7e2f389",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 37966686,
+     "units": [
+      118,
+      126,
+      129
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.81,
+     "cnf_sha256": "5e0e9e066f549f66db28660dee51f660d1c7572c36641a1ca15291f8dae16bf5",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.5,
+     "lrat_bytes": 12961174,
+     "lrat_sha256": "a00ba60fe092c39bb2ae0b4d6a42517b84ad06c0640432052109e5b7d538d2eb",
+     "units": [
+      118,
+      126,
+      129,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.19,
+     "cnf_sha256": "cf92b07403833812a8fa63e2a0eb2bf3ed98dd404268a8845ae97c57eb0651cc",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.26,
+     "lrat_bytes": 9265522,
+     "lrat_sha256": "7e4051e087909182a60d08ffcfa3ae77078adae3be33df0a2b2d8f1355013bf4",
+     "units": [
+      118,
+      126,
+      129,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.24,
+     "cnf_sha256": "b66432d6cec67adaf8f9ba6840ff8fd8e719acf6a80d3aabdaae006a2a5793aa",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.64,
+     "lrat_bytes": 17095039,
+     "lrat_sha256": "25d9b04330ce0e958d7c3abf0e77484e38d24f672bdb82230dc0f3b080f30318",
+     "units": [
+      118,
+      126,
+      129,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.31,
+     "cnf_sha256": "5bbbabfa7ed95de2e7fd030fc7886a6fcb5194e0c98fbb60ac38840b97112ff8",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.28,
+     "lrat_bytes": 9964007,
+     "lrat_sha256": "33bc07cbbd84319e1e4db3253e7a3a6b85158d70087abfe322fa358020590547",
+     "units": [
+      118,
+      126,
+      129,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.53,
+     "cnf_sha256": "46b2e24ba03d576ccb843aa92a2bc3570b1ff3ca6010b9aa06a1933a88a817fa",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.35,
+     "lrat_bytes": 11122136,
+     "lrat_sha256": "d03c0338dfb91c265b4dd6bd570b6e2958d6970698d0b9ba0b79bd16e1e3d307",
+     "units": [
+      118,
+      126,
+      129,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.67,
+     "cnf_sha256": "ef2d86caef290c4703a0c474ae68f7350d89dffc3e0b62d4be151467d072c8d9",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 46339057,
+     "units": [
+      118,
+      126,
+      130
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.71,
+     "cnf_sha256": "a5d8886ff6ffb98e427e93abb10d368cb50eb4cd3d733318c0f2f7fb57f793fa",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.6,
+     "lrat_bytes": 19064474,
+     "lrat_sha256": "adeee830db40c361a0da5eda3bd646142e6d45629c08e70153301185d0ad301c",
+     "units": [
+      118,
+      126,
+      130,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.46,
+     "cnf_sha256": "489a95f06bc8c9197134046dea08af82c765b4f2185b96e88e270172a6d4f936",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.31,
+     "lrat_bytes": 10763821,
+     "lrat_sha256": "866f25d00ff7b67f4ec3ad1dfaaf77cee806402bc444012d61459858cfd6aa21",
+     "units": [
+      118,
+      126,
+      130,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.89,
+     "cnf_sha256": "18f1dad2fde092ce29de6e7cc63f10220fb17ff530cc8e89e51642829e1c5290",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.85,
+     "lrat_bytes": 21913647,
+     "lrat_sha256": "13807527c1a4b70fae96c2afc9870ebf1c16c0e2931755dadd52c2e4afbb01c3",
+     "units": [
+      118,
+      126,
+      130,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.21,
+     "cnf_sha256": "e23f0da9d7826496ca6c879c653b5d508757afe3b2279cd1ca4a8773936ffb81",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.29,
+     "lrat_bytes": 9201473,
+     "lrat_sha256": "06093b61a69b2eaa6d90ff77952c67cc88c866d476de0886504ac392a131891b",
+     "units": [
+      118,
+      126,
+      130,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.74,
+     "cnf_sha256": "21a43a5a2acbb0416c66f08154f78cb8955f9a8c3e01996b3df5a99078e396cb",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.46,
+     "lrat_bytes": 13310393,
+     "lrat_sha256": "0b2d474e658c47b267554ba0de6bbdcdc4bc9c664ebdbb22aa49ef7529d4fd10",
+     "units": [
+      118,
+      126,
+      130,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.41,
+     "cnf_sha256": "b7c50e35e22f2b28c708a5e45d698ff64346b05d8bb19dbca742d51d75cf6b40",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 42240287,
+     "units": [
+      118,
+      126,
+      131
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.55,
+     "cnf_sha256": "e82a06f5f3c9d6c32fb630246a813ac13d172a70655e9cdd547d90464067de1d",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.69,
+     "lrat_bytes": 17023380,
+     "lrat_sha256": "53ad3e4e3333bc573bf109f74ca8670d09212522e5ca6a315419bd18b9977b56",
+     "units": [
+      118,
+      126,
+      131,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.38,
+     "cnf_sha256": "41656233215cbdab996041d1f5c2b019d3c397f3aad0ea34ad0ebcace793e8d6",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.32,
+     "lrat_bytes": 10099783,
+     "lrat_sha256": "39ba8d4d00692e4e698ffb16e2a8db156a3506bf814e323365816e0d5ea1fff8",
+     "units": [
+      118,
+      126,
+      131,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.3,
+     "cnf_sha256": "c5c96be4abf0566f79755e16acd87f93d740e87a77553d0196f0618823b37a2e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.66,
+     "lrat_bytes": 17419713,
+     "lrat_sha256": "785af040e636db4b701a62b420e864b6cf551651c4b9ba178b6e79da433f85b8",
+     "units": [
+      118,
+      126,
+      131,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.69,
+     "cnf_sha256": "80466007d23319b84a9ccc166e2728c2166f6f5449947763698adec6cd1e644c",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.41,
+     "lrat_bytes": 12088735,
+     "lrat_sha256": "04a3215b18ea879780f99519b6f0f859094d02ca771a67d7824e9d603933a335",
+     "units": [
+      118,
+      126,
+      131,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.02,
+     "cnf_sha256": "8c07864aece49bc271c1254fa42bf787ae2e1248db0deb1ad0729394051c705f",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.52,
+     "lrat_bytes": 14061472,
+     "lrat_sha256": "ff9b5886edd054017fdc61bb437c20dd960521ae16aae6d30aaa01bb2406250a",
+     "units": [
+      118,
+      126,
+      131,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.31,
+     "cnf_sha256": "162cf57346fc4a9b7d596b9293381b5005e0b5db70544518a44e4ece732bf19a",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 35950588,
+     "units": [
+      118,
+      126,
+      132
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.51,
+     "cnf_sha256": "4c2230b4c5c54a4f0b1c1e2d2b574cbd127e3699fdcb7ffa06130c9c45d5bc62",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.84,
+     "lrat_bytes": 17725481,
+     "lrat_sha256": "ad28f62490dd2e3efd9fba9934071af2ca9015f6f81f0efa2b011682914acf0c",
+     "units": [
+      118,
+      126,
+      132,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.53,
+     "cnf_sha256": "ccbe57b0ad0a88c8c730a86cef765c58f57964ab0aceb910502f764e8a8be942",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.37,
+     "lrat_bytes": 9921855,
+     "lrat_sha256": "c260fee9151672575c23fefe22a11b776f65b1a4026a37bb65366899ce7dc3b9",
+     "units": [
+      118,
+      126,
+      132,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.92,
+     "cnf_sha256": "7d595f8f9cece2c1f57f415e0fe79eb4572c6e8f0cc1e8d557582848d9b4cbd0",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.84,
+     "lrat_bytes": 21257742,
+     "lrat_sha256": "9f25435451585ffe8f64685766e566d17b88e2aabd11205790ae6aefcccb04ba",
+     "units": [
+      118,
+      126,
+      132,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.25,
+     "cnf_sha256": "7ca284113a993f285e95917ae856bd3bf55b1b3521c83ab8adc3cde7621c6f02",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.28,
+     "lrat_bytes": 8964346,
+     "lrat_sha256": "a86353503721e6f38f111600c3847930a764a5ffccc6c6e0446911de58f21a7f",
+     "units": [
+      118,
+      126,
+      132,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.82,
+     "cnf_sha256": "170b81894dc3cb3930862f1c30de4d748a2decfc84163b14dc6a501ecba47844",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.52,
+     "lrat_bytes": 13814850,
+     "lrat_sha256": "37408070a1a1cabb80be008ac2709572d23b1bab3401dea72f7a9682e46d020e",
+     "units": [
+      118,
+      126,
+      132,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.94,
+     "cnf_sha256": "20fce103dc732bf32d0a4c2349eee44fbd5ed4c88aef73fa369d0a0f468a4818",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 35039416,
+     "units": [
+      118,
+      127,
+      128
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.53,
+     "cnf_sha256": "1e17bf5c8d3a7d76a5450cdfa971d8fa6800c95a6d57d0fefc72e96d9af747da",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.43,
+     "lrat_bytes": 11450478,
+     "lrat_sha256": "aef77b404ab3e6f1daa6e66dfb2a61ba280439859dd95a04a2e6751f50dd8609",
+     "units": [
+      118,
+      127,
+      128,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.93,
+     "cnf_sha256": "19483ab6bdcb220464f0dec15417c0731e1b36f418ba2078917989da1e7fa374",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.18,
+     "lrat_bytes": 6620592,
+     "lrat_sha256": "8b9685c4f2bb9f7baef84c8a760c6ed133dad096bcd927508f5300e02284ece0",
+     "units": [
+      118,
+      127,
+      128,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.93,
+     "cnf_sha256": "af35e62755c2a9d37b24b9086f659c8734fb602db8900887b0d7980caad7cf5a",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.5,
+     "lrat_bytes": 14365342,
+     "lrat_sha256": "e98d00e1386a6f17ba144dac210364e7d625b36aa93404c392dc022fadeace4a",
+     "units": [
+      118,
+      127,
+      128,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.46,
+     "cnf_sha256": "9267a4687ddcc0b4045e038d9dbfd4b268132d87d4d98164367256d20b5fa3e5",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.33,
+     "lrat_bytes": 10132014,
+     "lrat_sha256": "2f6df737960990aa56ebeb641742536700eb5cef62248f1dab8e8eb65c55d13a",
+     "units": [
+      118,
+      127,
+      128,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.02,
+     "cnf_sha256": "653d53fdc45a4b98e44778082d61e5f314c18b4b1c1b0b65f1212d41e0cdd8b2",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.17,
+     "lrat_bytes": 7526086,
+     "lrat_sha256": "563be7105ebe6831ad0fdf25f92bdb5dbd159ee227b9b3cd17a20f6c073cb3db",
+     "units": [
+      118,
+      127,
+      128,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.48,
+     "cnf_sha256": "1e4d394e42f669cdf9011de6142c2e905ff5fb5a75bb5b217be560390ffa4921",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 31642087,
+     "units": [
+      118,
+      127,
+      129
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.48,
+     "cnf_sha256": "bc44975d673d50c238703c26cc3b098afdc98ec1a14e2b436307be08c766cea2",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.79,
+     "lrat_bytes": 16384576,
+     "lrat_sha256": "465b6abb9787d2ee25abb248fb0268778a623ffbe93a24b2b693fd2de38ffc2c",
+     "units": [
+      118,
+      127,
+      129,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.54,
+     "cnf_sha256": "deacea51f7dca14110c40097a728c882a956ad589463a52ccfc93341ef1f463a",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.52,
+     "lrat_bytes": 10152342,
+     "lrat_sha256": "8eec038e0a966b802b4a1f2e8d749e3ad007a5c48c40b79cb03d740ebe0bea15",
+     "units": [
+      118,
+      127,
+      129,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.32,
+     "cnf_sha256": "f4dde379c2f66f44f4a60d9bdef093bfc311b86577d1452a0e327ce062eb0dd5",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.74,
+     "lrat_bytes": 15190405,
+     "lrat_sha256": "786f527cb5e4459cf93e65b7d39992a2f0db8536bd735035496d41313b90a609",
+     "units": [
+      118,
+      127,
+      129,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.85,
+     "cnf_sha256": "dcd8d1083b84f9b7a47d1775c91df55053a5250262274d3bb2dc85e3e1e7652d",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.55,
+     "lrat_bytes": 12939719,
+     "lrat_sha256": "b3e320ebe46f6caa3e288454aaeb3a57ae79de9ab5ae64878254766fa6a3e655",
+     "units": [
+      118,
+      127,
+      129,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.17,
+     "cnf_sha256": "d810783cd9d22880481be2e2e8e17211942993e8a6f91d040bb9290ba0866fd6",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.35,
+     "lrat_bytes": 8745191,
+     "lrat_sha256": "69181a918990c42d851f20f32da4207f2a98a2c1b1a2b2ba7527d87246530a80",
+     "units": [
+      118,
+      127,
+      129,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 7.22,
+     "cnf_sha256": "b7c95deb559671816cb8491b247f8d7f6d6e9f6808832bbde1e55a9c69714880",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 49421900,
+     "units": [
+      118,
+      127,
+      130
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.87,
+     "cnf_sha256": "3cda1df56e48961ef9a479e7d4015838f4f0b0509d08f0f922e801610370ae10",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.74,
+     "lrat_bytes": 19892993,
+     "lrat_sha256": "31c65dbaa740f928ba003ea2ac1f9b8bab44b33024e813651fbec312dae67899",
+     "units": [
+      118,
+      127,
+      130,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.46,
+     "cnf_sha256": "c0b92e1d41ac2c2a649fe3a9ade4a713fdcf1082f2741cb971d3fcf9dad0e8fd",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.38,
+     "lrat_bytes": 11034829,
+     "lrat_sha256": "8ff86c0723b7bcaf181da9e3d3f8437dbff3e82fc021851570e788b086dfe4db",
+     "units": [
+      118,
+      127,
+      130,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.72,
+     "cnf_sha256": "cc16d67e043393a6fcbc913be3fc56c9c8fcce1169e6b43a3bdbe056d9882808",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.89,
+     "lrat_bytes": 25684824,
+     "lrat_sha256": "cea3fd16fe8db90eceb2cdf2864a1a0b0ec8eb98f33626b2594dd54efaa7e72c",
+     "units": [
+      118,
+      127,
+      130,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.61,
+     "cnf_sha256": "56341f2e5882b13938fbfe9a18196be8cacb1baa2c1f6ba97c25be3d853dbe2e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.53,
+     "lrat_bytes": 12332055,
+     "lrat_sha256": "70061140f56c585f35eca9044c4bddbe8c64afa8ee0b088bb4c2ef56cc101862",
+     "units": [
+      118,
+      127,
+      130,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.25,
+     "cnf_sha256": "961157e0f983faf8aa62cf9fe4360dbe55028ee2a25c12127b5ac6ca94c3a390",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.3,
+     "lrat_bytes": 9079188,
+     "lrat_sha256": "2ac11672e9ddedf4d4c321db7d2d5e8480f25143801235dfdfcc17659f516f02",
+     "units": [
+      118,
+      127,
+      130,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.92,
+     "cnf_sha256": "617430bfa90a0d99cd5df79e48b85753ed2e9c1be10d1cc2008f0f7e669de7d0",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 42528246,
+     "units": [
+      118,
+      127,
+      131
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.45,
+     "cnf_sha256": "e616a0e4261f8eb57546cf68f42f5011c173fce1626ba869265ccd17590197c9",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.81,
+     "lrat_bytes": 21744876,
+     "lrat_sha256": "f823a9cd982ac6428f0187e0ed3ae937b168ed7b99d66f1b5c46fa4e093984c2",
+     "units": [
+      118,
+      127,
+      131,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.48,
+     "cnf_sha256": "f04373f92014f5bf346b2562d9687be974f56b0589dcc5cc73b0e01866b7046e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.34,
+     "lrat_bytes": 10906204,
+     "lrat_sha256": "1d6b36159d73ca318ff762a6b8edaf3d3e0ddf350625c8961b1bb679eac0ea93",
+     "units": [
+      118,
+      127,
+      131,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.37,
+     "cnf_sha256": "a3d543d369e27f5a79e4d3446a33ed6f656ccc0d274040fd015493c12256b5d3",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.63,
+     "lrat_bytes": 17398758,
+     "lrat_sha256": "95015800814cf1a935d71c723d3d33ff149ec44000383356171e635fa2b3603d",
+     "units": [
+      118,
+      127,
+      131,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.16,
+     "cnf_sha256": "74903fe0b290d427112b2ceb230357d2edd32903b0d601a49e3d5692a3fcaeb9",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.62,
+     "lrat_bytes": 15411177,
+     "lrat_sha256": "75b48d0e3fb92198859cf5d429b6f8e110450fa014edfb00c2feddaff1dd98b8",
+     "units": [
+      118,
+      127,
+      131,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.51,
+     "cnf_sha256": "23723e57705e7bfa39a1263ee59903fcb0f94a07ba0c9bf89e0a51b83a90b3af",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.45,
+     "lrat_bytes": 11350129,
+     "lrat_sha256": "abbf23831a3642318a3492389d04732d0d0959a4482f024dd0fce8b1a9f9863d",
+     "units": [
+      118,
+      127,
+      131,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.55,
+     "cnf_sha256": "e82ef8f57fdd203f1a373a93c221086cd1460d56b21de514885df36178dc2776",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 37814193,
+     "units": [
+      118,
+      127,
+      132
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.89,
+     "cnf_sha256": "9cbee59c0d127e5a149352fd89808c466c7641acd7b701093dfd9bd4edde3880",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.81,
+     "lrat_bytes": 21359761,
+     "lrat_sha256": "94e1442c691d6e5f14c37ba02cd43a523bd9ea6e3e6a23f742b1dc5419a96774",
+     "units": [
+      118,
+      127,
+      132,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.38,
+     "cnf_sha256": "315b36669c10b66469915c9f009ef86aea6d323b92d716c0a9b0e49229709bb7",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.37,
+     "lrat_bytes": 10315377,
+     "lrat_sha256": "ee7d3976bd779ad4baf0647ce2f9fcaa0bf127dc916cf2aa6a1e9a0c10822543",
+     "units": [
+      118,
+      127,
+      132,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.14,
+     "cnf_sha256": "6062d4d80b8deb1b7ae775bb0d470cd221fe9bb1242304fb05723fcd9fe9df64",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.53,
+     "lrat_bytes": 15148661,
+     "lrat_sha256": "4cf0775bf657ffed6fea959fa6e878901a260a7dd1457a0db5a6a055af35631a",
+     "units": [
+      118,
+      127,
+      132,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.61,
+     "cnf_sha256": "a4efa0be897de8de16514d9857ebdca41fd4d8f3b0c332110de89eaa47a698fe",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.44,
+     "lrat_bytes": 11788157,
+     "lrat_sha256": "3d0d9e603dd04edff1eca10da1fbd62c4403607effa4b85c5c6685154c47cefc",
+     "units": [
+      118,
+      127,
+      132,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.51,
+     "cnf_sha256": "982b9d28e1dae290e4664cd98960f2ae951613fb0aa1e10b1fd741b6a67ed373",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.41,
+     "lrat_bytes": 11317578,
+     "lrat_sha256": "ece2bdaa9f511684f9522d1165293538ca1d7e09f77a4fbfc9cbbe942c5dae88",
+     "units": [
+      118,
+      127,
+      132,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.07,
+     "cnf_sha256": "e97880e170087ada2ab209f14b71562876d7b893c1c64ac666e845405390078e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 0.95,
+     "lrat_bytes": 615826,
+     "lrat_sha256": "b9ba9d6ace63e7b501fd615988077b1100d8ec6959141bade4689ac671c98d6d",
+     "units": [
+      119,
+      123,
+      128
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.38,
+     "cnf_sha256": "079e33e6cdce6113c562037359c25458fdb5d4ebbe533af5682075a7a659755f",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.68,
+     "lrat_bytes": 17838140,
+     "lrat_sha256": "53a8a1e36448180d136dd373bab96ade7e1e5d9ea0f6fd1e11dca18e0306a68b",
+     "units": [
+      119,
+      123,
+      129
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.11,
+     "cnf_sha256": "083e03b712cda6abee5c491611f6ea5dc029b60263ca5418bdfe278108700981",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.28,
+     "lrat_bytes": 29969079,
+     "lrat_sha256": "4a722ca451d9fadc54114d05e690f85f4271f6a0e0551dd0702da018c481fe2f",
+     "units": [
+      119,
+      123,
+      130
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.79,
+     "cnf_sha256": "902ce5362eb8a7caafd661bedcd3d777248ffb9068f84185467c46b910f5200e",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 32593390,
+     "units": [
+      119,
+      123,
+      131
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.14,
+     "cnf_sha256": "85db0aaa06b21480b663a62e5aae024999c682d738f1ed91e09addeaf7935334",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.64,
+     "lrat_bytes": 16035407,
+     "lrat_sha256": "dddebc4a5e5febddd97ac48a5f26ce088b0f3e85edcbcf261e31aff55fcfdc10",
+     "units": [
+      119,
+      123,
+      131,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.76,
+     "cnf_sha256": "d036804794b8c134162c9f9cc998b6dda67a937a4f14b13bca46c036fc7965fb",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.61,
+     "lrat_bytes": 13401879,
+     "lrat_sha256": "a7e3886555fae335a9bd015a708d80d6308019cbc77ed08b2bee0d566ffd82e8",
+     "units": [
+      119,
+      123,
+      131,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.55,
+     "cnf_sha256": "f1af13744b45b17594a5d8c1abff7951c84c06598d5c1bff10f6670efe4b7d17",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.86,
+     "lrat_bytes": 18488413,
+     "lrat_sha256": "24e160b425ef0b9c763114209076a26e597be6c807b2a97397c98d9cadc4b354",
+     "units": [
+      119,
+      123,
+      131,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.97,
+     "cnf_sha256": "1efd6844f60240f2e62ca00264c87822d2d78b2a0ecc9760041085f2bf825c9c",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.73,
+     "lrat_bytes": 15238219,
+     "lrat_sha256": "2e34085127f143e0a40a1f476a5dfd422d72d563d59c67895727799934d52396",
+     "units": [
+      119,
+      123,
+      131,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.86,
+     "cnf_sha256": "8d4c0a11fe8a640568a85b10b840a468f92a2b03dfb8edacf78ab7558f64c2db",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.64,
+     "lrat_bytes": 14647682,
+     "lrat_sha256": "270aa89dfe5c9dff9f2caa5047207ccbcb1ccf6899e90d999bffc1b8b546cddd",
+     "units": [
+      119,
+      123,
+      131,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.0,
+     "cnf_sha256": "369b743a14e56e6d8675ef2c5ff1df1d6360aad8ebc083a63acf76871b116dd2",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.05,
+     "lrat_bytes": 23333523,
+     "lrat_sha256": "c01fbeb99fe56be985d25127970d09e0890c1bbde608fa016c74779c330ba296",
+     "units": [
+      119,
+      123,
+      132
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.08,
+     "cnf_sha256": "5ebecaa0a4dc1869432e80ad10f8d89bcc1036dced2888000de95879579e2154",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.03,
+     "lrat_bytes": 658178,
+     "lrat_sha256": "5d27b12f875d4f5d2e82c0e90e394ea97d712cd14d5c9390fa503f74ee762eda",
+     "units": [
+      119,
+      124,
+      128
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.51,
+     "cnf_sha256": "23a950a572717854bdebb37e55ffb491570de2e9be88c5130b90e722f84942e5",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 30946915,
+     "units": [
+      119,
+      124,
+      129
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.26,
+     "cnf_sha256": "3302314ff3fdb1a5c845310a145914b7dbcd40ffee8d4e18c83f6c6c46993648",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.78,
+     "lrat_bytes": 17664890,
+     "lrat_sha256": "d841d6e28ccb4ad4d12dece10b315482891af91eb0422891fcf1150dba31713a",
+     "units": [
+      119,
+      124,
+      129,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.49,
+     "cnf_sha256": "02a409d0f3ae13aa04873ecf493c6938b2a61edb1b8047e32f0c3cac267cae93",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.48,
+     "lrat_bytes": 11752296,
+     "lrat_sha256": "361d5a56537ab0f60d56de23213d81cfa269873ada35a0f264a21cd931dcd19e",
+     "units": [
+      119,
+      124,
+      129,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.49,
+     "cnf_sha256": "42e51cc4bf218c3c35b166ab36da08d1c2f5174ce55c2780e9d4c16a9ffd039a",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.67,
+     "lrat_bytes": 19104434,
+     "lrat_sha256": "27676245d9d6dbb52284fb550bfa5963d2cffb65cdd6039a7ec0564e99db0688",
+     "units": [
+      119,
+      124,
+      129,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.64,
+     "cnf_sha256": "3170f8da54f8771d7038d84caba175fce576e5a96eec8170033d10f0eee2861b",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.33,
+     "lrat_bytes": 13415956,
+     "lrat_sha256": "b3ff8e50308044bf04f1ce7adc13153a4172c45d12fd07a73629a265378c07f0",
+     "units": [
+      119,
+      124,
+      129,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.21,
+     "cnf_sha256": "29a557b9ddc10c50da372d816175c5d66cdb7d98d62054a54409f54eda09cb5d",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.7,
+     "lrat_bytes": 19774444,
+     "lrat_sha256": "8621676641a8bd3399f293e94488cc6c28820dd9589d01f935e5af9106dbd00a",
+     "units": [
+      119,
+      124,
+      129,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.6,
+     "cnf_sha256": "82b665ca80bb5ce28920aea27dc81316f1edf15241949d9c4630b3005ffdc13b",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 37700526,
+     "units": [
+      119,
+      124,
+      130
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.74,
+     "cnf_sha256": "9c38ade0ba80a3f978dbe54e52fd03195658d688729fdbe90dc4bf59735496c0",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.47,
+     "lrat_bytes": 15089901,
+     "lrat_sha256": "cbf8e453ec19b5b2571a19ccdd0116f44749bd8473268c667a71bcd10a86c2d8",
+     "units": [
+      119,
+      124,
+      130,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.75,
+     "cnf_sha256": "235a065389a723c0173162d7a996bc87cb734f0b715490821e81164fbded81f7",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.46,
+     "lrat_bytes": 16343165,
+     "lrat_sha256": "7076aec0658af40efa98b256c110bb71b28c34bde8be349f934f5c81ad0fe137",
+     "units": [
+      119,
+      124,
+      130,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.26,
+     "cnf_sha256": "2d61b44a294a4f62e9497cef24d21fab1eb0c34d6ff546d3e5792a69f85c9605",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.67,
+     "lrat_bytes": 20657465,
+     "lrat_sha256": "081f382fb82534984453f35833e0edac650998b7a385fa85becf1840b16c136f",
+     "units": [
+      119,
+      124,
+      130,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.21,
+     "cnf_sha256": "10dcb8c64e9c42279566fb6e5d2ddf9dc3eeb670acc96046a26d945513d1ab71",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.65,
+     "lrat_bytes": 20422455,
+     "lrat_sha256": "001fa6d694b38c87585391fa5f8bf773c60e10274811fdabbf9727b56cd84ce8",
+     "units": [
+      119,
+      124,
+      130,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.46,
+     "cnf_sha256": "4266fd46ec17f73a1e1265923e3e89c990f67cec09b458301befbed572656959",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.65,
+     "lrat_bytes": 21457152,
+     "lrat_sha256": "ad6ea69c3007e817010fbe3cce5818f84d4066ea6dcd68bedc81c1434da71747",
+     "units": [
+      119,
+      124,
+      130,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.06,
+     "cnf_sha256": "f04d9a2680affb53338e1444c3dabc399daa77631be05280830e78cec0ac0bbd",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.89,
+     "lrat_bytes": 26034432,
+     "lrat_sha256": "c9c65c46c60044def4b49daa41e02afd7984bad41370c4a6fc23baa76236f16f",
+     "units": [
+      119,
+      124,
+      131
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.56,
+     "cnf_sha256": "e75a90c02ffbf83f165a3d502caa6547237b59fef7a5ac2dd1448861b9014f37",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 30424805,
+     "units": [
+      119,
+      124,
+      132
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.07,
+     "cnf_sha256": "a37733fe14d3e954b2d6f51b407a44e9832a853746935dcc331338b1ee71256d",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.56,
+     "lrat_bytes": 18998540,
+     "lrat_sha256": "abc84c0671597191f835f3e64f2687b8c74e740d1fb161fd2c23970bd64ed5a5",
+     "units": [
+      119,
+      124,
+      132,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.19,
+     "cnf_sha256": "c8a91ec098980d03254ba8c02cd6636cf5bc626517e51c0750c68f796321f4fb",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.22,
+     "lrat_bytes": 10463551,
+     "lrat_sha256": "a55f34bed401cfbee3bd4538d9e0fd2d809af703f8a43b776395ea66260ce8a7",
+     "units": [
+      119,
+      124,
+      132,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.88,
+     "cnf_sha256": "80c3178bfa9f959ae843ff7a038d97f5e0749ccb94f0dbc78c3cd124b2313882",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.42,
+     "lrat_bytes": 16982046,
+     "lrat_sha256": "b1a84525b17587db1d83ba5ac75b94821713528b2f740ff1586f0eafd356c14f",
+     "units": [
+      119,
+      124,
+      132,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.97,
+     "cnf_sha256": "9a8d02d7d8166fb5d6964d2d436ec5ec6c0c378984056608ab64842bc50ad585",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.48,
+     "lrat_bytes": 17846834,
+     "lrat_sha256": "05a7796c619aa4a2be84d0f88a7d9269b45b07062c4dd0374b9a11c8d799442a",
+     "units": [
+      119,
+      124,
+      132,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.74,
+     "cnf_sha256": "49edc22d70b2a32dc7756460625aab0525ff0dbe3a5f5ccf32449f9809bf1433",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.43,
+     "lrat_bytes": 16278499,
+     "lrat_sha256": "9f5ef04bf7763eff4eb1771f9bde7139a8dde11becac22de80a9daca0651b023",
+     "units": [
+      119,
+      124,
+      132,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.06,
+     "cnf_sha256": "b8f7674ac27dda13da2f85ac3bdd965324a38f6fefbd867799054614e085f8ae",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 0.79,
+     "lrat_bytes": 643788,
+     "lrat_sha256": "c052904d5e80211e3c672ecff79811b41165df6cbe48bc7e891a7bb5ee9f17fa",
+     "units": [
+      119,
+      125,
+      128
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.02,
+     "cnf_sha256": "1ce4880dfc83b2881ab4643b65b1c2dcf2312befa6239ae9d5a989b148c9fbde",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 50402348,
+     "units": [
+      119,
+      125,
+      129
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.67,
+     "cnf_sha256": "203f16ce785d06fcd7770a99308486b07be871ab8d8309eb20ec6637b3ed5eab",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.43,
+     "lrat_bytes": 15300445,
+     "lrat_sha256": "7ef97611a3be7270335878c0b4b5c1b2887713f1830d215df870a76998af8937",
+     "units": [
+      119,
+      125,
+      129,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.02,
+     "cnf_sha256": "913b8858338c0eebb5979e425e9413529dcd90c5caaac6815319ba2404857480",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 0.79,
+     "lrat_bytes": 57437,
+     "lrat_sha256": "14804f48e41ac749be6b269c81d8f5e9556aedc246b43a61fd858218b1cd5009",
+     "units": [
+      119,
+      125,
+      129,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.66,
+     "cnf_sha256": "14e697517f373b0e30056acaba3f80dbf1d73c29ca4c422b88d2960dbb832079",
+     "lean": "NOT RUN (proof too large, split depth exhausted)",
+     "lrat_bytes": 33868360,
+     "units": [
+      119,
+      125,
+      129,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.44,
+     "cnf_sha256": "72a3982e993cc1413fc33031ab7546fdbbe75ecd1237ffdaff7cb05271e565ae",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.71,
+     "lrat_bytes": 21769299,
+     "lrat_sha256": "c9e6e6db7b7c672774d9595a228f1e806363237f954e6a492221ed2812d7156c",
+     "units": [
+      119,
+      125,
+      129,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.03,
+     "cnf_sha256": "e55789d251a7af5e636efd14d4c8cdd4023c061056687bb9988b28f2e8efa544",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.43,
+     "lrat_bytes": 18280828,
+     "lrat_sha256": "91102d714882688e6c566a74aecad6a0bca5ed5b817f10b360e1983bf602b62f",
+     "units": [
+      119,
+      125,
+      129,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.17,
+     "cnf_sha256": "0980c0708803bc2790451caff79f923abd1b1d49c1410ecfb4d1f89ee7e14f36",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.87,
+     "lrat_bytes": 27260065,
+     "lrat_sha256": "5fb0e277e5715fb315c2e8bcb7533736097fb2c30bf173e68bd5857081c020a7",
+     "units": [
+      119,
+      125,
+      130
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.96,
+     "cnf_sha256": "5cd79261cd4d906959e5d078b2b5894789bf69efdc44d3f998eb4225052ebb57",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 34803261,
+     "units": [
+      119,
+      125,
+      131
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.1,
+     "cnf_sha256": "444a08111fc6a5422853224c5530389d4fffd9832ade0824ba4a478818a28c0d",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.46,
+     "lrat_bytes": 18467259,
+     "lrat_sha256": "9be1000b5934c2e2c6268436f18fa0356c6b1d9f0a62e4bd4375481116b61273",
+     "units": [
+      119,
+      125,
+      131,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "e952e26ca659e5644ff6ae1987f3d095eef3c7c0f0d562edb836ed8bcfd71b5d",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 0.76,
+     "lrat_bytes": 41237,
+     "lrat_sha256": "3ad0fd11b53eb4adaab4f5299e343f628b90442b942b27fea58c08af3a22cd4d",
+     "units": [
+      119,
+      125,
+      131,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.14,
+     "cnf_sha256": "56b9667195dea3540ae7bbb5f3cebb32c49668167972c2f8fe82638b7906de5d",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.54,
+     "lrat_bytes": 19864384,
+     "lrat_sha256": "b8157746539e681bb1b2175a97f3f8954c2893f89ae30624187091cd257bb955",
+     "units": [
+      119,
+      125,
+      131,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.35,
+     "cnf_sha256": "84d3bf0741143815195f5fb9043f8685f8d6b6cdfc484d0350fbabdcd55c099a",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.28,
+     "lrat_bytes": 12813688,
+     "lrat_sha256": "fd5b962ccdac1fc3415d4b1c1610cdedf636ec9dd04251055fa1fceab068bbac",
+     "units": [
+      119,
+      125,
+      131,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.8,
+     "cnf_sha256": "74ef0f3929a8218bbef73ea9c59500ed6c893f4697c4869c92726e4330fa68e3",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.36,
+     "lrat_bytes": 16038976,
+     "lrat_sha256": "9f49d12ed8285c5b13c506359b5a5c8890f5c638774fbeb313cc41cd07764a5b",
+     "units": [
+      119,
+      125,
+      131,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.36,
+     "cnf_sha256": "2bb8e31cbdac8fdbbf33b63ac72eefbc5aa1615f097b73203166b62c81b084ba",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 30282678,
+     "units": [
+      119,
+      125,
+      132
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.03,
+     "cnf_sha256": "23796e212cf7ade2856c4325a1dc0de4af2e9786bcd4500589ab8d879c32a431",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.52,
+     "lrat_bytes": 18513765,
+     "lrat_sha256": "6f8d1a0f6bfef2ce09fecb0ce5735a2579f7113beb5bbfece5e1cb6a4001c976",
+     "units": [
+      119,
+      125,
+      132,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.04,
+     "cnf_sha256": "373910a5e73b5596edbfb24b056ca68d8788b6b1cefc679a842b32ec8b5ce125",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 0.81,
+     "lrat_bytes": 268470,
+     "lrat_sha256": "4cfc5c1570781b8a0459c7782a4c710aaf1b3000c432fa29ebec882b57c3e269",
+     "units": [
+      119,
+      125,
+      132,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.25,
+     "cnf_sha256": "a18853eb1a5d1591cd52009001d9869149ed7df014673817cf0c058bffca58c5",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.52,
+     "lrat_bytes": 20401764,
+     "lrat_sha256": "b1225caa7fde90b05a32926c18d99dbe57a2b0fb313b21c472189692a0bcb43a",
+     "units": [
+      119,
+      125,
+      132,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.59,
+     "cnf_sha256": "b71bedbb65deef76b13107b42a779082144afc9bdff5addb415f367be2af52b2",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.27,
+     "lrat_bytes": 14984830,
+     "lrat_sha256": "3a2d43ebba0e732cf29217bb3e162fb7fe34e8d1ca4526e96fba497fb5869cf0",
+     "units": [
+      119,
+      125,
+      132,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.46,
+     "cnf_sha256": "1d6b91449b9a96245f87597598317d70a098576ad5571c47347ea3eda50c9e43",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.33,
+     "lrat_bytes": 13649663,
+     "lrat_sha256": "3d1d311e544df0ed56475d09323031321b1daa92192e2bdf75747ee68a33d7ad",
+     "units": [
+      119,
+      125,
+      132,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.04,
+     "cnf_sha256": "087ac1d4d17a38a9fe351a476951164dff080ba5d540e7364ef8fbe88ce6d66e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 0.77,
+     "lrat_bytes": 287087,
+     "lrat_sha256": "7b816aaa6ae623e64cc62b65bf58bdf75808778ae46756fff0c177551d75e31d",
+     "units": [
+      119,
+      126,
+      128
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.9,
+     "cnf_sha256": "fcf6997da0b4f1719b1ecb8c887961f7c08360ed85ec10255343ebd1c45d634f",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 50682994,
+     "units": [
+      119,
+      126,
+      129
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.74,
+     "cnf_sha256": "70305b4f4bf89161346629be7e3e6f85b9ed634f95ac9df337bf87192c9058cb",
+     "lean": "NOT RUN (proof too large, split depth exhausted)",
+     "lrat_bytes": 32608542,
+     "units": [
+      119,
+      126,
+      129,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.73,
+     "cnf_sha256": "0fba41bc4b087caba3e4f2b1e6ab69b085feaf796e8ba877af7abd1a5e690bc7",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.76,
+     "lrat_bytes": 24900214,
+     "lrat_sha256": "cffeac9edad8216e409a645803f693cbe78d21ba3a48b8ccd72e9bedfa3752ea",
+     "units": [
+      119,
+      126,
+      129,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.25,
+     "cnf_sha256": "22da7619d03347f2449509d6abfd435c5647e0837b26defe09609c42b7bf9629",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.84,
+     "lrat_bytes": 28807865,
+     "lrat_sha256": "8d119f60d089ee4f26d5f45788cbddabe92288c3b066a870b15b532ffb7b2f87",
+     "units": [
+      119,
+      126,
+      129,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.96,
+     "cnf_sha256": "7f3f18ab5b07a4731ca06fb1ae549c2152d8603ea50ecdc98fba9ea0a9356035",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.79,
+     "lrat_bytes": 26909866,
+     "lrat_sha256": "5e10e6793dbf61efd17325ff6cd2836f103f6dc19e1dda8861b7d887f5ea9a87",
+     "units": [
+      119,
+      126,
+      129,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.51,
+     "cnf_sha256": "2cde3cac6a8c5a6421d48b13db4ca547bc8c73581bf1b55490331a0e75ff10f9",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.66,
+     "lrat_bytes": 23051997,
+     "lrat_sha256": "13539acf32dc46bdd349661cb8f6ffecdba6bfb0d6c25fe04bee56ed56d60cd3",
+     "units": [
+      119,
+      126,
+      129,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.24,
+     "cnf_sha256": "ea9c99bfe67e52d8a022459b8d726a7b85f84d62d74a7c8edef03a3dff918c0d",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 36824478,
+     "units": [
+      119,
+      126,
+      130
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.89,
+     "cnf_sha256": "1ed3ab1f8a84fcc53cdb5ba0ab3e59cf4370a95e889809ad36c1eb69f2fe6d5a",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.48,
+     "lrat_bytes": 17523282,
+     "lrat_sha256": "cdbe0dec8f1adbf1207db29a515f3aec340c5e653d9434f565999bc1e3dee1ca",
+     "units": [
+      119,
+      126,
+      130,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.19,
+     "cnf_sha256": "d8a738e327eb0a1ddf851f1b88a7792b2bda779d1ebafdc5c7481a56760e33e8",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.63,
+     "lrat_bytes": 20368496,
+     "lrat_sha256": "614e261b9e4b7348d91bf406df9c469ff4d30ea8a41ea8e0d81fdbf11dcaf56a",
+     "units": [
+      119,
+      126,
+      130,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.09,
+     "cnf_sha256": "7af3e619f3007b05f56242b588e0467f587705036b695961254f9a8e0fc12643",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.64,
+     "lrat_bytes": 19573421,
+     "lrat_sha256": "a38bc1086b860b52b4afc344850dc5026287e122b87fdbaf4c8f8110470634d4",
+     "units": [
+      119,
+      126,
+      130,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.35,
+     "cnf_sha256": "b1615384d557b5dcf685d6f4ae3122acae972c22d03cc80b02eb28fa14b2e5e4",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.63,
+     "lrat_bytes": 21506808,
+     "lrat_sha256": "d9c6ac114a105b014e16e2fc288736082a6a72d00e4c186d5d956f8c5913751a",
+     "units": [
+      119,
+      126,
+      130,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.83,
+     "cnf_sha256": "04a232045f7ea8e100c40ed10bf9046c0151754e4e4ab04a890d6248f5058e0f",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.93,
+     "lrat_bytes": 24988046,
+     "lrat_sha256": "8fde4a1106c85e6af26ba274e96362e999c0bbc6fbb3f3254658362bd154db08",
+     "units": [
+      119,
+      126,
+      130,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.26,
+     "cnf_sha256": "ae17246971235532b316a91f08ab23f8771c8c331abfc24bedbe1c03829e881e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.85,
+     "lrat_bytes": 28649658,
+     "lrat_sha256": "0f86c6edad20362473d7b08da566993a36b77c23c72b1f7ba682520f2e03846b",
+     "units": [
+      119,
+      126,
+      131
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.03,
+     "cnf_sha256": "6ef605a9bb14bc1c32a57140faa9212ce3bf16932d645e0b53cf1fbdfaf50089",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.79,
+     "lrat_bytes": 26844249,
+     "lrat_sha256": "f961f9d24f756b8355cb24d2ce9b06cd313bf709b2e11f24cfa042603a777d6a",
+     "units": [
+      119,
+      126,
+      132
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.06,
+     "cnf_sha256": "755e42a08a37c17dbfc0423694e804cb9e7e7b4ba1514686be8238a6b479518d",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 0.84,
+     "lrat_bytes": 645091,
+     "lrat_sha256": "eda473f4998ae43f2198ec4194e7b5f88be2a23144df8e11f675a6cbec26d9bc",
+     "units": [
+      119,
+      127,
+      128
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.69,
+     "cnf_sha256": "c4093839de718db1d8a42e3686adfb12f696d043512202fbda47acf4ac540649",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 46302769,
+     "units": [
+      119,
+      127,
+      129
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.48,
+     "cnf_sha256": "2f55e21d7cb2e9cf4361dad6a07265c88a10954da6b9c1b1a72f9d4aeec9d104",
+     "lean": "NOT RUN (proof too large, split depth exhausted)",
+     "lrat_bytes": 30029067,
+     "units": [
+      119,
+      127,
+      129,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.83,
+     "cnf_sha256": "1a259b30c8e8098539935cea0f388dd929ae53e0d4fadee9f3ab660938205485",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.74,
+     "lrat_bytes": 25357971,
+     "lrat_sha256": "dca84f8bdc8945ac827990bb655853825dd165b5902d6e00a256884f00b488f7",
+     "units": [
+      119,
+      127,
+      129,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.9,
+     "cnf_sha256": "d1afdbedd322780cab0a1911ccce295410ba5e1b1fdd6cc53d58b8aff2f566bd",
+     "lean": "NOT RUN (proof too large, split depth exhausted)",
+     "lrat_bytes": 38843475,
+     "units": [
+      119,
+      127,
+      129,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.91,
+     "cnf_sha256": "cbb3991d8b87aef7390e2df3b6fb118848d30b63f0eb17565b80fdc8bf4ac5cf",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.94,
+     "lrat_bytes": 26064172,
+     "lrat_sha256": "2572867674452da19ba49931a2ef0c858cda579694a61998c418b3df790767b0",
+     "units": [
+      119,
+      127,
+      129,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.3,
+     "cnf_sha256": "d8b95fd1c5c0600e7b6869623eec703adcdbbad8d926b49d02294dd2cbf35cd5",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.74,
+     "lrat_bytes": 20594158,
+     "lrat_sha256": "ed3e1d33f894ae7b41a9d7d9f5d39ae78d69052f305497f948859d6206400bcd",
+     "units": [
+      119,
+      127,
+      129,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.72,
+     "cnf_sha256": "d3e9d05a214dc56f036ec0e65e513a83f38f23767d7b8311f81054706e2a7a27",
+     "lean": "split on clause [133, 134, 135, 136, 137]",
+     "lrat_bytes": 32686302,
+     "units": [
+      119,
+      127,
+      130
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.35,
+     "cnf_sha256": "404d24a72a7f2bf6140df0be2417fd291d9694e865dbd659f4e4807cda2892e0",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.57,
+     "lrat_bytes": 19223863,
+     "lrat_sha256": "6115b3fe8d0e82acca2124a5b53a6b278cb4676b8dbb52962040c31c2d4f0359",
+     "units": [
+      119,
+      127,
+      130,
+      133
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.36,
+     "cnf_sha256": "55218590dc9a80df0f78a296e0881e3df7a08d1eb4dbc9bf7665a500c38d250e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.66,
+     "lrat_bytes": 21879362,
+     "lrat_sha256": "2cd4dc58a93290b5e9f8823d968e338f4718c7b66a76f468a4e39f5e0eb0ab87",
+     "units": [
+      119,
+      127,
+      130,
+      134
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.83,
+     "cnf_sha256": "e1ba6c3100bd772ffec72a0be5a49fc766368c5d9602624553f6b4aba29aa0d0",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.61,
+     "lrat_bytes": 16905115,
+     "lrat_sha256": "fc068d4d946b9bec8f190d94b37379c397fb737d924431e691e7a0f04d84c8fb",
+     "units": [
+      119,
+      127,
+      130,
+      135
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.53,
+     "cnf_sha256": "acd9098fdec8b04f4f14c6decbfdb167314c2eb727ec19f787e2ee29989d015b",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.82,
+     "lrat_bytes": 19088107,
+     "lrat_sha256": "15733efdb971d8d2bc98f504ad447d7a28eb5c885d35de53fa282348b57c0945",
+     "units": [
+      119,
+      127,
+      130,
+      136
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.98,
+     "cnf_sha256": "4dc611987aa398546cb22f654f0d41bcfce50c866a5b89225dd24e2eab2870ae",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.28,
+     "lrat_bytes": 21600461,
+     "lrat_sha256": "8e778b194e0e143f10b61d500633dae897f9944220011a56e2a417c4ed05f0b7",
+     "units": [
+      119,
+      127,
+      130,
+      137
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.31,
+     "cnf_sha256": "c95e99b9f03d142d2a9e597fe3783a3fef81da071a40a8595a89b4592211a749",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.53,
+     "lrat_bytes": 29802790,
+     "lrat_sha256": "fd4a151d7ec6085172e43c2951495dbfc689ef28f034033d4f900eadbe357578",
+     "units": [
+      119,
+      127,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      119,
+      127,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      123,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      123,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      123,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      123,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      123,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      124,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      124,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      124,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      124,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      124,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      125,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      125,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      125,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      125,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      125,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      126,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      126,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      126,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      126,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      126,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      127,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      127,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      127,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      127,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      120,
+      127,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      123,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      123,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      123,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      123,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      123,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      124,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      124,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      124,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      124,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      124,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      125,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      125,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      125,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      125,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      125,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      126,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      126,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      126,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      126,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      126,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      127,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      127,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      127,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      127,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      121,
+      127,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      123,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      123,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      123,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      123,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      123,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      124,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      124,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      124,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      124,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      124,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      125,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      125,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      125,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      125,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      125,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      126,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      126,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      126,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      126,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      126,
+      132
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      127,
+      128
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      127,
+      129
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      127,
+      130
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      127,
+      131
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      122,
+      127,
+      132
+     ]
+    }
+   ],
+   "cpu_s": 256.63,
+   "note": "the single proof (672510009 bytes) exceeds --lean-max-bytes (30000000); checked by case split",
+   "split_clauses": [
+    [
+     118,
+     119,
+     120,
+     121,
+     122
+    ],
+    [
+     123,
+     124,
+     125,
+     126,
+     127
+    ],
+    [
+     128,
+     129,
+     130,
+     131,
+     132
+    ],
+    [
+     133,
+     134,
+     135,
+     136,
+     137
+    ]
+   ],
+   "verdict": "INCOMPLETE: 168 cases VERIFIED, 0 rejected, 81 not run"
+  },
+  "m": [
+   2,
+   2,
+   2,
+   2,
+   5
+  ],
+  "make_certs options": "--stages cases --presplit 3 --time-budget 780",
+  "single proof": {
+   "cpu_s": 82.5,
+   "proof": "proofs/enc1_2_2_2_2_5.cadical.lrat",
+   "proof_bytes": 672510009,
+   "proof_format": "binary LRAT",
+   "proof_sha256": "71a515a05cac0867581b8df859553bf070ac1286433894ce3784769ed9c5f5a5",
+   "status": "UNSATISFIABLE",
+   "wall_s": 82.53
+  }
+ },
+ {
+  "cnf_sha256": "9f0e1952e831eb35e74f1201743345d910db1584f6bbd15556f49a52ab5da8ca",
+  "encoding": "enc2 zero/tc",
+  "lean": {
+   "cadical_cases_cpu_s": 251.65,
+   "case_lrat_bytes_total": 631461750,
+   "cases": [
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "926393a3526ff8ed9e8d2ae730ef7a2d613568a2403cd97e4db41bfde081dc44",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.49,
+     "lrat_bytes": 544,
+     "lrat_sha256": "8794b9fa02fe4dda0f62a8963388ac310ce3c853a987e8c624a1b705debd5522",
+     "units": [
+      1,
+      3
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.49,
+     "cnf_sha256": "3a1bb94b785bbce047ee96aa02cba842d886341e88951da1f5b305b7ff02f545",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.69,
+     "lrat_bytes": 5943457,
+     "lrat_sha256": "44c49c0263e66e44f65ff8d7a138dc2dc0dd95cfe912d34a97b105cb6bcac85c",
+     "units": [
+      1,
+      25
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "764ea68c94bf782d3418e6d3f6b8037f53188ca1685747c477fa246b7ededcca",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.45,
+     "lrat_bytes": 426,
+     "lrat_sha256": "2ab92f448c9f7ea2b4978cd96a45b703d39ba5076abd40bea367de1e5119e6e2",
+     "units": [
+      1,
+      29
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "e56f7cbaa05766aee9f849e4342bf14a8d104a2b789e414776b828d2e15e1b1c",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.46,
+     "lrat_bytes": 426,
+     "lrat_sha256": "00f462a72b4011a599a80c7ec9c8842f5f198dd091c1a3440f3cb2605bb57f1e",
+     "units": [
+      1,
+      37
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.08,
+     "cnf_sha256": "081da2bcdfcb519176273ef37d9f7bba6165207ea5fd2f4d0d1d5aa75cb051bd",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.63,
+     "lrat_bytes": 28883842,
+     "lrat_sha256": "3854b82c21ceaee16bfcf6a789f64edd7c66f9010b3f766383d381810c714c81",
+     "units": [
+      1,
+      66
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.16,
+     "cnf_sha256": "2305b3e2827ac15b932cc0b4a9116abd21f19d15eb2bdbf312a6088a25de5bfb",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.02,
+     "lrat_bytes": 13692072,
+     "lrat_sha256": "41f5fc0253c022cb0f7c864cd9c6fee66a46682a7350d80e53222f56734e09cb",
+     "units": [
+      21,
+      3
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.33,
+     "cnf_sha256": "b77d822ba8335425b1d282ae3b914afc056e6a59cfe81a9c65201418dafcaeab",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.69,
+     "lrat_bytes": 5299317,
+     "lrat_sha256": "595c0f2d8814da40f858dc5875a6ba79c78e178a692ad17b6714243caa8afc69",
+     "units": [
+      21,
+      25
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "86827033cd92be227760f542603b4d161085777bea8d6885f5584bf5ba58835a",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.5,
+     "lrat_bytes": 426,
+     "lrat_sha256": "43e361964b2bb504fb4afb0d35abf31104932f87b173f7d2ff5bdd3c14678194",
+     "units": [
+      21,
+      29
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "98d0a80a7628e4c473a8ad446f390f1bb538ba6c87991ea39ea8c9777bd9765d",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.47,
+     "lrat_bytes": 426,
+     "lrat_sha256": "35c6df3c35a9aef1a2d9736f822848644603a2d3df389d8879cebd3b14038120",
+     "units": [
+      21,
+      37
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.57,
+     "cnf_sha256": "b880664afb81c235baaa750871cb1d7ad97c1edb1e8082d56b902addee7948ea",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.73,
+     "lrat_bytes": 6302873,
+     "lrat_sha256": "f291c45c1291daba99305b461d1dd78ecff29926bdba93bab0cad79f473e8b4b",
+     "units": [
+      21,
+      66
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.13,
+     "cnf_sha256": "5a07f3cb1aa279e7601599e4e180942d37cf19420260f4d30a4087a1de981255",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.07,
+     "lrat_bytes": 13441263,
+     "lrat_sha256": "37ce773ee55b30bf8732e7a9fba732ba34bcbb56d840177b072fcf60f1e4f82f",
+     "units": [
+      29,
+      3
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.31,
+     "cnf_sha256": "b49354635c662f348b7c3baac4b02acb90b5d05bd999198eaf78d9b08457fa7e",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.76,
+     "lrat_bytes": 5401107,
+     "lrat_sha256": "785a4f854fe40ca0b5d719e2e38ade0c76646cae6f423620e0f97cd21d88218a",
+     "units": [
+      29,
+      25
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.38,
+     "cnf_sha256": "5b1edf1ebf2a8affbe8169108b85be8b02e86feeed917f0c6f13dcbfc5ced420",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.03,
+     "lrat_bytes": 14572828,
+     "lrat_sha256": "e26b51cb71e60c08af11583cb0288672786fd6b33c1070de8b5884954f756189",
+     "units": [
+      29,
+      29
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "2c5dc4a7be6279c0e3e8a6877ddcdf0171a8adb393dc05b98ae1d4a9056c99c2",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.5,
+     "lrat_bytes": 426,
+     "lrat_sha256": "b2de4837d1e40f8230a85c385197d1ab4281a48b0c657041c109a01029974dca",
+     "units": [
+      29,
+      37
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.22,
+     "cnf_sha256": "566995f962fb523f292a8b611c2cc19900b3adc6fbf1ec7fc381c44ceb361e27",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.7,
+     "lrat_bytes": 4952846,
+     "lrat_sha256": "32339d8e77613fa95de5f1171d292673aebdd45890a797f60009ff7b478067c5",
+     "units": [
+      29,
+      66
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 7.89,
+     "cnf_sha256": "ce6dc9d5dfa865d02180a62cf01892999b9f6259a4124a3ffaeed86d54dfba36",
+     "lean": "split on clause [2, 23, 33, 37, 61]",
+     "lrat_bytes": 35054688,
+     "units": [
+      37,
+      3
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.84,
+     "cnf_sha256": "66b59de1465985679029d8f9220d36d21d4c07da08e2aecb8f88beeb2d178b70",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.38,
+     "lrat_bytes": 21942974,
+     "lrat_sha256": "3d77c87b223c050f804be391d8279f2a6e723daf06becbaa3056dff690b39d00",
+     "units": [
+      37,
+      3,
+      2
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.53,
+     "cnf_sha256": "9b8671ae8ed942b6ad575ffaa30e370ae25664498d55fb55b146376976fbf9d5",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.55,
+     "lrat_bytes": 22863219,
+     "lrat_sha256": "c91499c27334093b21018c7d2f4b97f83554e4564a015a2429ccbeaf034139a8",
+     "units": [
+      37,
+      3,
+      23
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.77,
+     "cnf_sha256": "9664874504b6c2c4cfee6f1c922ee8503acd14779f7b9ea787122db6f4a0a3a6",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.5,
+     "lrat_bytes": 20625024,
+     "lrat_sha256": "bf3cc8d0cd25b7a8db889011d26d8f14d50bf851d6e73b18fe3ae6d4f2318cd5",
+     "units": [
+      37,
+      3,
+      33
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 7.91,
+     "cnf_sha256": "c87d0776add5ddf422ef9830fdef48296f2f9d93433a099eb998482046d2cfc1",
+     "lean": "split on clause [4, 27, 33, 37, 66]",
+     "lrat_bytes": 35054691,
+     "units": [
+      37,
+      3,
+      37
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.69,
+     "cnf_sha256": "7988b9f1d9390f8fc59be51231677850de1e6fa2987861fa303c590189691309",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.15,
+     "lrat_bytes": 15490508,
+     "lrat_sha256": "18db09320bb47bd01794a745aec360faba0cdea1e8f443ec108795fed658c831",
+     "units": [
+      37,
+      3,
+      37,
+      4
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 1.45,
+     "cnf_sha256": "0e62cce6a6d28fd91ca0704d6c390a8a7a323961db6888c01b79b7e5aad31265",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.75,
+     "lrat_bytes": 6760565,
+     "lrat_sha256": "dc856cd2f8cb99bfcfb703d999077c4c800eaae74a06aa5b28cda43c4246c256",
+     "units": [
+      37,
+      3,
+      37,
+      27
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.82,
+     "cnf_sha256": "9661f3825a0cda9b70cb9c36002547eb15ebced4359edb5c26a5e0a4c60f060b",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.44,
+     "lrat_bytes": 20625027,
+     "lrat_sha256": "f88c0f8ccd656658ceceb0ceeb4befecdcd127534328ab939b01e5260b9d6529",
+     "units": [
+      37,
+      3,
+      37,
+      33
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 7.81,
+     "cnf_sha256": "5c55ab8a2397f8ddf693137a1d371f249c2ec19d682984ff084371f3d0ffa9c2",
+     "lean": "NOT RUN (proof too large, split depth exhausted)",
+     "lrat_bytes": 35054694,
+     "units": [
+      37,
+      3,
+      37,
+      37
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.39,
+     "cnf_sha256": "2126eef84130bfcf5a1c138b9218d25b9af446716d7afd29a5a799a10991a037",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.49,
+     "lrat_bytes": 24141049,
+     "lrat_sha256": "3fd28b0e4193216923a6f4fcb2242b3aa658a37e10cf98729ea64f557d63ba78",
+     "units": [
+      37,
+      3,
+      37,
+      66
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "c48106e5dabc83359143829bab5795aca0f8c8f477b68d06f1596bf444cbd50b",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.52,
+     "lrat_bytes": 426,
+     "lrat_sha256": "6d7b77d8b84733072a660ffb161ce3124dd2723ff0ed33dcaff086aa8f29ec50",
+     "units": [
+      37,
+      3,
+      61
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.45,
+     "cnf_sha256": "1771fd3d4e7083aff5a3855aadc9769b36629f937bba92fd7e209b2f8b7f613c",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.27,
+     "lrat_bytes": 18252562,
+     "lrat_sha256": "e512bfc06ea5bf1c808d24f2e7657900f2f264ab9c5a94ab532ff0e93f2b0e25",
+     "units": [
+      37,
+      25
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "abfccfc3cd275ca156aa9e35779d12578557714cc0f4188ed886a35e7d73c9e7",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.5,
+     "lrat_bytes": 426,
+     "lrat_sha256": "1378ac76ede4ed08bc5d5227e96eb2e95bebc264e9aeb6f478bd3f5d48b7b933",
+     "units": [
+      37,
+      29
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 7.85,
+     "cnf_sha256": "63652c69f8704bfc228b9563c1cefa25ddfd3ec2fdc15f9ac9717de1551d07b7",
+     "lean": "split on clause [2, 23, 33, 37, 61]",
+     "lrat_bytes": 33309862,
+     "units": [
+      37,
+      37
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.16,
+     "cnf_sha256": "4d6fa796752c154a4762094fb0fcb027060b4e3b6204c1cfc27da4c416294a3b",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.87,
+     "lrat_bytes": 23259125,
+     "lrat_sha256": "f4bc93501f99f4063a7a8c998a5abc3b94a035ad157782887039b245ae93dc03",
+     "units": [
+      37,
+      37,
+      2
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.43,
+     "cnf_sha256": "a65f077e6a3123e0d3b6eb677bd532db0cb57afa8838da605c6c9d80e1f1a443",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.94,
+     "lrat_bytes": 23061293,
+     "lrat_sha256": "5e3de41f570c656991a87b882d0fdc06ea1b4528f53fd729748749f2965afa4c",
+     "units": [
+      37,
+      37,
+      23
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.23,
+     "cnf_sha256": "f2d56a55ef2c974da944a995e7a9c3a6e38ff00f22a668c2ce3b1c59785f2de4",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 3.01,
+     "lrat_bytes": 21411563,
+     "lrat_sha256": "cbd70d820178548f96e93f62fd1e13b146ea01db22e2662448b9427962588a47",
+     "units": [
+      37,
+      37,
+      33
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 9.15,
+     "cnf_sha256": "f0c8eaf8567422e41c70f7978c689ef1ef1f4f7fe81e19280a869aabf3f852f7",
+     "lean": "split on clause [4, 27, 33, 37, 66]",
+     "lrat_bytes": 33309865,
+     "units": [
+      37,
+      37,
+      37
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.72,
+     "cnf_sha256": "254f17019f5b412eec6cd62dcdd556b876ad16dceb93e6f520e1550804267915",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.65,
+     "lrat_bytes": 17793978,
+     "lrat_sha256": "1a9706b07c22f6f785d6f1fbcf5bf7b7830deaedec5a1953fc2a2a63d6afa2eb",
+     "units": [
+      37,
+      37,
+      37,
+      4
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.63,
+     "cnf_sha256": "86ddc6adb859f4fd915e1a1444fd96e6939520d87264972ab225f69578edf599",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.27,
+     "lrat_bytes": 11253236,
+     "lrat_sha256": "3bf2690c281c01b3969feadac9fc824d2a2d36ec460f2978a366510273cd5f5c",
+     "units": [
+      37,
+      37,
+      37,
+      27
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.62,
+     "cnf_sha256": "1d22f62cb6f8d7f4237559f768b2e86f96cff301434b9cd17736ef591e22708c",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.78,
+     "lrat_bytes": 21411566,
+     "lrat_sha256": "59d0ddf6faf005d8cbc5cd87570f14b9c58eb955533a7e232d7e09f2381f0621",
+     "units": [
+      37,
+      37,
+      37,
+      33
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 8.27,
+     "cnf_sha256": "7124b72bb36302be7f9ffc7e3b386bdb3c44591717e065c1fd828b711eb7c126",
+     "lean": "NOT RUN (proof too large, split depth exhausted)",
+     "lrat_bytes": 33309868,
+     "units": [
+      37,
+      37,
+      37,
+      37
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.35,
+     "cnf_sha256": "c789b99b10e0370661f8776d00fe92043b728f73d10fe0f40b3f5cba9a2d8f71",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.33,
+     "lrat_bytes": 22243546,
+     "lrat_sha256": "0255b69e664f4d27d41ba03891277064e35310367d13954e6f41b672693fab76",
+     "units": [
+      37,
+      37,
+      37,
+      66
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "b7e81bd7dace9551136f39c31b4dca8afecb54f672528a3442be428c26307800",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.36,
+     "lrat_bytes": 429,
+     "lrat_sha256": "2778f28bd283ebf833b5b88cc92a3899978a0e373ae678c0725eb3f6533dac14",
+     "units": [
+      37,
+      37,
+      61
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.58,
+     "cnf_sha256": "e1fa150e564eda4655d0d59040106fcfcf3ae788a0434ade5d7761914322d736",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.15,
+     "lrat_bytes": 22243540,
+     "lrat_sha256": "97c1cc1d5795420538096e8ed688cc8348eca50d84156d24a8b6db30ec700ec9",
+     "units": [
+      37,
+      66
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 11.04,
+     "cnf_sha256": "b9d98559cea4d4b6d135bf11b66f013c84d12364fc4dc339a8adc3d3af354406",
+     "lean": "split on clause [2, 23, 33, 37, 61]",
+     "lrat_bytes": 55120056,
+     "units": [
+      61,
+      3
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 8.05,
+     "cnf_sha256": "db2f25a76e984ead7f02b2e8bbef6e9e9a3bba7e2112b7ad919ab76c9a6629c0",
+     "lean": "split on clause [4, 27, 33, 37, 66]",
+     "lrat_bytes": 39080850,
+     "units": [
+      61,
+      3,
+      2
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "b4d12bda027cd36c1d96d84a73a01d185073543474475d3c4832973c6e7062c0",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.33,
+     "lrat_bytes": 678,
+     "lrat_sha256": "c4a3cafdc3fd0f5312031e6f24d2c4bcd09153553a0b3c5903dd5d45d9755812",
+     "units": [
+      61,
+      3,
+      2,
+      4
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 2.42,
+     "cnf_sha256": "4238332d8a47018b069cfa3fbf5fca391cdb7bbe5cfa40f8f1e847e1386f2c94",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.83,
+     "lrat_bytes": 11851053,
+     "lrat_sha256": "eca233d32fbf06e4c37d64f69635464bb5a0a44e02a124719f872cad0c63ba81",
+     "units": [
+      61,
+      3,
+      2,
+      27
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.23,
+     "cnf_sha256": "da56093098f50aaf51e45adfc676596c547a5ddd4ec18852b8a378e50a7b294b",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.93,
+     "lrat_bytes": 14379369,
+     "lrat_sha256": "214233887523b0a0f73e8febd72086d281ac9e93e4a2d565e1a6d3f4eed05d3b",
+     "units": [
+      61,
+      3,
+      2,
+      33
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "943486ebf41f65608fa2d3f2f28381a6054db8e4fe472bc0e07c5662e05bdd39",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.35,
+     "lrat_bytes": 412,
+     "lrat_sha256": "d53bd2f814e09b1379d66a736e03ddd5d2a0207f3be11ba842c171593dc724d2",
+     "units": [
+      61,
+      3,
+      2,
+      37
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.61,
+     "cnf_sha256": "b1e14ab3e97e7fcc42728371659650ff09699593980e64c1c5c137e58b8d65f9",
+     "lean": "NOT RUN (proof too large, split depth exhausted)",
+     "lrat_bytes": 30921221,
+     "units": [
+      61,
+      3,
+      2,
+      66
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 9.19,
+     "cnf_sha256": "19f012d884750174dee0ed69e7627c5e964bc2e4df15bfbd6e8f8a04b2af7fc0",
+     "lean": "split on clause [4, 27, 33, 37, 66]",
+     "lrat_bytes": 45616910,
+     "units": [
+      61,
+      3,
+      23
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.91,
+     "cnf_sha256": "ac54c563d57fa986b08c8524c546e12e32f4fc3c3298ba819f8b1316aca0f46a",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.44,
+     "lrat_bytes": 19047370,
+     "lrat_sha256": "a14c1125227027b7a1d4ecfbdf3b91b8fe9b294ed88f43457da27bb2ad9390f2",
+     "units": [
+      61,
+      3,
+      23,
+      4
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.74,
+     "cnf_sha256": "b64ba60425d83e7af366928f38769287d262efe6adc9ed2662ef536d92fd603a",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.15,
+     "lrat_bytes": 14598580,
+     "lrat_sha256": "6560c5701d4e5c33f73a80df04d9133ed1456c292cf93a6728e2deb2c53439c2",
+     "units": [
+      61,
+      3,
+      23,
+      27
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 3.71,
+     "cnf_sha256": "aa3465f17412788bff3a3d11277125375d086d53efe51bf0368b17512e812de8",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.99,
+     "lrat_bytes": 17298681,
+     "lrat_sha256": "f52255a26aef585c41b7d7e6c92f766abff8e2fb2ebb1ab46756ddb6e05e25e4",
+     "units": [
+      61,
+      3,
+      23,
+      33
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "4200cd18b302346ccfd43abaefd80c26f1cf979f5f8030fb0baecd3cd11fc522",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.35,
+     "lrat_bytes": 412,
+     "lrat_sha256": "d53bd2f814e09b1379d66a736e03ddd5d2a0207f3be11ba842c171593dc724d2",
+     "units": [
+      61,
+      3,
+      23,
+      37
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 6.14,
+     "cnf_sha256": "57dfd4b5550cfbe34785ac0c34df16f813ad00e53263e3b3ef12f07d8283e148",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.47,
+     "lrat_bytes": 28747862,
+     "lrat_sha256": "a6e38b1deb28bc915a422ec96076a9964407e39318c062fa092be971381105c9",
+     "units": [
+      61,
+      3,
+      23,
+      66
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.22,
+     "cnf_sha256": "83e777f12f29a957c5d9905fcdb029b618183943118872c1aba5e651aad9bd59",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.13,
+     "lrat_bytes": 23403079,
+     "lrat_sha256": "b4cd634bace6e905fc3fe7cbd814dd98d804e3f0f1ffb3ba3f063f0ae892c88b",
+     "units": [
+      61,
+      3,
+      33
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "c26bd6ec18d2efc3987781dd6f65b3765d0d0b8232e6852f2f69f652fce97c4b",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.35,
+     "lrat_bytes": 412,
+     "lrat_sha256": "95c0d357bd9c372290e7adc3aeb07734b1eae6d7f8c5466d393cd6bc22b27784",
+     "units": [
+      61,
+      3,
+      37
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 11.3,
+     "cnf_sha256": "aced4bce007c7e82946a845e9f6c137e6a145da22fb5c25c52b093f890e8a19f",
+     "lean": "split on clause [4, 27, 33, 37, 66]",
+     "lrat_bytes": 55120059,
+     "units": [
+      61,
+      3,
+      61
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.46,
+     "cnf_sha256": "f73f3633a08ae0148591d0fee24bae055856ea57017037707d8af86169951727",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.35,
+     "lrat_bytes": 25008080,
+     "lrat_sha256": "ed1d513a21909edc795a8ca4c01cf4654e7f0498c66e7f581e18f94f50515bcb",
+     "units": [
+      61,
+      3,
+      61,
+      4
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.88,
+     "cnf_sha256": "1fe499b67931acaf308a5cea707f61b17fa511eeddb19917a8d7b20909b4b5a4",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.37,
+     "lrat_bytes": 23712724,
+     "lrat_sha256": "e0ff4d3b1a381cf4b4199e4358cb991d6e0e5563878fbfd203d0e91ff9980e1a",
+     "units": [
+      61,
+      3,
+      61,
+      27
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 5.08,
+     "cnf_sha256": "f447b7e0681707c969ef7ec7f2d47cf4746c885d3fa5b93da1f96d4a92fcef0b",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.16,
+     "lrat_bytes": 23403082,
+     "lrat_sha256": "235960e6c5be55524bfb85d44f329371deb6e10e6848f35ef53fb9db1ac54fd1",
+     "units": [
+      61,
+      3,
+      61,
+      33
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "e958ee795a2b1f5b22ec8fd8f80f83a66094f574bfe435d780da256ae3412528",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.37,
+     "lrat_bytes": 415,
+     "lrat_sha256": "9aa7c0faa2be0bd28f8723cdf7daab936e000a2c9381597e6ed3be50fcfda08d",
+     "units": [
+      61,
+      3,
+      61,
+      37
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 8.25,
+     "cnf_sha256": "48fe92694953b94fd2d7c4408c22ad9a4e5f8cf0f30ea2d95521972bd6699bf6",
+     "lean": "NOT RUN (proof too large, split depth exhausted)",
+     "lrat_bytes": 39981668,
+     "units": [
+      61,
+      3,
+      61,
+      66
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 4.05,
+     "cnf_sha256": "c9d526112d30bd3706efda76f8ffd0bdd99c7c0bf4879a6a4179d7ff3fd8f5d9",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 2.06,
+     "lrat_bytes": 18136382,
+     "lrat_sha256": "a550b2405deba306d043b1d0c6b65dd6b92956439c2f4209927a46098461f7e3",
+     "units": [
+      61,
+      25
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "ced58fc830670ebdf03db87e2aae195a92098aea1ae4dbe69f446862137f2b39",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.37,
+     "lrat_bytes": 412,
+     "lrat_sha256": "ec0353c57d643c392bfc4d180d9e9959f3b31bbf52c57ed2e013f128347ba4bf",
+     "units": [
+      61,
+      29
+     ]
+    },
+    {
+     "cadical": "UNSATISFIABLE",
+     "cadical_cpu_s": 0.01,
+     "cnf_sha256": "8f4aba97b388af1999357103101e9ae799563ac59540191f2c7cb3a74ccbc8b3",
+     "lean": "VERIFIED",
+     "lean_cpu_s": 1.37,
+     "lrat_bytes": 412,
+     "lrat_sha256": "afca7ccefa17935c6b3d9306f4469d54d7ef0de9d33d6f3af0709a4257454f5a",
+     "units": [
+      61,
+      37
+     ]
+    },
+    {
+     "lean": "NOT RUN (time budget)",
+     "units": [
+      61,
+      66
+     ]
+    }
+   ],
+   "cpu_s": 103.47,
+   "note": "the single proof (121547184 bytes) exceeds --lean-max-bytes (30000000); checked by case split",
+   "split_clauses": [
+    [
+     1,
+     21,
+     29,
+     37,
+     61
+    ],
+    [
+     3,
+     25,
+     29,
+     37,
+     66
+    ],
+    [
+     2,
+     23,
+     33,
+     37,
+     61
+    ],
+    [
+     4,
+     27,
+     33,
+     37,
+     66
+    ]
+   ],
+   "verdict": "INCOMPLETE: 52 cases VERIFIED, 0 rejected, 5 not run"
+  },
+  "m": [
+   2,
+   2,
+   2,
+   2,
+   5
+  ],
+  "make_certs options": "--stages cases --presplit 2 --time-budget 360",
+  "single proof": {
+   "cpu_s": 23.87,
+   "proof": "proofs/enc2_2_2_2_2_5_zero_tc.cadical.lrat",
+   "proof_bytes": 121547184,
+   "proof_format": "binary LRAT",
+   "proof_sha256": "a55f0c7093eaa1a74e9aa5751dadda1f6a47fd7fac825658fa8ec25e2e20f0e2",
+   "status": "UNSATISFIABLE",
+   "wall_s": 23.88
+  }
+ }
+]

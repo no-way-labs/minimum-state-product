@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the coverage manifest (C1, C2 records) for
-Appendix C of the paper.
+Appendix B of the paper.
 
 Writes `coverage_manifest.json` adjacent to this script. Downstream
 search-driver runs augment this manifest with C3 (candidate good

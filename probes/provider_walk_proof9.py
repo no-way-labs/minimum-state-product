@@ -66,7 +66,7 @@ Let me verify computationally that no walk with ALL binary excursions two-sided
 exists under our constraints.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def all_excursions_two_sided(word, ms, n):

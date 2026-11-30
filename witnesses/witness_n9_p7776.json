@@ -243,5 +243,5 @@
 0
 ],
 "cycle_length": 64,
-"provenance": "probes/satlab/seeded_core.py --src paper2:n8 --keep 1,2,3 --newms 2,2,3,4,3,3,3,3,2 --offset 1 --bits 9, run from probes/satlab/ (the seed paper2:n8 is witness_n8 in docs/verify_witnesses.py; result row in probes/satlab/results/results_core_n8_n9.jsonl); kissat 4.0.4; 2026-11-29"
+"provenance": "seeded_core.py --src paper2:n8 --keep 1,2,3 --newms 2,2,3,4,3,3,3,3,2 --offset 1 --bits 9; kissat 4.0.4; 2026-11-29"
 }

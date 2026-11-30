@@ -18,7 +18,7 @@ For each system the script
   5. builds the forced-NG digraph from the rule entries visited on the good
      cycle only and checks that its sink kernel is empty.
 
-Step 5 follows the definition of the Axis C detector in the paper.  NG is
+Step 5 follows the definition of the Axis C detector in the companion note.  NG is
 the set of configurations that are not on the cycle.  detOf maps (site,
 left, self, right) to the next value of that site, read off every cycle
 configuration for every site, moves and stays alike.  There is an edge

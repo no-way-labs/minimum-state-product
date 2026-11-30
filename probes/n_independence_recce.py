@@ -18,7 +18,7 @@ If true, then Φ_full(b1) = Φ_full(b2) iff fc_boundary(b1) = fc_boundary(b2).
 And transitions preserving Φ_full = transitions preserving fc_boundary.
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from collections import defaultdict, deque
 

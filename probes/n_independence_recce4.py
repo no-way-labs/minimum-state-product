@@ -14,7 +14,7 @@ This is a UNIVERSAL claim, much easier than the existential claim for mixed edge
 The universal claim follows if: max boundary-reachable fc from destination < from source.
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from collections import defaultdict, deque
 

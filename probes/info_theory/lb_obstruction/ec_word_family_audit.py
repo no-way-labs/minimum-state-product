@@ -8,10 +8,10 @@ import os
 import sys
 
 
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
-LB_DIR = os.path.join(REPO_ROOT, "paper2_dev_010", "info_theory", "lb_obstruction")
-CLAUDE_DIR = os.path.join(REPO_ROOT, "paper2_dev_010", "claude")
-for path in [LB_DIR, CLAUDE_DIR]:
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+LB_DIR = os.path.join(REPO_ROOT, "probes", "info_theory", "lb_obstruction")
+PROBES_DIR = os.path.join(REPO_ROOT, "probes")
+for path in [LB_DIR, PROBES_DIR]:
     if path not in sys.path:
         sys.path.insert(0, path)
 

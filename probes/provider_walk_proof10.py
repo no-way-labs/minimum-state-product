@@ -120,7 +120,7 @@ it visits all n-1 procs.
 """
 
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def verify_both_sided_visits_all(n=5, ms=None):

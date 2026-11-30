@@ -1,0 +1,85 @@
+{
+ "failures": 0,
+ "rows": [
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    2,
+    2
+   ],
+   "product": 8
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "SAT",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    2,
+    2,
+    3
+   ],
+   "product": 24
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "SAT",
+    "M2 free/tc": "SAT",
+    "M2 min/tc": "SAT",
+    "M2 min/unary": "SAT",
+    "M2 zero/tc": "SAT",
+    "M2 zero/unary": "SAT",
+    "M3": "t/o",
+    "M3 base": "SAT"
+   },
+   "m": [
+    2,
+    2,
+    2,
+    3,
+    4
+   ],
+   "product": 96
+  },
+  {
+   "agree": true,
+   "answers": {
+    "M1": "UNSAT",
+    "M2 free/tc": "UNSAT",
+    "M2 min/tc": "UNSAT",
+    "M2 min/unary": "UNSAT",
+    "M2 zero/tc": "UNSAT",
+    "M2 zero/unary": "UNSAT",
+    "M3": "UNSAT",
+    "M3 base": "UNSAT"
+   },
+   "m": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "product": 16
+  }
+ ]
+}

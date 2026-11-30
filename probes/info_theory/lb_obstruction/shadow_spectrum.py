@@ -10,11 +10,11 @@ import sys
 import numpy as np
 
 
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
-INFO_DIR = os.path.join(REPO_ROOT, "paper2_dev_010", "info_theory")
-CLAUDE_DIR = os.path.join(REPO_ROOT, "paper2_dev_010", "claude")
-DOCS_DIR = os.path.join(REPO_ROOT, "paper2_dev_010", "docs")
-for path in [INFO_DIR, CLAUDE_DIR, DOCS_DIR]:
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+INFO_DIR = os.path.join(REPO_ROOT, "probes", "info_theory")
+PROBES_DIR = os.path.join(REPO_ROOT, "probes")
+DOCS_DIR = os.path.join(REPO_ROOT, "docs")
+for path in [INFO_DIR, PROBES_DIR, DOCS_DIR]:
     if path not in sys.path:
         sys.path.insert(0, path)
 

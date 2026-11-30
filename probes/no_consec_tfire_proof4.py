@@ -832,7 +832,7 @@ def check_fc_parity():
     on the cycle structure. Let me check known systems.
     """
     import sys
-    sys.path.insert(0, 'claude')
+    sys.path.insert(0, 'probes')
 
     # Check the CLB (CUP-2) construction at n=9
     # From MEMORY: CUP-2 has ms = (2,3,...,3,2), cycle length 3n-2.

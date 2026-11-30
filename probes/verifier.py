@@ -8,6 +8,17 @@ Verifies the 5 Dijkstra properties for a token ring system:
 4. Convergence: no cycle of bad configurations exists
 5. Fairness: the good-config cycle visits every processor
 
+What verify_system tests.  It looks for a cycle of configurations with
+exactly one privileged processor each, takes as good set that cycle together
+with the single-privilege configurations whose moves lead into it, and tests
+the five properties above for this good set.  Property (6) of the paper (every
+good configuration is reachable from every other one) is not tested
+separately.  When the routine accepts, the returned cycle taken alone as the
+good set has properties (1) to (6): a single-privilege configuration that
+leads into the cycle has one move, toward the cycle, and therefore lies on no
+cycle of configurations outside it.  The result holds both sets
+('good_configs' and 'cycle').
+
 Given n processors with state counts (m_0, ..., m_{n-1}), each processor
 P_i has a transition function f_i(L, S, R) -> S' where L, S, R are the
 states of the left neighbor, self, and right neighbor.

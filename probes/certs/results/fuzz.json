@@ -1,0 +1,10 @@
+{
+ "M3 undecided (time limit)": 0,
+ "agreed": {
+  "SAT": 218,
+  "UNSAT": 82
+ },
+ "disagreements": [],
+ "instances": 300,
+ "seed": 20261129
+}

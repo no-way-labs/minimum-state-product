@@ -1,0 +1,10 @@
+2,2,2,2      product 16  rule entries per processor [8, 8, 8, 8]  rule families 4294967296  = 10^9.6
+2,2,2,2,2    product 32  rule entries per processor [8, 8, 8, 8, 8]  rule families 1099511627776  = 10^12.0
+2,2,2,2,3    product 48  rule entries per processor [12, 8, 8, 12, 12]  rule families 584325558976905216  = 10^17.8
+2,2,2,2,4    product 64  rule entries per processor [16, 8, 8, 16, 16]  rule families 1208925819614629174706176  = 10^24.1
+2,2,2,3,3    product 72  rule entries per processor [12, 8, 12, 18, 18]  rule families 644651549905658471635746816  = 10^26.8
+2,2,3,2,3    product 72  rule entries per processor [12, 12, 12, 18, 12]  rule families 1242138237552981939585024  = 10^24.1
+2,2,2,2,5    product 80  rule entries per processor [20, 8, 8, 20, 20]  rule families 6871947673600000000000000000000  = 10^30.8
+2,2,2,2,2,2  product 64  rule entries per processor [8, 8, 8, 8, 8, 8]  rule families 281474976710656  = 10^14.4
+2,2,2,2,2,3  product 96  rule entries per processor [12, 8, 8, 8, 12, 12]  rule families 149587343098087735296  = 10^20.2
+2,2,2,2,2,4  product 128 rule entries per processor [16, 8, 8, 8, 16, 16]  rule families 309485009821345068724781056  = 10^26.5

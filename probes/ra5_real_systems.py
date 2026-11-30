@@ -16,7 +16,7 @@ This means:
 """
 
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 import random
 from collections import defaultdict

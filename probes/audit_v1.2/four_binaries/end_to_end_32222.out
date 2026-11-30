@@ -1,0 +1,5 @@
+state vector (3, 2, 2, 2, 2); blocks of four binaries start at [1]
+enumeration complete: True; search nodes: 3545; time 0.0 s
+cycles: 116; lengths: {10: 20, 11: 44, 12: 24, 14: 28}
+moves of P_2 of the first block per cycle (number of traversals): {2: 116}
+(cycle, block) pairs checked: 116; passed: 116; failed: 0; direction LR/RL: {'LR': 58, 'RL': 58}

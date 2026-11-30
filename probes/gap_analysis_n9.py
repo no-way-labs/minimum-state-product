@@ -6,7 +6,7 @@ transitions, and verify the bridge theorem (CF boundary-changing → in 617-edge
 Also: find a 6-tuple-level function that captures the CF/gap distinction.
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from collections import deque, Counter
 

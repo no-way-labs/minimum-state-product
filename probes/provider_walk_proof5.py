@@ -11,7 +11,7 @@ Let me check: what if we generalize the provider to allow any proc
 on the active side whose fire count is a multiple of m_p?
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def check_provider_generalized(word, ms, n):

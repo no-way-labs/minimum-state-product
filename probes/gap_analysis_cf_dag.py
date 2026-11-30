@@ -6,7 +6,7 @@ If so, compute its rank and project to the 6-tuple.
 Also compute Φ_full (max fc over TP-preserving paths) and compare with FutureFc.
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from collections import deque, Counter, defaultdict
 

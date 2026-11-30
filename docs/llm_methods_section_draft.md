@@ -5,7 +5,7 @@ Source for a future methods section / appendix in
 in-flight major revision lands; this file captures findings + proposed
 structure so the draft can be lifted straight into .tex when the time comes.
 
-Counts computed 2026-04-24 against this shipped artifact (STAGE tree),
+Counts computed 2026-04-24 against this shipped artifact (release tree),
 excluding `.lake/`, `attic/`/`Attic/`, and `__pycache__/`. The commit-count
 row is measured against the full private research tree the artifact was
 curated from.

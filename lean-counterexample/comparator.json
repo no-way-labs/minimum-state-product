@@ -1,0 +1,33 @@
+{
+  "challenge_module": "TokenRing.Challenge",
+  "solution_module": "TokenRing",
+  "theorem_names": [
+    "TokenRing.UpperBounds.upper_bound_3",
+    "TokenRing.UpperBounds.upper_bound_4",
+    "TokenRing.UpperBounds.upper_bound_5",
+    "TokenRing.UpperBounds.upper_bound_6",
+    "TokenRing.UpperBounds.upper_bound_7",
+    "TokenRing.UpperBounds.upper_bound_8",
+    "TokenRing.UpperBounds.upper_bound_9",
+    "TokenRing.UpperBounds.upper_bound_10",
+    "TokenRing.UpperBounds.strip_4",
+    "TokenRing.UpperBounds.strip_5",
+    "TokenRing.UpperBounds.strip_6",
+    "TokenRing.UpperBounds.strip_7",
+    "TokenRing.UpperBounds.strip_8",
+    "TokenRing.UpperBounds.strip_9",
+    "TokenRing.UpperBounds.strip_10",
+    "TokenRing.UpperBounds.strip_clb_5",
+    "TokenRing.UpperBounds.strip_clb_6",
+    "TokenRing.UpperBounds.strip_clb_7",
+    "TokenRing.UpperBounds.strip_clb_8",
+    "TokenRing.UpperBounds.strip_clb_9",
+    "TokenRing.UpperBounds.strip_clb_10",
+    "TokenRing.N9.claimedLowerBound_false",
+    "TokenRing.N10.claimedLowerBound_false"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

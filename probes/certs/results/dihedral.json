@@ -1,0 +1,382 @@
+{
+ "classes": [
+  {
+   "answers": {
+    "2,2,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ]
+   },
+   "class": [
+    2,
+    2,
+    2
+   ],
+   "constant on the class": true,
+   "members": 1,
+   "mutant images with unchanged verdict": "220/220",
+   "n": 3,
+   "witness images (rotations, reflections, relabellings) valid": "11/11"
+  },
+  {
+   "answers": {
+    "2,2,3": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "2,3,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "3,2,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ]
+   },
+   "class": [
+    2,
+    2,
+    3
+   ],
+   "constant on the class": true,
+   "members": 3,
+   "mutant images with unchanged verdict": "660/660",
+   "n": 3,
+   "witness images (rotations, reflections, relabellings) valid": "33/33"
+  },
+  {
+   "answers": {
+    "2,2,4": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "2,4,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "4,2,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ]
+   },
+   "class": [
+    2,
+    2,
+    4
+   ],
+   "constant on the class": true,
+   "members": 3,
+   "mutant images with unchanged verdict": "660/660",
+   "n": 3,
+   "witness images (rotations, reflections, relabellings) valid": "33/33"
+  },
+  {
+   "answers": {
+    "2,3,3": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "3,2,3": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "3,3,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ]
+   },
+   "class": [
+    2,
+    3,
+    3
+   ],
+   "constant on the class": true,
+   "members": 3,
+   "mutant images with unchanged verdict": "660/660",
+   "n": 3,
+   "witness images (rotations, reflections, relabellings) valid": "33/33"
+  },
+  {
+   "answers": {
+    "2,2,5": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "2,5,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "5,2,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ]
+   },
+   "class": [
+    2,
+    2,
+    5
+   ],
+   "constant on the class": true,
+   "members": 3,
+   "mutant images with unchanged verdict": "660/660",
+   "n": 3,
+   "witness images (rotations, reflections, relabellings) valid": "33/33"
+  },
+  {
+   "answers": {
+    "2,2,6": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "2,6,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "6,2,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ]
+   },
+   "class": [
+    2,
+    2,
+    6
+   ],
+   "constant on the class": true,
+   "members": 3,
+   "mutant images with unchanged verdict": "660/660",
+   "n": 3,
+   "witness images (rotations, reflections, relabellings) valid": "33/33"
+  },
+  {
+   "answers": {
+    "2,3,4": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "2,4,3": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "3,2,4": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "3,4,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "4,2,3": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "4,3,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ]
+   },
+   "class": [
+    2,
+    3,
+    4
+   ],
+   "constant on the class": true,
+   "members": 6,
+   "mutant images with unchanged verdict": "1320/1320",
+   "n": 3,
+   "witness images (rotations, reflections, relabellings) valid": "66/66"
+  },
+  {
+   "answers": {
+    "3,3,3": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ]
+   },
+   "class": [
+    3,
+    3,
+    3
+   ],
+   "constant on the class": true,
+   "members": 1,
+   "mutant images with unchanged verdict": "220/220",
+   "n": 3,
+   "witness images (rotations, reflections, relabellings) valid": "11/11"
+  },
+  {
+   "answers": {
+    "2,2,2,2": [
+     "UNSAT",
+     "UNSAT",
+     "UNSAT"
+    ]
+   },
+   "class": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "constant on the class": true,
+   "members": 1,
+   "mutant images with unchanged verdict": "0/0",
+   "n": 4,
+   "witness images (rotations, reflections, relabellings) valid": "0/0"
+  },
+  {
+   "answers": {
+    "2,2,2,3": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "2,2,3,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "2,3,2,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "3,2,2,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ]
+   },
+   "class": [
+    2,
+    2,
+    2,
+    3
+   ],
+   "constant on the class": true,
+   "members": 4,
+   "mutant images with unchanged verdict": "1040/1040",
+   "n": 4,
+   "witness images (rotations, reflections, relabellings) valid": "52/52"
+  },
+  {
+   "answers": {
+    "2,2,2,4": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "2,2,4,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "2,4,2,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "4,2,2,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ]
+   },
+   "class": [
+    2,
+    2,
+    2,
+    4
+   ],
+   "constant on the class": true,
+   "members": 4,
+   "mutant images with unchanged verdict": "1040/1040",
+   "n": 4,
+   "witness images (rotations, reflections, relabellings) valid": "52/52"
+  },
+  {
+   "answers": {
+    "2,2,3,3": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "2,3,3,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "3,2,2,3": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "3,3,2,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ]
+   },
+   "class": [
+    2,
+    2,
+    3,
+    3
+   ],
+   "constant on the class": true,
+   "members": 4,
+   "mutant images with unchanged verdict": "1040/1040",
+   "n": 4,
+   "witness images (rotations, reflections, relabellings) valid": "52/52"
+  },
+  {
+   "answers": {
+    "2,3,2,3": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ],
+    "3,2,3,2": [
+     "SAT",
+     "SAT",
+     "SAT"
+    ]
+   },
+   "class": [
+    2,
+    3,
+    2,
+    3
+   ],
+   "constant on the class": true,
+   "members": 2,
+   "mutant images with unchanged verdict": "520/520",
+   "n": 4,
+   "witness images (rotations, reflections, relabellings) valid": "26/26"
+  }
+ ],
+ "problems": 0
+}

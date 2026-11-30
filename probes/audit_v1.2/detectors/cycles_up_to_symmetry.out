@@ -1,0 +1,19 @@
+records: 97, candidate records: 87, classes of the corpus file: {'at_clb': 6, 'at_smallN': 4, 'sub': 78, 'sub_n9table7': 9}
+all candidate records: 87 records, 54 distinct sequences, 47 cycles up to symmetry; LP-feasible: 83 records, 50 sequences, 43 up to symmetry
+  n = 5: 8 records, 7 distinct sequences, 5 cycles up to symmetry; LP-feasible: 8 records, 7 sequences, 5 up to symmetry
+  n = 6: 7 records, 7 distinct sequences, 7 cycles up to symmetry; LP-feasible: 7 records, 7 sequences, 7 up to symmetry
+  n = 7: 4 records, 4 distinct sequences, 4 cycles up to symmetry; LP-feasible: 4 records, 4 sequences, 4 up to symmetry
+  n = 8: 59 records, 27 distinct sequences, 23 cycles up to symmetry; LP-feasible: 59 records, 27 sequences, 23 up to symmetry
+  n = 9: 9 records, 9 distinct sequences, 8 cycles up to symmetry; LP-feasible: 5 records, 5 sequences, 4 up to symmetry
+core records (n = 5, 6, 7): 19 records, 18 distinct sequences, 16 cycles up to symmetry; LP-feasible: 19 records, 18 sequences, 16 up to symmetry
+candidate records at n <= 8: 78 records, 45 distinct sequences, 39 cycles up to symmetry; LP-feasible: 78 records, 45 sequences, 39 up to symmetry
+
+records per sequence, largest first: [19, 7, 5, 3, 2]
+largest group: 19 records at n = 8, L = 16, states used [0, 1], state vectors (2, 2, 2, 2, 2, 2, 2, 2) ... (2, 2, 2, 2, 2, 2, 2, 20)
+
+distinct sequences that are one cycle up to symmetry (record ids and state vectors):
+   [[(10, (2, 3, 2, 2, 3))], [(5, (2, 2, 2, 3, 2))], [(7, (2, 2, 3, 2, 2))]]
+   [[(71, (2, 2, 2, 2, 3, 2, 2, 4))], [(64, (2, 2, 2, 2, 2, 3, 2, 3)), (65, (2, 2, 2, 2, 2, 3, 2, 6))], [(75, (2, 2, 2, 3, 2, 2, 2, 5))]]
+   [[(69, (2, 2, 2, 2, 2, 4, 2, 4))], [(74, (2, 2, 2, 2, 4, 2, 2, 5))]]
+   [[(72, (2, 2, 2, 2, 3, 2, 3, 4))], [(81, (2, 2, 3, 2, 3, 4, 2, 3))]]
+   [[(88, (2, 2, 2, 3, 2, 3, 6, 3, 3))], [(89, (2, 2, 3, 2, 3, 6, 3, 2, 3))]]

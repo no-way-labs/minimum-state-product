@@ -9,8 +9,8 @@ import os
 import sys
 
 
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
-DOCS_DIR = os.path.join(REPO_ROOT, "paper2_dev_010", "docs")
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+DOCS_DIR = os.path.join(REPO_ROOT, "docs")
 for path in [DOCS_DIR]:
     if path not in sys.path:
         sys.path.insert(0, path)

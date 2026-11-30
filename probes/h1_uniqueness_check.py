@@ -3,7 +3,7 @@ Check H-1 Uniqueness: do consecutive firings at same proc happen in good cycles?
 If so, is the stated theorem false?
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from verifier import verify_system, verify_dijkstra_solution1, verify_dijkstra_solution3
 
 def get_good_cycle_info(ms, tables):

@@ -1,6 +1,11 @@
 """Self-contained verifier for self-stabilizing token ring witnesses.
 
-Checks all five Dijkstra properties:
+Checks the five properties below for a good set that is a single cycle of
+configurations with exactly one privileged processor each (the first such
+cycle found).  Such a good set also has property (6) of the paper: every good
+configuration is reachable from every other one.  A PASS therefore means that
+the system has the six properties of the paper with this cycle as good set.
+  0. (search) a closed cycle of single-privilege configurations exists
   1. Liveness: every configuration has at least one privileged processor
   2. Mutual exclusion: every good configuration has exactly one privileged processor
   3. Closure: every move from a good configuration leads to another good configuration
@@ -150,7 +155,7 @@ def verify(name, state_counts, rules):
 # === WITNESSES ===
 
 def witness_n4():
-    # M_4 = 32, state counts (2,2,2,4)
+    # product 32, state counts (2,2,2,4); M_4 = 24 (see witness_n4opt)
     return (2, 2, 2, 4), (
         {(0,0,0):1,(0,0,1):0,(0,1,0):1,(0,1,1):1,(1,0,0):0,(1,0,1):0,(1,1,0):0,(1,1,1):0,
          (2,0,0):0,(2,0,1):0,(2,1,0):0,(2,1,1):0,(3,0,0):0,(3,0,1):0,(3,1,0):0,(3,1,1):0},
@@ -215,7 +220,7 @@ def witness_n6():
     )
 
 def witness_n7():
-    # M_7 = 864, state counts (3,2,2,2,3,4,3)
+    # product 864 (M_7 <= 864), state counts (3,2,2,2,3,4,3)
     return (3, 2, 2, 2, 3, 4, 3), (
         {(0,0,0):1,(0,0,1):0,(0,1,0):2,(0,1,1):0,(0,2,0):2,(0,2,1):2,
          (1,0,0):1,(1,0,1):1,(1,1,0):1,(1,1,1):1,(1,2,0):2,(1,2,1):2,
@@ -242,7 +247,7 @@ def witness_n7():
     )
 
 def witness_n8():
-    # M_8 = 2592, state counts (2,2,3,4,3,3,2,3)
+    # product 2592 (M_8 <= 2592), state counts (2,2,3,4,3,3,2,3)
     return (2, 2, 3, 4, 3, 3, 2, 3), (
         {(0,0,0):1,(0,0,1):0,(0,1,0):1,(0,1,1):1,(1,0,0):0,(1,0,1):0,(1,1,0):1,(1,1,1):1,
          (2,0,0):0,(2,0,1):0,(2,1,0):0,(2,1,1):0},
@@ -275,11 +280,11 @@ def witness_n8():
 
 if __name__ == "__main__":
     witnesses = [
-        ("n=4, M_4=32", witness_n4),
+        ("n=4, product 32 (system on (2,2,2,4))", witness_n4),
         ("n=5, M_5=96", witness_n5),
         ("n=6, M_6=288", witness_n6),
-        ("n=7, M_7=864", witness_n7),
-        ("n=8, M_8=2592", witness_n8),
+        ("n=7, M_7 <= 864", witness_n7),
+        ("n=8, M_8 <= 2592", witness_n8),
     ]
     all_ok = True
     for name, wfn in witnesses:

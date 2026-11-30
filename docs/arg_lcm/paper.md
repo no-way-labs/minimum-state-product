@@ -1,5 +1,24 @@
 # ARG-LCM does not induce the $n=9$ phase transition
 
+> **Note of 2026-11-30 (v1.2).** This draft is a historical record. It was
+> written before the corrections and is not rewritten. It states claims of
+> v1.0 that are withdrawn:
+>
+> - "$M_n = 32 \cdot 3^{n-4}$ for $5 \leq n \leq 8$" is proved for $n = 5$
+>   only. For $n = 6, \ldots, 10$ the product $32 \cdot 3^{n-4}$ is an upper
+>   bound.
+> - "$M_n = 4 \cdot 3^{n-2}$ for $n \geq 9$" is false at $n = 9$ and
+>   $n = 10$, and the "phase transition" at $n = 9$ does not exist.
+> - "Every orientation of $\{2^3, 3^5, 4\}$ (product 7776) fails" is false:
+>   the state vector $(2,2,3,4,3,3,3,3,2)$ carries a valid system
+>   (`witnesses/witness_n9_p7776.json`, checked by
+>   `probes/satlab/verify_new_witnesses.py`).
+>
+> The question that the draft studies, why the family fails at $n = 9$,
+> therefore has no object. `CORRECTION.md` at the root of the repository
+> lists the withdrawn claims and also corrects the description of ARG's
+> statement used here. Do not cite this draft for a result.
+
 **Dispatch note.** *Draft.*
 
 ## Abstract

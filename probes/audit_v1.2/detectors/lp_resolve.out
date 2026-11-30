@@ -1,0 +1,76 @@
+python 3.13.2 | numpy 2.4.0 | scipy 1.17.0
+
+==================== 1-4. all 97 records
+  repository graph == graph of the printed definition (vertex list and edge list)  97
+  LP verdict == stored lp_feasible                                                 97
+  LP verdict == directed-cycle test                                                97
+  support size == stored lp_supp_size                                              97
+  edges of type other                                                              0
+  feasible 83 | infeasible 14
+  records with a flow value strictly between 0 and 1 in the returned optimum: 0
+  objective == -(support size) on every feasible record: True
+  infeasible records: objective [0.0] | support sizes [0]
+  LP without c_self edges: feasible on 83 of the 83 feasible records; feasible on 0 of the 14 infeasible records
+  feasible records with the same support size without c_self edges: 82 of 83; exceptions: [(86, (2, 3, 2, 3, 2, 3, 3, 3), 90, 84)]
+  feasible records with c_self in the support of the returned optimum: 24 of 83
+  n = 9 candidate records (support size with all edges / without c_self edges):
+     id 88 (2, 2, 2, 3, 2, 3, 6, 3, 3): feasible, objective -53.0, support 53 | without c_self: feasible, support 53
+     id 89 (2, 2, 3, 2, 3, 6, 3, 2, 3): feasible, objective -53.0, support 53 | without c_self: feasible, support 53
+     id 90 (2, 2, 3, 2, 6, 2, 3, 3, 3): feasible, objective -78.0, support 78 | without c_self: feasible, support 78
+     id 91 (2, 2, 3, 3, 2, 3, 4, 3, 3): feasible, objective -51.0, support 51 | without c_self: feasible, support 51
+     id 92 (2, 3, 2, 3, 2, 3, 2, 3, 6): feasible, objective -68.0, support 68 | without c_self: feasible, support 68
+     id 93 (2, 3, 2, 3, 2, 3, 3, 3, 4): infeasible, objective 0.0, support 0 | without c_self: infeasible, support 0
+     id 94 (2, 3, 2, 3, 3, 3, 2, 3, 4): infeasible, objective 0.0, support 0 | without c_self: infeasible, support 0
+     id 95 (2, 3, 2, 3, 3, 3, 2, 4, 3): infeasible, objective 0.0, support 0 | without c_self: infeasible, support 0
+     id 96 (2, 3, 2, 3, 3, 3, 3, 2, 4): infeasible, objective 0.0, support 0 | without c_self: infeasible, support 0
+
+==================== 3. the 29 records of tab:corpus-full: support of the optimum, this run against phaseW4_results.json
+     differs: id 17 (2, 3, 3, 2, 3, 2)  stored {'transport': 13, 'c_right': 7, 'c_self': 2}  this run {'transport': 12, 'c_self': 3, 'c_right': 7}
+  records with a different support histogram: 1 of 29
+  19 core records, this run, all edges: pooled support {'c_right': 213, 'transport': 421, 'c_left': 2, 'c_self': 6} of 642 = {'c_left': '0.31%', 'c_right': '33.18%', 'c_self': '0.93%', 'transport': '65.58%'}
+  19 core records, this run, c_self edges deleted: pooled support {'c_right': 213, 'transport': 427, 'c_left': 2} of 642 = {'c_left': '0.31%', 'c_right': '33.18%', 'transport': '66.51%'}
+  19 core records with c_self in the support, this run: [((2, 2, 3, 3, 2), {'c_self': 1, 'c_right': 7, 'transport': 8}), ((2, 2, 5, 2, 2), {'c_self': 1, 'c_right': 6, 'transport': 11}), ((2, 2, 3, 3, 3, 2), {'c_right': 6, 'transport': 15, 'c_self': 1}), ((2, 3, 3, 2, 3, 2), {'transport': 12, 'c_self': 3, 'c_right': 7})]
+
+==================== 5. reversal of the cycle, 19 core records
+  id  3 (2, 2, 2, 2, 2) L=10 forward edge types {'c_right': 20, 'transport': 20} | reversed: edge types {'c_left': 20, 'transport': 20}, counts of c_left and c_right exchanged: True | LP feasible; support forward {'c_right': 20, 'transport': 10}, reversed {'c_left': 20, 'transport': 10}, exchanged: True
+  id  4 (2, 2, 2, 2, 4) L=10 forward edge types {'c_right': 20, 'transport': 20} | reversed: edge types {'c_left': 20, 'transport': 20}, counts of c_left and c_right exchanged: True | LP feasible; support forward {'c_right': 20, 'transport': 10}, reversed {'c_left': 20, 'transport': 10}, exchanged: True
+  id  5 (2, 2, 2, 3, 2) L=14 forward edge types {'c_left': 4, 'c_right': 24, 'c_self': 4, 'transport': 28} | reversed sequence is not a candidate cycle (2 conflicting dictionary entries)
+  id  6 (2, 2, 2, 4, 2) L=14 forward edge types {'c_left': 1, 'c_right': 23, 'c_self': 2, 'transport': 34} | reversed sequence is not a candidate cycle (1 conflicting dictionary entries)
+  id  7 (2, 2, 3, 2, 2) L=14 forward edge types {'c_left': 4, 'c_right': 24, 'c_self': 4, 'transport': 28} | reversed sequence is not a candidate cycle (2 conflicting dictionary entries)
+  id  8 (2, 2, 3, 3, 2) L=16 forward edge types {'c_left': 10, 'c_right': 25, 'c_self': 5, 'transport': 36} | reversed sequence is not a candidate cycle (3 conflicting dictionary entries)
+  id  9 (2, 2, 5, 2, 2) L=18 forward edge types {'c_left': 5, 'c_right': 30, 'c_self': 6, 'transport': 42} | reversed sequence is not a candidate cycle (2 conflicting dictionary entries)
+  id 10 (2, 3, 2, 2, 3) L=14 forward edge types {'c_left': 4, 'c_right': 24, 'c_self': 4, 'transport': 28} | reversed sequence is not a candidate cycle (4 conflicting dictionary entries)
+  id 13 (2, 2, 2, 2, 2, 2) L=12 forward edge types {'c_right': 24, 'transport': 36} | reversed: edge types {'c_left': 24, 'transport': 36}, counts of c_left and c_right exchanged: True | LP feasible; support forward {'c_right': 21, 'transport': 15}, reversed {'c_left': 15, 'transport': 21}, exchanged: False
+  id 14 (2, 2, 2, 2, 6, 2) L=20 forward edge types {'c_left': 2, 'c_right': 31, 'c_self': 6, 'transport': 80} | reversed sequence is not a candidate cycle (1 conflicting dictionary entries)
+  id 15 (2, 2, 2, 5, 2, 2) L=20 forward edge types {'c_left': 5, 'c_right': 38, 'c_self': 9, 'transport': 72} | reversed sequence is not a candidate cycle (2 conflicting dictionary entries)
+  id 16 (2, 2, 3, 3, 3, 2) L=22 forward edge types {'c_left': 13, 'c_right': 34, 'c_self': 11, 'transport': 87} | reversed sequence is not a candidate cycle (3 conflicting dictionary entries)
+  id 17 (2, 3, 3, 2, 3, 2) L=22 forward edge types {'c_left': 16, 'c_right': 39, 'c_self': 25, 'transport': 88} | reversed sequence is not a candidate cycle (10 conflicting dictionary entries)
+  id 18 (2, 5, 2, 3, 2, 2) L=21 forward edge types {'c_left': 5, 'c_right': 38, 'c_self': 10, 'transport': 92} | reversed sequence is not a candidate cycle (8 conflicting dictionary entries)
+  id 19 (3, 2, 2, 4, 2, 2) L=17 forward edge types {'c_left': 1, 'c_right': 27, 'c_self': 4, 'transport': 73} | reversed sequence is not a candidate cycle (1 conflicting dictionary entries)
+  id 22 (2, 2, 2, 2, 2, 2, 2) L=14 forward edge types {'c_right': 28, 'transport': 56} | reversed: edge types {'c_left': 28, 'transport': 56}, counts of c_left and c_right exchanged: True | LP feasible; support forward {'c_right': 14, 'transport': 42}, reversed {'c_left': 14, 'transport': 42}, exchanged: True
+  id 23 (2, 3, 2, 2, 5, 2, 3) L=17 forward edge types {'c_right': 29, 'transport': 96} | reversed: edge types {'c_left': 29, 'transport': 96}, counts of c_left and c_right exchanged: True | LP feasible; support forward {'c_right': 14, 'transport': 54}, reversed {'c_left': 14, 'transport': 54}, exchanged: True
+  id 24 (2, 4, 2, 3, 2, 2, 3) L=17 forward edge types {'c_right': 29, 'transport': 96} | reversed: edge types {'c_left': 29, 'transport': 96}, counts of c_left and c_right exchanged: True | LP feasible; support forward {'c_right': 14, 'transport': 54}, reversed {'c_left': 14, 'transport': 54}, exchanged: True
+  id 25 (3, 2, 2, 2, 2, 3, 4) L=16 forward edge types {'c_right': 28, 'transport': 82} | reversed: edge types {'c_left': 28, 'transport': 82}, counts of c_left and c_right exchanged: True | LP feasible; support forward {'c_right': 14, 'transport': 50}, reversed {'c_left': 14, 'transport': 50}, exchanged: True
+  reversed sequence is a candidate cycle on 7 of 19; edge-type counts exchanged on 7 of these; support counts exchanged on 6 of these
+
+==================== 6. the three variants of the construction in the wave-3 driver (v2a, v2b, v2c), 11 records
+  v2a: [((2, 3, 3, 3, 2), 'infeasible', 178), ((2, 3, 3, 3, 3, 2), 'infeasible', 277), ((2, 3, 3, 3, 3, 3, 2), 'infeasible', 400), ((2, 3, 3, 3, 3, 3, 3, 2), 'infeasible', 547), ((2, 3, 3, 3, 3, 3, 3, 3, 2), 'infeasible', 718), ((2, 3, 3, 3, 3, 3, 3, 3, 3, 2), 'infeasible', 913), ((2, 2, 2, 2, 2), 'feasible', 40), ((2, 2, 2, 2, 4), 'feasible', 40), ((2, 2, 2, 3, 2), 'feasible', 72), ((2, 2, 2, 4, 2), 'feasible', 64), ((2, 2, 3, 2, 2), 'feasible', 72)]
+  v2b: [((2, 3, 3, 3, 2), 'infeasible', 70), ((2, 3, 3, 3, 3, 2), 'infeasible', 113), ((2, 3, 3, 3, 3, 3, 2), 'infeasible', 168), ((2, 3, 3, 3, 3, 3, 3, 2), 'infeasible', 235), ((2, 3, 3, 3, 3, 3, 3, 3, 2), 'infeasible', 314), ((2, 3, 3, 3, 3, 3, 3, 3, 3, 2), 'infeasible', 405), ((2, 2, 2, 2, 2), 'feasible', 40), ((2, 2, 2, 2, 4), 'feasible', 48), ((2, 2, 2, 3, 2), 'feasible', 60), ((2, 2, 2, 4, 2), 'feasible', 60), ((2, 2, 3, 2, 2), 'feasible', 60)]
+  v2c: [((2, 3, 3, 3, 2), 'infeasible', 86), ((2, 3, 3, 3, 3, 2), 'infeasible', 160), ((2, 3, 3, 3, 3, 3, 2), 'infeasible', 254), ((2, 3, 3, 3, 3, 3, 3, 2), 'infeasible', 368), ((2, 3, 3, 3, 3, 3, 3, 3, 2), 'infeasible', 502), ((2, 3, 3, 3, 3, 3, 3, 3, 3, 2), 'infeasible', 656), ((2, 2, 2, 2, 2), 'feasible', 40), ((2, 2, 2, 2, 4), 'feasible', 40), ((2, 2, 2, 3, 2), 'feasible', 66), ((2, 2, 2, 4, 2), 'feasible', 66), ((2, 2, 3, 2, 2), 'feasible', 66)]
+  runs 33; verdicts that differ from the unperturbed graph: 0
+
+==================== 7. the ten valid-system records rebuilt with the builders of the wave-4 driver
+  w5: ms=[2, 2, 2, 3, 4] prod=96 L=18
+  w6: ms=[2, 2, 2, 4, 3, 3] prod=288 L=35
+  w7: ms=[3, 2, 2, 2, 3, 4, 3] prod=864 L=52
+  w8: ms=[2, 2, 3, 4, 3, 3, 2, 3] prod=2592 L=55
+  absorber (docs/verify_witnesses.py) n=5 (2, 2, 2, 3, 4): verify_system valid (builder), good cycle equal to the corpus cycle: True, rule table equal: True (84 entries)
+  absorber (docs/verify_witnesses.py) n=6 (2, 2, 2, 4, 3, 3): verify_system valid (builder), good cycle equal to the corpus cycle: True, rule table equal: True (114 entries)
+  absorber (docs/verify_witnesses.py) n=7 (3, 2, 2, 2, 3, 4, 3): verify_system valid (builder), good cycle equal to the corpus cycle: True, rule table equal: True (146 entries)
+  absorber (docs/verify_witnesses.py) n=8 (2, 2, 3, 4, 3, 3, 2, 3): verify_system valid (builder), good cycle equal to the corpus cycle: True, rule table equal: True (168 entries)
+  ternary strip (build_clb_witness_v2) n=5 (2, 3, 3, 3, 2): verify_system valid (builder), good cycle equal to the corpus cycle: True, rule table equal: True (87 entries)
+  ternary strip (build_clb_witness_v2) n=6 (2, 3, 3, 3, 3, 2): verify_system valid (builder), good cycle equal to the corpus cycle: True, rule table equal: True (114 entries)
+  ternary strip (build_clb_witness_v2) n=7 (2, 3, 3, 3, 3, 3, 2): verify_system valid (builder), good cycle equal to the corpus cycle: True, rule table equal: True (141 entries)
+  ternary strip (build_clb_witness_v2) n=8 (2, 3, 3, 3, 3, 3, 3, 2): verify_system valid (builder), good cycle equal to the corpus cycle: True, rule table equal: True (168 entries)
+  ternary strip (build_clb_witness_v2) n=9 (2, 3, 3, 3, 3, 3, 3, 3, 2): verify_system valid (builder), good cycle equal to the corpus cycle: True, rule table equal: True (195 entries)
+  ternary strip (build_clb_witness_v2) n=10 (2, 3, 3, 3, 3, 3, 3, 3, 3, 2): verify_system valid (builder), good cycle equal to the corpus cycle: True, rule table equal: True (222 entries)

@@ -475,7 +475,7 @@ print("="*70)
 
 # Build the system and check convergence
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from verifier import verify_system
 
 # Build transition functions from forced entries + free entries

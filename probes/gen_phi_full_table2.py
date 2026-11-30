@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find the 1 bridge violation."""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 
 n = 9; ms, fs = build_system(n); N = 1

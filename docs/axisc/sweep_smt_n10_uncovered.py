@@ -17,7 +17,7 @@ HERE = "docs/lean_docs/paper_upgrade_3"
 sys.path.insert(0, HERE)
 sys.path.insert(0, "docs/lean_docs/paper_upgrade_1")
 sys.path.insert(0, "docs")
-sys.path.insert(0, "claude")
+sys.path.insert(0, "probes")
 
 from probe_cycle_smt import build_cycle_smt
 from probe_axis_c_forced_ng import analyze_record

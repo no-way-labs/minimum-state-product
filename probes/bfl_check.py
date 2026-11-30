@@ -17,7 +17,7 @@ import itertools
 import sys
 from collections import defaultdict
 
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from verifier import verify_system, all_configs, privileged_set, apply_move
 
 

@@ -5,7 +5,7 @@ nearby no-pivot multiset with product < 8748, we have a real counterexample
 and the non-consec theorem must be stated differently.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from verifier import verify_system, search_optimal
 
 N = 9

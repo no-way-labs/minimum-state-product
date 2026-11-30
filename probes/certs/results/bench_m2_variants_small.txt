@@ -1,0 +1,13 @@
+2,2,2,2,2    free  tc     UNSAT    vars   1256 clauses    6518  0.1 s
+2,2,2,2,2    free  unary  UNSAT    vars   1256 clauses    7478  0.1 s
+2,2,2,2,2    min   tc     UNSAT    vars   1256 clauses    7014  0.0 s
+2,2,2,2,2    min   unary  UNSAT    vars   1256 clauses    7974  0.1 s
+2,2,2,2,2    zero  tc     UNSAT    vars   1224 clauses    5830  0.0 s
+2,2,2,2,2    zero  unary  UNSAT    vars   1224 clauses    6790  0.0 s
+2,2,2,2,3    free  tc     UNSAT    vars   2716 clauses   16494  0.7 s
+2,2,2,2,3    free  unary  UNSAT    vars   2716 clauses   18702  0.7 s
+2,2,2,2,3    min   tc     UNSAT    vars   2716 clauses   17622  0.4 s
+2,2,2,2,3    min   unary  UNSAT    vars   2716 clauses   19830  0.7 s
+2,2,2,2,3    zero  tc     UNSAT    vars   2668 clauses   15030  0.1 s
+2,2,2,2,3    zero  unary  UNSAT    vars   2668 clauses   17238  0.1 s
+[bench done in 3 s, exit 0]

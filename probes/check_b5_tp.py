@@ -3,7 +3,7 @@
 If NOT, then within constant-TP, all interior moves are copy-neighbor,
 and the paper's (fc, Psi) argument works WITHOUT Phi_full."""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 
 n = 9; ms, fs = build_system(n)

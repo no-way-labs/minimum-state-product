@@ -1,0 +1,30 @@
+Sun Nov 29 11:35:53 PM EST 2026
+Linux HOST 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026 x86_64 GNU/Linux
+4
+MemTotal:       16244164 kB
+leanprover/lean4:v4.36.0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+bubblewrap 0.11.1
+git version 2.53.0
+beam-daemon
+cadical
+clang
+con-leche
+con-ron
+lake
+ld.lld
+lean
+lean-beam
+lean-beam-mcp
+lean4lean
+leanc
+leanchecker
+leanchecker-paranoid
+leanexport
+leanir
+leanmake
+leantar
+llvm-ar
+nanoda_bin
+Mon Nov 30 09:27:47 AM EST 2026

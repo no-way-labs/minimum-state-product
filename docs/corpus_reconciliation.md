@@ -1,8 +1,14 @@
 # §1.7 Corpus-count reconciliation — findings and paper-edit proposal
 
 **Status.** Closed. Canonical 97-record corpus assembled at
-`lean/docs/paper_upgrade_3/corpus_canonical.json`, overall hash
+`corpus_canonical.json` at the repository root, overall hash
 `f4b017b1f57687cc`.
+
+Note for v1.2. The directory `lean/docs/paper_upgrade_3/`, which this memo
+names below, is not part of the release. `corpus_canonical.json` is at the
+repository root. The scripts `consolidate_corpus.py` and `close_na.py` are
+not shipped. The checks of the corpus for v1.2 are in
+`probes/audit_v1.2/detectors/`.
 
 ## 0. Headline
 

@@ -9,7 +9,7 @@ If the combined graph is a DAG, we can define:
   cphiRank(c) = (combinedRank(boundary6(c), fc(c)), deepMidHopPotential(c))
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from collections import defaultdict, deque
 

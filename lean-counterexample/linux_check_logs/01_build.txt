@@ -1,0 +1,998 @@
+=== lake build TokenRing.Model
+✔ [2/3] Built TokenRing.Model (1.5s)
+Build completed successfully (3 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.Model"
+	User time (seconds): 0.56
+	System time (seconds): 0.21
+	Percent of CPU this job got: 46%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 501072
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1556
+	Minor (reclaiming a frame) page faults: 16425
+	Voluntary context switches: 4706
+	Involuntary context switches: 1760
+	Swaps: 0
+	File system inputs: 245248
+	File system outputs: 920
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.Small3
+ℹ [4/5] Built TokenRing.Small3 (707ms)
+info: TokenRing/Small3.lean:299:0: 'TokenRing.Small3.n3_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Small3.lean:300:0: 'TokenRing.Small3.M3_le_8' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.Small3"
+	User time (seconds): 0.64
+	System time (seconds): 0.12
+	Percent of CPU this job got: 88%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 495444
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 21
+	Minor (reclaiming a frame) page faults: 15964
+	Voluntary context switches: 1929
+	Involuntary context switches: 1890
+	Swaps: 0
+	File system inputs: 1344
+	File system outputs: 904
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.Small4
+ℹ [4/5] Built TokenRing.Small4 (1.0s)
+info: TokenRing/Small4.lean:313:0: 'TokenRing.Small4.n4_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Small4.lean:314:0: 'TokenRing.Small4.M4_le_24' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.Small4"
+	User time (seconds): 0.95
+	System time (seconds): 0.13
+	Percent of CPU this job got: 93%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 501680
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 15982
+	Voluntary context switches: 2024
+	Involuntary context switches: 2019
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1160
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.Small4P32
+ℹ [4/5] Built TokenRing.Small4P32 (1.0s)
+info: TokenRing/Small4P32.lean:310:0: 'TokenRing.Small4P32.n4_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Small4P32.lean:311:0: 'TokenRing.Small4P32.M4_le_32' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.Small4P32"
+	User time (seconds): 0.97
+	System time (seconds): 0.13
+	Percent of CPU this job got: 93%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 505880
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 16000
+	Voluntary context switches: 1923
+	Involuntary context switches: 1917
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1200
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.Absorber5
+ℹ [4/5] Built TokenRing.Absorber5 (1.9s)
+info: TokenRing/Absorber5.lean:341:0: 'TokenRing.Absorber5.n5_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Absorber5.lean:342:0: 'TokenRing.Absorber5.M5_le_96' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.Absorber5"
+	User time (seconds): 1.82
+	System time (seconds): 0.13
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 538940
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 16119
+	Voluntary context switches: 2075
+	Involuntary context switches: 2074
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1752
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.Absorber6
+ℹ [4/5] Built TokenRing.Absorber6 (4.8s)
+info: TokenRing/Absorber6.lean:387:0: 'TokenRing.Absorber6.n6_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Absorber6.lean:388:0: 'TokenRing.Absorber6.M6_le_288' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.Absorber6"
+	User time (seconds): 4.76
+	System time (seconds): 0.13
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 541376
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 18533
+	Voluntary context switches: 2426
+	Involuntary context switches: 2456
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2928
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.Absorber7
+ℹ [4/5] Built TokenRing.Absorber7 (13s)
+info: TokenRing/Absorber7.lean:488:0: 'TokenRing.Absorber7.n7_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Absorber7.lean:489:0: 'TokenRing.Absorber7.M7_le_864' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.Absorber7"
+	User time (seconds): 13.70
+	System time (seconds): 0.20
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.99
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 596104
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 35480
+	Voluntary context switches: 3368
+	Involuntary context switches: 3494
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 5496
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.Absorber8
+ℹ [4/5] Built TokenRing.Absorber8 (42s)
+info: TokenRing/Absorber8.lean:628:0: 'TokenRing.Absorber8.n8_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Absorber8.lean:629:0: 'TokenRing.Absorber8.M8_le_2592' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.Absorber8"
+	User time (seconds): 42.42
+	System time (seconds): 0.40
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:43.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 657556
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 67146
+	Voluntary context switches: 4989
+	Involuntary context switches: 7120
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 10008
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripCup2_4
+ℹ [4/5] Built TokenRing.StripCup2_4 (992ms)
+info: TokenRing/StripCup2_4.lean:308:0: 'TokenRing.StripCup2_4.n4_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_4.lean:309:0: 'TokenRing.StripCup2_4.M4_le_36' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripCup2_4"
+	User time (seconds): 0.94
+	System time (seconds): 0.11
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 507900
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 16000
+	Voluntary context switches: 1944
+	Involuntary context switches: 1941
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1240
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripCup2_5
+ℹ [4/5] Built TokenRing.StripCup2_5 (1.8s)
+info: TokenRing/StripCup2_5.lean:336:0: 'TokenRing.StripCup2_5.n5_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_5.lean:337:0: 'TokenRing.StripCup2_5.M5_le_108' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripCup2_5"
+	User time (seconds): 1.75
+	System time (seconds): 0.11
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.86
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 538964
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 16163
+	Voluntary context switches: 2094
+	Involuntary context switches: 2090
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1688
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripCup2_6
+ℹ [4/5] Built TokenRing.StripCup2_6 (4.5s)
+info: TokenRing/StripCup2_6.lean:371:0: 'TokenRing.StripCup2_6.n6_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_6.lean:372:0: 'TokenRing.StripCup2_6.M6_le_324' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripCup2_6"
+	User time (seconds): 4.45
+	System time (seconds): 0.13
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 567952
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 18874
+	Voluntary context switches: 2376
+	Involuntary context switches: 2404
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2696
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripCup2_7
+ℹ [4/5] Built TokenRing.StripCup2_7 (14s)
+info: TokenRing/StripCup2_7.lean:424:0: 'TokenRing.StripCup2_7.n7_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_7.lean:425:0: 'TokenRing.StripCup2_7.M7_le_972' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripCup2_7"
+	User time (seconds): 14.12
+	System time (seconds): 0.22
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 601180
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 35769
+	Voluntary context switches: 3043
+	Involuntary context switches: 4075
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 4848
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripCup2_8
+ℹ [4/5] Built TokenRing.StripCup2_8 (48s)
+info: TokenRing/StripCup2_8.lean:576:0: 'TokenRing.StripCup2_8.n8_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_8.lean:577:0: 'TokenRing.StripCup2_8.M8_le_2916' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripCup2_8"
+	User time (seconds): 47.96
+	System time (seconds): 0.39
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:48.51
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 671884
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 60599
+	Voluntary context switches: 5191
+	Involuntary context switches: 6507
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 9280
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripCup2_9
+ℹ [4/5] Built TokenRing.StripCup2_9 (167s)
+info: TokenRing/StripCup2_9.lean:1009:0: 'TokenRing.StripCup2_9.n9_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_9.lean:1010:0: 'TokenRing.StripCup2_9.M9_le_8748' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripCup2_9"
+	User time (seconds): 165.87
+	System time (seconds): 1.04
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:47.41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 767292
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 154763
+	Voluntary context switches: 11933
+	Involuntary context switches: 18070
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 19528
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripCup2_10
+ℹ [4/5] Built TokenRing.StripCup2_10 (580s)
+info: TokenRing/StripCup2_10.lean:2294:0: 'TokenRing.StripCup2_10.n10_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_10.lean:2295:0: 'TokenRing.StripCup2_10.M10_le_26244' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripCup2_10"
+	User time (seconds): 575.75
+	System time (seconds): 3.68
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:40.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1035612
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 583679
+	Voluntary context switches: 32559
+	Involuntary context switches: 50631
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 42472
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.N9Counterexample
+ℹ [4/5] Built TokenRing.N9Counterexample (141s)
+info: TokenRing/N9Counterexample.lean:995:0: 'TokenRing.N9.n9_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/N9Counterexample.lean:996:0: 'TokenRing.N9.M9_le_7776' depends on axioms: [propext, Quot.sound]
+info: TokenRing/N9Counterexample.lean:997:0: 'TokenRing.N9.claimedLowerBound_false' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.N9Counterexample"
+	User time (seconds): 140.11
+	System time (seconds): 1.02
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:21.70
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 733020
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 187935
+	Voluntary context switches: 10841
+	Involuntary context switches: 16678
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 18328
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.N10Counterexample
+ℹ [4/5] Built TokenRing.N10Counterexample (474s)
+info: TokenRing/N10Counterexample.lean:2134:0: 'TokenRing.N10.n10_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/N10Counterexample.lean:2135:0: 'TokenRing.N10.M10_le_23328' depends on axioms: [propext, Quot.sound]
+info: TokenRing/N10Counterexample.lean:2136:0: 'TokenRing.N10.claimedLowerBound_false' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.N10Counterexample"
+	User time (seconds): 470.02
+	System time (seconds): 3.11
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:54.46
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 990348
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 422728
+	Voluntary context switches: 28749
+	Involuntary context switches: 45098
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 39744
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.UpperBounds
+ℹ [4/37] Replayed TokenRing.Small3
+info: TokenRing/Small3.lean:299:0: 'TokenRing.Small3.n3_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Small3.lean:300:0: 'TokenRing.Small3.M3_le_8' depends on axioms: [propext, Quot.sound]
+ℹ [6/37] Replayed TokenRing.Small4
+info: TokenRing/Small4.lean:313:0: 'TokenRing.Small4.n4_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Small4.lean:314:0: 'TokenRing.Small4.M4_le_24' depends on axioms: [propext, Quot.sound]
+ℹ [8/37] Replayed TokenRing.Small4P32
+info: TokenRing/Small4P32.lean:310:0: 'TokenRing.Small4P32.n4_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Small4P32.lean:311:0: 'TokenRing.Small4P32.M4_le_32' depends on axioms: [propext, Quot.sound]
+ℹ [10/37] Replayed TokenRing.Absorber5
+info: TokenRing/Absorber5.lean:341:0: 'TokenRing.Absorber5.n5_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Absorber5.lean:342:0: 'TokenRing.Absorber5.M5_le_96' depends on axioms: [propext, Quot.sound]
+ℹ [12/37] Replayed TokenRing.Absorber6
+info: TokenRing/Absorber6.lean:387:0: 'TokenRing.Absorber6.n6_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Absorber6.lean:388:0: 'TokenRing.Absorber6.M6_le_288' depends on axioms: [propext, Quot.sound]
+ℹ [14/37] Replayed TokenRing.Absorber7
+info: TokenRing/Absorber7.lean:488:0: 'TokenRing.Absorber7.n7_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Absorber7.lean:489:0: 'TokenRing.Absorber7.M7_le_864' depends on axioms: [propext, Quot.sound]
+ℹ [16/37] Replayed TokenRing.Absorber8
+info: TokenRing/Absorber8.lean:628:0: 'TokenRing.Absorber8.n8_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Absorber8.lean:629:0: 'TokenRing.Absorber8.M8_le_2592' depends on axioms: [propext, Quot.sound]
+ℹ [18/37] Replayed TokenRing.StripCup2_4
+info: TokenRing/StripCup2_4.lean:308:0: 'TokenRing.StripCup2_4.n4_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_4.lean:309:0: 'TokenRing.StripCup2_4.M4_le_36' depends on axioms: [propext, Quot.sound]
+ℹ [20/37] Replayed TokenRing.StripCup2_5
+info: TokenRing/StripCup2_5.lean:336:0: 'TokenRing.StripCup2_5.n5_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_5.lean:337:0: 'TokenRing.StripCup2_5.M5_le_108' depends on axioms: [propext, Quot.sound]
+ℹ [22/37] Replayed TokenRing.StripCup2_6
+info: TokenRing/StripCup2_6.lean:371:0: 'TokenRing.StripCup2_6.n6_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_6.lean:372:0: 'TokenRing.StripCup2_6.M6_le_324' depends on axioms: [propext, Quot.sound]
+ℹ [24/37] Replayed TokenRing.StripCup2_7
+info: TokenRing/StripCup2_7.lean:424:0: 'TokenRing.StripCup2_7.n7_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_7.lean:425:0: 'TokenRing.StripCup2_7.M7_le_972' depends on axioms: [propext, Quot.sound]
+ℹ [26/37] Replayed TokenRing.StripCup2_8
+info: TokenRing/StripCup2_8.lean:576:0: 'TokenRing.StripCup2_8.n8_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_8.lean:577:0: 'TokenRing.StripCup2_8.M8_le_2916' depends on axioms: [propext, Quot.sound]
+ℹ [28/37] Replayed TokenRing.StripCup2_9
+info: TokenRing/StripCup2_9.lean:1009:0: 'TokenRing.StripCup2_9.n9_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_9.lean:1010:0: 'TokenRing.StripCup2_9.M9_le_8748' depends on axioms: [propext, Quot.sound]
+ℹ [30/37] Replayed TokenRing.StripCup2_10
+info: TokenRing/StripCup2_10.lean:2294:0: 'TokenRing.StripCup2_10.n10_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_10.lean:2295:0: 'TokenRing.StripCup2_10.M10_le_26244' depends on axioms: [propext, Quot.sound]
+ℹ [32/37] Replayed TokenRing.N9Counterexample
+info: TokenRing/N9Counterexample.lean:995:0: 'TokenRing.N9.n9_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/N9Counterexample.lean:996:0: 'TokenRing.N9.M9_le_7776' depends on axioms: [propext, Quot.sound]
+info: TokenRing/N9Counterexample.lean:997:0: 'TokenRing.N9.claimedLowerBound_false' depends on axioms: [propext, Quot.sound]
+ℹ [34/37] Replayed TokenRing.N10Counterexample
+info: TokenRing/N10Counterexample.lean:2134:0: 'TokenRing.N10.n10_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/N10Counterexample.lean:2135:0: 'TokenRing.N10.M10_le_23328' depends on axioms: [propext, Quot.sound]
+info: TokenRing/N10Counterexample.lean:2136:0: 'TokenRing.N10.claimedLowerBound_false' depends on axioms: [propext, Quot.sound]
+ℹ [36/37] Built TokenRing.UpperBounds (499ms)
+info: TokenRing/UpperBounds.lean:211:0: 'TokenRing.UpperBounds.upper_bound_3' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:212:0: 'TokenRing.UpperBounds.upper_bound_4' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:213:0: 'TokenRing.UpperBounds.upper_bound_5' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:214:0: 'TokenRing.UpperBounds.upper_bound_6' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:215:0: 'TokenRing.UpperBounds.upper_bound_7' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:216:0: 'TokenRing.UpperBounds.upper_bound_8' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:217:0: 'TokenRing.UpperBounds.upper_bound_9' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:218:0: 'TokenRing.UpperBounds.upper_bound_10' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:219:0: 'TokenRing.UpperBounds.upper_bounds' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:220:0: 'TokenRing.UpperBounds.strip_4' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:221:0: 'TokenRing.UpperBounds.strip_5' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:222:0: 'TokenRing.UpperBounds.strip_6' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:223:0: 'TokenRing.UpperBounds.strip_7' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:224:0: 'TokenRing.UpperBounds.strip_8' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:225:0: 'TokenRing.UpperBounds.strip_9' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:226:0: 'TokenRing.UpperBounds.strip_10' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:227:0: 'TokenRing.UpperBounds.strip_all' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:228:0: 'TokenRing.UpperBounds.strip_sizes_4' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:229:0: 'TokenRing.UpperBounds.strip_sizes_5' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:230:0: 'TokenRing.UpperBounds.strip_sizes_6' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:231:0: 'TokenRing.UpperBounds.strip_sizes_7' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:232:0: 'TokenRing.UpperBounds.strip_sizes_8' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:233:0: 'TokenRing.UpperBounds.strip_sizes_9' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:234:0: 'TokenRing.UpperBounds.strip_sizes_10' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:235:0: 'TokenRing.UpperBounds.n4_product_32' depends on axioms: [propext, Quot.sound]
+Build completed successfully (37 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.UpperBounds"
+	User time (seconds): 0.46
+	System time (seconds): 0.13
+	Percent of CPU this job got: 86%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.68
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 506484
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 16090
+	Voluntary context switches: 1417
+	Involuntary context switches: 1357
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 464
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripClb5
+ℹ [4/5] Built TokenRing.StripClb5 (1.8s)
+info: TokenRing/StripClb5.lean:336:0: 'TokenRing.StripClb5.n5_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb5.lean:337:0: 'TokenRing.StripClb5.M5_le_108' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripClb5"
+	User time (seconds): 1.78
+	System time (seconds): 0.12
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 538932
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 16008
+	Voluntary context switches: 2124
+	Involuntary context switches: 2127
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1680
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripClb6
+ℹ [4/5] Built TokenRing.StripClb6 (4.6s)
+info: TokenRing/StripClb6.lean:371:0: 'TokenRing.StripClb6.n6_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb6.lean:372:0: 'TokenRing.StripClb6.M6_le_324' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripClb6"
+	User time (seconds): 4.49
+	System time (seconds): 0.15
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.66
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 568156
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 20557
+	Voluntary context switches: 2433
+	Involuntary context switches: 2466
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2648
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripClb7
+ℹ [4/5] Built TokenRing.StripClb7 (14s)
+info: TokenRing/StripClb7.lean:424:0: 'TokenRing.StripClb7.n7_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb7.lean:425:0: 'TokenRing.StripClb7.M7_le_972' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripClb7"
+	User time (seconds): 14.16
+	System time (seconds): 0.20
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 602188
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 34473
+	Voluntary context switches: 3082
+	Involuntary context switches: 3223
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 4648
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripClb8
+ℹ [4/5] Built TokenRing.StripClb8 (48s)
+info: TokenRing/StripClb8.lean:576:0: 'TokenRing.StripClb8.n8_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb8.lean:577:0: 'TokenRing.StripClb8.M8_le_2916' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripClb8"
+	User time (seconds): 47.59
+	System time (seconds): 0.38
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:48.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 660544
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 54427
+	Voluntary context switches: 5259
+	Involuntary context switches: 7523
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8584
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripClb9
+ℹ [4/5] Built TokenRing.StripClb9 (165s)
+info: TokenRing/StripClb9.lean:1009:0: 'TokenRing.StripClb9.n9_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb9.lean:1010:0: 'TokenRing.StripClb9.M9_le_8748' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripClb9"
+	User time (seconds): 163.98
+	System time (seconds): 1.19
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:45.70
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 748788
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 189289
+	Voluntary context switches: 11895
+	Involuntary context switches: 17941
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 18176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.StripClb10
+ℹ [4/5] Built TokenRing.StripClb10 (570s)
+info: TokenRing/StripClb10.lean:2294:0: 'TokenRing.StripClb10.n10_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb10.lean:2295:0: 'TokenRing.StripClb10.M10_le_26244' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.StripClb10"
+	User time (seconds): 566.03
+	System time (seconds): 3.43
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:31.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1022128
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 494242
+	Voluntary context switches: 32457
+	Involuntary context switches: 52733
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 39512
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.UpperBoundsClb
+ℹ [4/17] Replayed TokenRing.StripClb5
+info: TokenRing/StripClb5.lean:336:0: 'TokenRing.StripClb5.n5_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb5.lean:337:0: 'TokenRing.StripClb5.M5_le_108' depends on axioms: [propext, Quot.sound]
+ℹ [6/17] Replayed TokenRing.StripClb6
+info: TokenRing/StripClb6.lean:371:0: 'TokenRing.StripClb6.n6_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb6.lean:372:0: 'TokenRing.StripClb6.M6_le_324' depends on axioms: [propext, Quot.sound]
+ℹ [8/17] Replayed TokenRing.StripClb7
+info: TokenRing/StripClb7.lean:424:0: 'TokenRing.StripClb7.n7_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb7.lean:425:0: 'TokenRing.StripClb7.M7_le_972' depends on axioms: [propext, Quot.sound]
+ℹ [10/17] Replayed TokenRing.StripClb8
+info: TokenRing/StripClb8.lean:576:0: 'TokenRing.StripClb8.n8_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb8.lean:577:0: 'TokenRing.StripClb8.M8_le_2916' depends on axioms: [propext, Quot.sound]
+ℹ [12/17] Replayed TokenRing.StripClb9
+info: TokenRing/StripClb9.lean:1009:0: 'TokenRing.StripClb9.n9_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb9.lean:1010:0: 'TokenRing.StripClb9.M9_le_8748' depends on axioms: [propext, Quot.sound]
+ℹ [14/17] Replayed TokenRing.StripClb10
+info: TokenRing/StripClb10.lean:2294:0: 'TokenRing.StripClb10.n10_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb10.lean:2295:0: 'TokenRing.StripClb10.M10_le_26244' depends on axioms: [propext, Quot.sound]
+ℹ [16/17] Built TokenRing.UpperBoundsClb (375ms)
+info: TokenRing/UpperBoundsClb.lean:69:0: 'TokenRing.UpperBounds.strip_clb_5' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBoundsClb.lean:70:0: 'TokenRing.UpperBounds.strip_clb_6' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBoundsClb.lean:71:0: 'TokenRing.UpperBounds.strip_clb_7' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBoundsClb.lean:72:0: 'TokenRing.UpperBounds.strip_clb_8' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBoundsClb.lean:73:0: 'TokenRing.UpperBounds.strip_clb_9' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBoundsClb.lean:74:0: 'TokenRing.UpperBounds.strip_clb_10' depends on axioms: [propext, Quot.sound]
+Build completed successfully (17 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.UpperBoundsClb"
+	User time (seconds): 0.28
+	System time (seconds): 0.12
+	Percent of CPU this job got: 87%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.46
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 489420
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 15912
+	Voluntary context switches: 362
+	Involuntary context switches: 582
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build TokenRing.Challenge
+⚠ [4/5] Built TokenRing.Challenge (418ms)
+warning: TokenRing/Challenge.lean:42:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:46:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:50:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:54:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:58:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:62:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:66:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:70:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:76:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:80:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:84:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:88:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:92:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:96:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:100:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:106:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:110:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:114:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:118:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:122:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:126:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:134:8: declaration uses `sorry`
+warning: TokenRing/Challenge.lean:138:8: declaration uses `sorry`
+Build completed successfully (5 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build TokenRing.Challenge"
+	User time (seconds): 0.37
+	System time (seconds): 0.11
+	Percent of CPU this job got: 84%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.57
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 483628
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 15806
+	Voluntary context switches: 1189
+	Involuntary context switches: 1067
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0
+=== lake build
+ℹ [4/54] Replayed TokenRing.N9Counterexample
+info: TokenRing/N9Counterexample.lean:995:0: 'TokenRing.N9.n9_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/N9Counterexample.lean:996:0: 'TokenRing.N9.M9_le_7776' depends on axioms: [propext, Quot.sound]
+info: TokenRing/N9Counterexample.lean:997:0: 'TokenRing.N9.claimedLowerBound_false' depends on axioms: [propext, Quot.sound]
+ℹ [6/54] Replayed TokenRing.N10Counterexample
+info: TokenRing/N10Counterexample.lean:2134:0: 'TokenRing.N10.n10_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/N10Counterexample.lean:2135:0: 'TokenRing.N10.M10_le_23328' depends on axioms: [propext, Quot.sound]
+info: TokenRing/N10Counterexample.lean:2136:0: 'TokenRing.N10.claimedLowerBound_false' depends on axioms: [propext, Quot.sound]
+ℹ [8/54] Replayed TokenRing.Small3
+info: TokenRing/Small3.lean:299:0: 'TokenRing.Small3.n3_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Small3.lean:300:0: 'TokenRing.Small3.M3_le_8' depends on axioms: [propext, Quot.sound]
+ℹ [10/54] Replayed TokenRing.Small4
+info: TokenRing/Small4.lean:313:0: 'TokenRing.Small4.n4_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Small4.lean:314:0: 'TokenRing.Small4.M4_le_24' depends on axioms: [propext, Quot.sound]
+ℹ [12/54] Replayed TokenRing.Small4P32
+info: TokenRing/Small4P32.lean:310:0: 'TokenRing.Small4P32.n4_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Small4P32.lean:311:0: 'TokenRing.Small4P32.M4_le_32' depends on axioms: [propext, Quot.sound]
+ℹ [14/54] Replayed TokenRing.Absorber5
+info: TokenRing/Absorber5.lean:341:0: 'TokenRing.Absorber5.n5_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Absorber5.lean:342:0: 'TokenRing.Absorber5.M5_le_96' depends on axioms: [propext, Quot.sound]
+ℹ [16/54] Replayed TokenRing.Absorber6
+info: TokenRing/Absorber6.lean:387:0: 'TokenRing.Absorber6.n6_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Absorber6.lean:388:0: 'TokenRing.Absorber6.M6_le_288' depends on axioms: [propext, Quot.sound]
+ℹ [18/54] Replayed TokenRing.Absorber7
+info: TokenRing/Absorber7.lean:488:0: 'TokenRing.Absorber7.n7_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Absorber7.lean:489:0: 'TokenRing.Absorber7.M7_le_864' depends on axioms: [propext, Quot.sound]
+ℹ [20/54] Replayed TokenRing.Absorber8
+info: TokenRing/Absorber8.lean:628:0: 'TokenRing.Absorber8.n8_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/Absorber8.lean:629:0: 'TokenRing.Absorber8.M8_le_2592' depends on axioms: [propext, Quot.sound]
+ℹ [22/54] Replayed TokenRing.StripCup2_4
+info: TokenRing/StripCup2_4.lean:308:0: 'TokenRing.StripCup2_4.n4_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_4.lean:309:0: 'TokenRing.StripCup2_4.M4_le_36' depends on axioms: [propext, Quot.sound]
+ℹ [24/54] Replayed TokenRing.StripCup2_5
+info: TokenRing/StripCup2_5.lean:336:0: 'TokenRing.StripCup2_5.n5_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_5.lean:337:0: 'TokenRing.StripCup2_5.M5_le_108' depends on axioms: [propext, Quot.sound]
+ℹ [26/54] Replayed TokenRing.StripCup2_6
+info: TokenRing/StripCup2_6.lean:371:0: 'TokenRing.StripCup2_6.n6_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_6.lean:372:0: 'TokenRing.StripCup2_6.M6_le_324' depends on axioms: [propext, Quot.sound]
+ℹ [28/54] Replayed TokenRing.StripCup2_7
+info: TokenRing/StripCup2_7.lean:424:0: 'TokenRing.StripCup2_7.n7_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_7.lean:425:0: 'TokenRing.StripCup2_7.M7_le_972' depends on axioms: [propext, Quot.sound]
+ℹ [30/54] Replayed TokenRing.StripCup2_8
+info: TokenRing/StripCup2_8.lean:576:0: 'TokenRing.StripCup2_8.n8_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_8.lean:577:0: 'TokenRing.StripCup2_8.M8_le_2916' depends on axioms: [propext, Quot.sound]
+ℹ [32/54] Replayed TokenRing.StripCup2_9
+info: TokenRing/StripCup2_9.lean:1009:0: 'TokenRing.StripCup2_9.n9_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_9.lean:1010:0: 'TokenRing.StripCup2_9.M9_le_8748' depends on axioms: [propext, Quot.sound]
+ℹ [34/54] Replayed TokenRing.StripCup2_10
+info: TokenRing/StripCup2_10.lean:2294:0: 'TokenRing.StripCup2_10.n10_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripCup2_10.lean:2295:0: 'TokenRing.StripCup2_10.M10_le_26244' depends on axioms: [propext, Quot.sound]
+ℹ [36/54] Replayed TokenRing.UpperBounds
+info: TokenRing/UpperBounds.lean:211:0: 'TokenRing.UpperBounds.upper_bound_3' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:212:0: 'TokenRing.UpperBounds.upper_bound_4' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:213:0: 'TokenRing.UpperBounds.upper_bound_5' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:214:0: 'TokenRing.UpperBounds.upper_bound_6' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:215:0: 'TokenRing.UpperBounds.upper_bound_7' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:216:0: 'TokenRing.UpperBounds.upper_bound_8' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:217:0: 'TokenRing.UpperBounds.upper_bound_9' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:218:0: 'TokenRing.UpperBounds.upper_bound_10' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:219:0: 'TokenRing.UpperBounds.upper_bounds' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:220:0: 'TokenRing.UpperBounds.strip_4' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:221:0: 'TokenRing.UpperBounds.strip_5' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:222:0: 'TokenRing.UpperBounds.strip_6' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:223:0: 'TokenRing.UpperBounds.strip_7' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:224:0: 'TokenRing.UpperBounds.strip_8' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:225:0: 'TokenRing.UpperBounds.strip_9' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:226:0: 'TokenRing.UpperBounds.strip_10' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:227:0: 'TokenRing.UpperBounds.strip_all' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:228:0: 'TokenRing.UpperBounds.strip_sizes_4' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:229:0: 'TokenRing.UpperBounds.strip_sizes_5' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:230:0: 'TokenRing.UpperBounds.strip_sizes_6' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:231:0: 'TokenRing.UpperBounds.strip_sizes_7' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:232:0: 'TokenRing.UpperBounds.strip_sizes_8' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:233:0: 'TokenRing.UpperBounds.strip_sizes_9' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:234:0: 'TokenRing.UpperBounds.strip_sizes_10' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBounds.lean:235:0: 'TokenRing.UpperBounds.n4_product_32' depends on axioms: [propext, Quot.sound]
+ℹ [38/54] Replayed TokenRing.StripClb5
+info: TokenRing/StripClb5.lean:336:0: 'TokenRing.StripClb5.n5_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb5.lean:337:0: 'TokenRing.StripClb5.M5_le_108' depends on axioms: [propext, Quot.sound]
+ℹ [40/54] Replayed TokenRing.StripClb6
+info: TokenRing/StripClb6.lean:371:0: 'TokenRing.StripClb6.n6_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb6.lean:372:0: 'TokenRing.StripClb6.M6_le_324' depends on axioms: [propext, Quot.sound]
+ℹ [42/54] Replayed TokenRing.StripClb7
+info: TokenRing/StripClb7.lean:424:0: 'TokenRing.StripClb7.n7_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb7.lean:425:0: 'TokenRing.StripClb7.M7_le_972' depends on axioms: [propext, Quot.sound]
+ℹ [44/54] Replayed TokenRing.StripClb8
+info: TokenRing/StripClb8.lean:576:0: 'TokenRing.StripClb8.n8_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb8.lean:577:0: 'TokenRing.StripClb8.M8_le_2916' depends on axioms: [propext, Quot.sound]
+ℹ [46/54] Replayed TokenRing.StripClb9
+info: TokenRing/StripClb9.lean:1009:0: 'TokenRing.StripClb9.n9_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb9.lean:1010:0: 'TokenRing.StripClb9.M9_le_8748' depends on axioms: [propext, Quot.sound]
+ℹ [48/54] Replayed TokenRing.StripClb10
+info: TokenRing/StripClb10.lean:2294:0: 'TokenRing.StripClb10.n10_valid' depends on axioms: [propext, Quot.sound]
+info: TokenRing/StripClb10.lean:2295:0: 'TokenRing.StripClb10.M10_le_26244' depends on axioms: [propext, Quot.sound]
+ℹ [50/54] Replayed TokenRing.UpperBoundsClb
+info: TokenRing/UpperBoundsClb.lean:69:0: 'TokenRing.UpperBounds.strip_clb_5' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBoundsClb.lean:70:0: 'TokenRing.UpperBounds.strip_clb_6' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBoundsClb.lean:71:0: 'TokenRing.UpperBounds.strip_clb_7' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBoundsClb.lean:72:0: 'TokenRing.UpperBounds.strip_clb_8' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBoundsClb.lean:73:0: 'TokenRing.UpperBounds.strip_clb_9' depends on axioms: [propext, Quot.sound]
+info: TokenRing/UpperBoundsClb.lean:74:0: 'TokenRing.UpperBounds.strip_clb_10' depends on axioms: [propext, Quot.sound]
+✔ [52/54] Built TokenRing (263ms)
+Build completed successfully (54 jobs).
+	Command being timed: "taskset -c 0 nice -n 19 lake build"
+	User time (seconds): 0.23
+	System time (seconds): 0.11
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.36
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 500048
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 15922
+	Voluntary context switches: 151
+	Involuntary context switches: 91
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 96
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit code 0

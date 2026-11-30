@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Clean statement and verification of the CUP-2 Theorem.
+"""Statement of the CUP-2 rule family and its verification for n = 5, ..., 13.
 
-THEOREM (CUP-2 Universal Rules):
+STATEMENT (CUP-2 rules).  This script checks it for n = 5, ..., 13.  It is
+not proved for all n: the paper lists the all-n statement as an open problem.
 For all n >= 5, there exists a self-stabilizing token ring with
   ms = (2, 3, 3, ..., 3, 2)  (n processors, product 4·3^{n-2})
 defined by 5 fixed lookup tables (87 entries total) that are

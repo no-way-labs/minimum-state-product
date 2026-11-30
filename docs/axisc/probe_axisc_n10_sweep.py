@@ -44,7 +44,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 # The LP strengthening-task-1 helper + axis-C forced-NG helper were
 # developed in lean/docs/paper_upgrade_1/ under the private research
 # tree; they are expected to sit next to this file (or on PYTHONPATH)
-# in STAGE.  Keep this discovery lightweight so the probe runs from
+# in the release tree.  Keep this discovery lightweight so the probe runs from
 # any cwd under the repo.
 for candidate in (HERE,
                   os.path.join(REPO, "probes"),

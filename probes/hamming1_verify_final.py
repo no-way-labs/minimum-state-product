@@ -2,7 +2,7 @@
 Final verification of the counterexample using the project's verifier.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from verifier import verify_system
 from math import gcd
 from functools import reduce

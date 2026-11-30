@@ -250,7 +250,7 @@ OK let me just verify the result and write it up cleanly.
 """
 
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def verify_binary_fc2_exists_all_walks():

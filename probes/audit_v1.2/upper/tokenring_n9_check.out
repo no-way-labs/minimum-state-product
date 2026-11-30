@@ -1,0 +1,22 @@
+'TokenRing.N9.n9_valid' depends on axioms: [propext, Quot.sound]
+'TokenRing.N9.M9_le_7776' depends on axioms: [propext, Quot.sound]
+'TokenRing.N9.claimedLowerBound_false' depends on axioms: [propext, Quot.sound]
+      121.32 real       118.33 user         0.68 sys
+           765788160  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               33406  page reclaims
+               15497  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2319  voluntary context switches
+               57733  involuntary context switches
+       1186315041364  instructions retired
+        367048678459  cycles elapsed
+           476240768  peak memory footprint
+exit status: 0

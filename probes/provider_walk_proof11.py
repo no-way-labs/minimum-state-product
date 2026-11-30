@@ -80,7 +80,7 @@ path from t+1 to t-1.
 OK, let me just redo the computation with a CORRECT definition of one-sided.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def check_provider_correct_v2(word, ms, n):

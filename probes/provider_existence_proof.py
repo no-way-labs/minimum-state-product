@@ -289,7 +289,7 @@ a reversal and check that it gives a provider.
 """
 
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def find_reversal_provider(word, ms, n):

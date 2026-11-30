@@ -4,7 +4,7 @@ Check: is TP = (Exp2Count, Int21Count, Exp2Weight) lex-nonincreasing on ALL bad 
 Also: analyze the local TP change per table entry to inform analytical proof.
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system, T_bot, T_low, T_mid, T_high, T_top
 
 n = 9

@@ -1,0 +1,46 @@
+==================== n = 10, B_n = 26244
+  sorted multisets with product < B_n (own enumeration): 291 | equal as a set to the list of the DFS file: True
+  DFS file: parameters {'n': 10, 'max_multisets': 0, 'max_orderings': 2, 'budget_per_ord': 30.0, 'L_max': 0, 'out': '', 'checkpoint_every': 5, 'quiet_ordering': False} | runtime_s 13282.35 = 3.69 h
+  DFS: orderings tried per multiset {1: 50, 2: 241} | ordering attempts 532
+  DFS: multisets with a cycle 77 | without 214 | probes (orderings with a cycle) 106 | Axis C fires on 106
+  DFS: keys stored per probe: ['L', 'axc_det_partial_misses', 'axc_n_edges', 'axc_n_ng', 'axc_scc', 'axc_sk_frac', 'axc_sk_nonempty', 'axc_sk_size', 'coverage_pct', 'cycle_found', 'dt_axc_s', 'dt_enum_s', 'n_det', 'ordering']
+  DFS: cycle lengths min 20 max 59
+  DFS: probe on the all-binary vector: [(20, 60, 1004, 1004, {'n_scc': 4, 'n_nontrivial_scc': 4, 'largest_scc_size': 504})]
+  DFS: probes with L = 2n and the sink-kernel statistics of the all-binary probe: 3 [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2, 2, 2, 2, 21], [2, 2, 2, 2, 2, 2, 2, 2, 2, 43]]
+  SMT file: parameters {'inp': 'docs/axisc/axc_n10_sweep_results.json', 'out': 'docs/axisc/axc_n10_smt_sweep_results.json', 'L_max': 30, 'timeout': 90.0, 'max_ms': 0, 'resume': False, 'checkpoint_every': 3} | runtime_s 10257.15 = 2.85 h
+  SMT: multisets 214 | equal as a set to the DFS multisets without a cycle: True | state vector is the sorted multiset: True
+  SMT: status {'found': 214}
+  SMT: keys stored per record: ['L', 'axc', 'cycle_L', 'det_size', 'dt_total_s', 'ms', 'per_L', 'product', 'status'] | axc keys: ['n_edges', 'n_ng', 'scc', 'sk_frac', 'sk_nonempty', 'sk_size']
+  SMT: cycle lengths {20: 214} | dictionary sizes {60: 214} | first L tried {10: 214}
+  SMT: results for L below the cycle length: {'unsat': 2140}
+  SMT: (|SK|, number of SCCs, largest SCC): {(1004, 4, 504): 214} | equal to the all-binary DFS probe on every record: True
+  SMT: Axis C fires on 214 of 214
+  SMT: total time per multiset: max 82.6 s; multisets above 90 s: 0; longest single solver call 55.5 s
+  both tools: probes 320 = 106 + 214 | multisets with a probe 291 of 291 | Axis C fires on all: True
+  both tools: |SK|/|NG| min 0.0385 max 1.0000 mean 0.1748 | DFS probes mean 0.3969 | SMT probes mean 0.0647 | L min 20 max 59
+  probes that are the two-state cycle of length 2n by their statistics: 214 SMT + 3 DFS = 217 of 320
+  multiset [2, 2, 2, 3, 3, 3, 3, 3, 3, 4] product 23328 = 32*3^(n-4): True | DFS: [([3, 3, 3, 3, 2, 3, 2, 2, 4, 3], 'cycle L=52, fires True'), ([3, 3, 2, 4, 2, 3, 3, 2, 3, 3], 'cycle L=44, fires True')]
+==================== n = 11, B_n = 78732
+  sorted multisets with product < B_n (own enumeration): 564 | equal as a set to the list of the DFS file: True
+  DFS file: parameters {'n': 11, 'max_multisets': 0, 'max_orderings': 2, 'budget_per_ord': 30.0, 'L_max': 0, 'out': '', 'checkpoint_every': 5, 'quiet_ordering': False} | runtime_s 29609.59 = 8.22 h
+  DFS: orderings tried per multiset {1: 75, 2: 489} | ordering attempts 1053
+  DFS: multisets with a cycle 90 | without 474 | probes (orderings with a cycle) 112 | Axis C fires on 112
+  DFS: keys stored per probe: ['L', 'axc_det_partial_misses', 'axc_n_edges', 'axc_n_ng', 'axc_scc', 'axc_sk_frac', 'axc_sk_nonempty', 'axc_sk_size', 'coverage_pct', 'cycle_found', 'dt_axc_s', 'dt_enum_s', 'n_det', 'ordering']
+  DFS: cycle lengths min 22 max 65
+  DFS: probe on the all-binary vector: [(22, 66, 2026, 2024, {'n_scc': 4, 'n_nontrivial_scc': 4, 'largest_scc_size': 924})]
+  DFS: probes with L = 2n and the sink-kernel statistics of the all-binary probe: 9 [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5], [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 18], [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 34], [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 37], [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 44], [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 50], [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 56], [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 73]]
+  SMT file: parameters {'inp': 'docs/axisc/axc_n11_sweep_results.json', 'out': 'docs/axisc/axc_n11_smt_sweep_results.json', 'L_max': 30, 'timeout': 90.0, 'max_ms': 0, 'resume': False, 'checkpoint_every': 3} | runtime_s 36188.7 = 10.05 h
+  SMT: multisets 474 | equal as a set to the DFS multisets without a cycle: True | state vector is the sorted multiset: True
+  SMT: status {'found': 473, 'unknown_some_L': 1}
+  SMT: keys stored per record: ['L', 'axc', 'cycle_L', 'det_size', 'dt_total_s', 'ms', 'per_L', 'product', 'status'] | axc keys: ['n_edges', 'n_ng', 'scc', 'sk_frac', 'sk_nonempty', 'sk_size']
+  SMT: cycle lengths {22: 473} | dictionary sizes {66: 473} | first L tried {11: 474}
+  SMT: results for L below the cycle length: {'unsat': 5203}
+  SMT: (|SK|, number of SCCs, largest SCC): {(2024, 4, 924): 473} | equal to the all-binary DFS probe on every record: True
+  SMT: Axis C fires on 473 of 473
+  SMT: total time per multiset: max 905.9 s; multisets above 90 s: 39; longest single solver call 90.0 s
+  SMT: not found: [2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 6] product 24576 unknown_some_L total 905.9 s [(11, 'unsat', 0.03), (12, 'unsat', 0.04), (13, 'unsat', 0.06), (14, 'unsat', 0.12), (15, 'unsat', 0.16), (16, 'unsat', 0.32), (17, 'unsat', 0.58), (18, 'unsat', 1.21), (19, 'unsat', 3.12), (20, 'unsat', 20.24), (21, 'unsat', 57.68), (22, 'unknown', 90.04), (23, 'unknown', 90.02), (24, 'unknown', 90.01), (25, 'unknown', 90.02), (26, 'unknown', 90.02), (27, 'unknown', 90.02), (28, 'unknown', 90.02), (29, 'unknown', 90.02), (30, 'unknown', 90.02)]
+  both tools: probes 585 = 112 + 473 | multisets with a probe 563 of 564 | Axis C fires on all: True
+  both tools: |SK|/|NG| min 0.0258 max 0.9993 mean 0.1097 | DFS probes mean 0.3737 | SMT probes mean 0.0472 | L min 22 max 65
+  probes that are the two-state cycle of length 2n by their statistics: 473 SMT + 9 DFS = 482 of 585
+  multiset [2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4] product 69984 = 32*3^(n-4): True | DFS: [([3, 2, 2, 2, 3, 3, 4, 3, 3, 3, 3], 'no cycle'), ([3, 2, 3, 4, 3, 3, 3, 3, 3, 2, 2], 'no cycle')]
+  multiset [2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4] | SMT: found L 22 {'n_ng': 69962, 'n_edges': 81302, 'sk_size': 2024, 'sk_nonempty': True, 'sk_frac': 0.0289, 'scc': {'n_scc': 4, 'n_nontrivial_scc': 4, 'largest_scc_size': 924}}

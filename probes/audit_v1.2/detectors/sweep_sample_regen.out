@@ -1,0 +1,61 @@
+python 3.13.2 | z3 4.16.0
+
+==================== n = 10: DFS probes 106, with stored enumeration time <= 3 s: 68, sample 15
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]: L 20 | candidate cycle True | |SK| 1004 of |NG| 1004, fires True | every stored number reproduced: True | states used per site [2, 2, 2, 2, 2, 2, 2, 2, 2, 2] | 0.0 s
+   [5, 2, 2, 2, 2, 2, 2, 2, 2, 2]: L 23 | candidate cycle True | |SK| 1385 of |NG| 2537, fires True | every stored number reproduced: True | states used per site [5, 2, 2, 2, 2, 2, 2, 2, 2, 2] | 0.1 s
+   [2, 3, 2, 2, 2, 2, 2, 3, 3, 2]: L 30 | candidate cycle True | |SK| 2119 of |NG| 3426, fires True | every stored number reproduced: True | states used per site [2, 3, 2, 2, 2, 2, 2, 3, 3, 2] | 0.0 s
+   [2, 2, 2, 2, 2, 2, 2, 6, 3, 2]: L 44 | candidate cycle True | |SK| 3200 of |NG| 4564, fires True | every stored number reproduced: True | states used per site [2, 2, 2, 2, 2, 2, 2, 6, 3, 2] | 0.0 s
+   [2, 2, 2, 2, 2, 4, 2, 5, 2, 2]: L 32 | candidate cycle True | |SK| 2415 of |NG| 5088, fires True | every stored number reproduced: True | states used per site [2, 2, 2, 2, 2, 4, 2, 5, 2, 2] | 0.0 s
+   [2, 2, 2, 2, 3, 3, 2, 2, 5, 2]: L 34 | candidate cycle True | |SK| 2570 of |NG| 5726, fires True | every stored number reproduced: True | states used per site [2, 2, 2, 2, 3, 3, 2, 2, 5, 2] | 0.4 s
+   [2, 2, 2, 6, 2, 3, 2, 2, 3, 2]: L 36 | candidate cycle True | |SK| 3613 of |NG| 6876, fires True | every stored number reproduced: True | states used per site [2, 2, 2, 6, 2, 3, 2, 2, 3, 2] | 1.5 s
+   [3, 3, 2, 2, 2, 2, 2, 3, 3, 3]: L 36 | candidate cycle True | |SK| 3082 of |NG| 7740, fires True | every stored number reproduced: True | states used per site [3, 3, 2, 2, 2, 2, 2, 3, 3, 3] | 0.1 s
+   [3, 4, 2, 4, 2, 2, 3, 2, 2, 2]: L 41 | candidate cycle True | |SK| 3932 of |NG| 9175, fires True | every stored number reproduced: True | states used per site [3, 4, 2, 4, 2, 2, 3, 2, 2, 2] | 0.8 s
+   [2, 5, 3, 4, 2, 3, 2, 2, 2, 2]: L 58 | candidate cycle True | |SK| 5049 of |NG| 11462, fires True | every stored number reproduced: True | states used per site [2, 5, 3, 4, 2, 3, 2, 2, 2, 2] | 0.1 s
+   [2, 2, 3, 3, 2, 3, 4, 3, 2, 3]: L 53 | candidate cycle True | |SK| 5477 of |NG| 15499, fires True | every stored number reproduced: True | states used per site [2, 2, 3, 3, 2, 3, 4, 3, 2, 2] | 3.3 s
+   [2, 4, 2, 2, 2, 2, 2, 2, 18, 2]: L 56 | candidate cycle True | |SK| 5624 of |NG| 18376, fires True | every stored number reproduced: True | states used per site [2, 4, 2, 2, 2, 2, 2, 2, 18, 2] | 0.8 s
+   [2, 2, 2, 4, 2, 2, 7, 3, 4, 2]: L 58 | candidate cycle True | |SK| 4227 of |NG| 21446, fires True | every stored number reproduced: True | states used per site [2, 2, 2, 4, 2, 2, 7, 3, 4, 2] | 0.4 s
+   [3, 3, 3, 3, 2, 3, 2, 2, 4, 3]: L 52 | candidate cycle True | |SK| 6945 of |NG| 23276, fires True | every stored number reproduced: True | states used per site [3, 3, 3, 3, 2, 3, 2, 2, 4, 3] | 3.8 s
+   [3, 3, 2, 4, 2, 3, 3, 2, 3, 3]: L 44 | candidate cycle True | |SK| 5693 of |NG| 23284, fires True | every stored number reproduced: True | states used per site [3, 3, 2, 4, 2, 3, 3, 2, 3, 3] | 1.1 s
+==================== n = 10: SMT probes 214, sample 6
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 24]: L 20 | candidate cycle True | |SK| 1004 of |NG| 12268, fires True | every stored number reproduced: True | states that occur on the cycle [0, 1] | 18.0 s
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 40]: L 20 | candidate cycle True | |SK| 1004 of |NG| 20460, fires True | every stored number reproduced: True | states that occur on the cycle [0, 1] | 17.7 s
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 38]: L 20 | candidate cycle True | |SK| 1004 of |NG| 19436, fires True | every stored number reproduced: True | states that occur on the cycle [0, 1] | 17.9 s
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 19]: L 20 | candidate cycle True | |SK| 1004 of |NG| 9708, fires True | every stored number reproduced: True | states that occur on the cycle [0, 1] | 19.0 s
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 20]: L 20 | candidate cycle True | |SK| 1004 of |NG| 10220, fires True | every stored number reproduced: True | states that occur on the cycle [0, 1] | 18.8 s
+   [2, 2, 2, 2, 2, 2, 2, 3, 7, 7]: L 20 | candidate cycle True | |SK| 1004 of |NG| 18796, fires True | every stored number reproduced: True | states that occur on the cycle [0, 1] | 39.7 s
+
+==================== n = 11: DFS probes 112, with stored enumeration time <= 3 s: 77, sample 13
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]: L 22 | candidate cycle True | |SK| 2024 of |NG| 2026, fires True | every stored number reproduced: True | states used per site [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] | 0.0 s
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5]: L 22 | candidate cycle True | |SK| 2024 of |NG| 5098, fires True | every stored number reproduced: True | states used per site [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] | 0.0 s
+   [3, 2, 2, 2, 2, 2, 3, 2, 3, 2, 2]: L 28 | candidate cycle True | |SK| 3858 of |NG| 6884, fires True | every stored number reproduced: True | states used per site [3, 2, 2, 2, 2, 2, 3, 2, 3, 2, 2] | 0.0 s
+   [2, 2, 6, 2, 2, 2, 2, 2, 3, 2, 2]: L 34 | candidate cycle True | |SK| 5103 of |NG| 9182, fires True | every stored number reproduced: True | states used per site [2, 2, 6, 2, 2, 2, 2, 2, 3, 2, 2] | 0.7 s
+   [2, 2, 4, 2, 2, 5, 2, 2, 2, 2, 2]: L 34 | candidate cycle True | |SK| 4779 of |NG| 10206, fires True | every stored number reproduced: True | states used per site [2, 2, 4, 2, 2, 5, 2, 2, 2, 2, 2] | 0.3 s
+   [2, 4, 3, 2, 2, 2, 2, 4, 2, 2, 2]: L 37 | candidate cycle True | |SK| 5739 of |NG| 12251, fires True | every stored number reproduced: True | states used per site [2, 4, 3, 2, 2, 2, 2, 4, 2, 2, 2] | 0.1 s
+   [6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5]: L 65 | candidate cycle True | |SK| 9259 of |NG| 15295, fires True | every stored number reproduced: True | states used per site [6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5] | 0.0 s
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 18]: L 22 | candidate cycle True | |SK| 2024 of |NG| 18410, fires True | every stored number reproduced: True | states used per site [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] | 0.0 s
+   [2, 2, 6, 2, 3, 3, 2, 2, 3, 2, 2]: L 40 | candidate cycle True | |SK| 7755 of |NG| 20696, fires True | every stored number reproduced: True | states used per site [2, 2, 6, 2, 3, 3, 2, 2, 3, 2, 2] | 0.4 s
+   [2, 3, 2, 5, 3, 3, 2, 2, 2, 3, 2]: L 50 | candidate cycle True | |SK| 11233 of |NG| 25870, fires True | every stored number reproduced: True | states used per site [2, 3, 2, 5, 3, 3, 2, 2, 2, 3, 2] | 1.0 s
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 34]: L 22 | candidate cycle True | |SK| 2024 of |NG| 34794, fires True | every stored number reproduced: True | states used per site [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] | 0.0 s
+   [2, 2, 2, 2, 2, 4, 2, 5, 4, 4, 2]: L 65 | candidate cycle True | |SK| 10554 of |NG| 40895, fires True | every stored number reproduced: True | states used per site [2, 2, 2, 2, 2, 4, 2, 5, 4, 3, 2] | 0.1 s
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 50]: L 22 | candidate cycle True | |SK| 2024 of |NG| 51178, fires True | every stored number reproduced: True | states used per site [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] | 0.0 s
+==================== n = 11: SMT probes 473, sample 5
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 49]: L 22 | candidate cycle True | |SK| 2024 of |NG| 50154, fires True | every stored number reproduced: True | states that occur on the cycle [0, 1] | 48.7 s
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 76]: L 22 | candidate cycle True | |SK| 2024 of |NG| 77802, fires True | every stored number reproduced: True | states that occur on the cycle [0, 1] | 57.9 s
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 41]: L 22 | candidate cycle True | |SK| 2024 of |NG| 41962, fires True | every stored number reproduced: True | states that occur on the cycle [0, 1] | 25.9 s
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 75]: L 22 | candidate cycle True | |SK| 2024 of |NG| 76778, fires True | every stored number reproduced: True | states that occur on the cycle [0, 1] | 54.5 s
+   [2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 9]: L 22 | candidate cycle True | |SK| 2024 of |NG| 18410, fires True | every stored number reproduced: True | states that occur on the cycle [0, 1, 2, 3, 7, 8] | 50.8 s
+
+==================== the all-binary cycle of length 2n on other state vectors
+   n = 9, state vector [2, 2, 2, 2, 2, 2, 2, 2, 2]: the all-binary cycle (L = 18) is a candidate cycle: True | dictionary entries 54 | |SK| 492 of |NG| 494, SCCs 3, largest 252
+   n = 9, state vector [2, 2, 2, 2, 2, 3, 3, 3, 9]: the all-binary cycle (L = 18) is a candidate cycle: True | dictionary entries 54 | |SK| 492 of |NG| 7758, SCCs 3, largest 252
+   n = 9, state vector [2, 2, 3, 2, 9, 2, 2, 3, 3]: the all-binary cycle (L = 18) is a candidate cycle: True | dictionary entries 54 | |SK| 492 of |NG| 7758, SCCs 3, largest 252
+   n = 10, state vector [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]: the all-binary cycle (L = 20) is a candidate cycle: True | dictionary entries 60 | |SK| 1004 of |NG| 1004, SCCs 4, largest 504
+   n = 10, state vector [2, 2, 2, 3, 3, 3, 3, 3, 3, 4]: the all-binary cycle (L = 20) is a candidate cycle: True | dictionary entries 60 | |SK| 1004 of |NG| 23308, SCCs 4, largest 504
+   n = 10, state vector [2, 2, 3, 4, 3, 3, 3, 3, 3, 2]: the all-binary cycle (L = 20) is a candidate cycle: True | dictionary entries 60 | |SK| 1004 of |NG| 23308, SCCs 4, largest 504
+   n = 11, state vector [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]: the all-binary cycle (L = 22) is a candidate cycle: True | dictionary entries 66 | |SK| 2024 of |NG| 2026, SCCs 4, largest 924
+   n = 11, state vector [2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 6]: the all-binary cycle (L = 22) is a candidate cycle: True | dictionary entries 66 | |SK| 2024 of |NG| 24554, SCCs 4, largest 924
+   n = 11, state vector [2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4]: the all-binary cycle (L = 22) is a candidate cycle: True | dictionary entries 66 | |SK| 2024 of |NG| 69962, SCCs 4, largest 924
+
+DFS probes regenerated: 28; candidate cycle with every stored number reproduced: 28
+SMT probes regenerated: 11; candidate cycle with every stored number reproduced: 11
+total 386 s

@@ -221,3 +221,10 @@ __marimo__/
 
 # macOS
 .DS_Store
+
+# v1.2: the stored output of the n = 6 job is cited by the paper
+!probes/satlab/results/results_lb_n6_below_288.log
+
+# Tool residue
+.claude/
+.codex_init

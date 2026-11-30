@@ -1,0 +1,7 @@
+# written by make_certs.py
+__pycache__/
+/bin/
+# proof files over 30 MB: not in the repository, regenerate with make_certs.py
+/proofs/enc1_2_2_2_2_5.kissat.drat
+/proofs/enc1_2_2_2_2_5.cadical.lrat
+/proofs/enc2_2_2_2_2_5_zero_tc.cadical.lrat

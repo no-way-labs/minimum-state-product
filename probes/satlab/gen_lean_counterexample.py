@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Emit the counterexample files of lean-counterexample/ from witness JSON files.
+"""Emit the witness modules of lean-counterexample from witness JSON files.
 
 Each generated Lean file proves, for one witness, that the system is valid in
-the sense of TokenRing.IsValidSelfStabilizingSystem and that
+the sense of TokenRing.IsValidSelfStabilizingSystem, and that some list of
+alphabet sizes of that length admits a valid system with that product
+(∃ ms, ms.length = n ∧ HasValidSystem ms ∧ listProd ms = P).  For a witness on
+n >= 9 sites with product below 4 * 3^(n-2) it also proves that
 TokenRing.ClaimedLowerBound is false.  Every piece of data in the Lean file
 (cycle, movers, rule table, rank table) is produced here from the witness;
 nothing is typed by hand.  The proof text is a fixed template, instantiated
@@ -15,17 +18,27 @@ the proof text and not at the data.
 
   gen_lean_counterexample.py
       regenerate lean-counterexample/TokenRing/N9Counterexample.lean and
-      N10Counterexample.lean from ../../witnesses, byte for byte
-  gen_lean_counterexample.py --witness W.json --out F.lean [--tag T]
+      N10Counterexample.lean from witnesses/, byte for byte
+  gen_lean_counterexample.py --upper-bounds
+      regenerate the modules listed in UPPER_BOUND_MODULES (Small3.lean, ...,
+      StripClb10.lean), the summary modules UpperBounds*.lean, the challenge
+      module Challenge.lean and lean-counterexample/comparator.json, byte for byte
+  gen_lean_counterexample.py [--upper-bounds] --out-dir DIR
+      the same files, written to DIR/TokenRing/ and DIR/comparator.json
+      instead of lean-counterexample/ (to compare with the stored files)
+  gen_lean_counterexample.py --witness W.json --out F.lean [--tag T] [--namespace NS]
       one witness; the names in the file end in T (default: number of sites)
+      and live in the namespace TokenRing.NS (default: N<T>)
   gen_lean_counterexample.py --witness W.json --out F.lean --big native --prefix 0
       debugging variant: the pass over all configurations by native_decide
       (seconds instead of minutes; adds the axioms Lean.ofReduceBool and
       Lean.trustCompiler)
 
-With the defaults all finite checks run in the Lean kernel on one thread:
-95 s for the n = 9 file and 318 s for the n = 10 file (one run each, see
-lean-counterexample/README.md).
+With the defaults all finite checks run in the Lean kernel on one thread.  The
+measured times are in lean-counterexample/README.md.  All paths above are
+relative to the repository root; the script finds the root from its own
+location and runs from any directory.  The generated files name the generator
+`satlab/gen_lean_counterexample.py`; it is this file, probes/satlab/.
 """
 import argparse
 import itertools
@@ -40,10 +53,28 @@ sys.path.insert(0, HERE)
 import sat_valid_system as S  # noqa: E402
 import seeded_insert as SI  # noqa: E402
 
-ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))  # the repository root
 WITNESS_DIR = os.path.join(ROOT, "witnesses")
 LEAN_DIR = os.path.join(ROOT, "lean-counterexample", "TokenRing")
 DEFAULT_WITNESSES = ["witness_n9_p7776.json", "witness_n10_p23328.json"]
+
+# The upper-bound modules: (witness file, module, kind).  The module name is
+# also the namespace inside TokenRing.  make_upper_bound_witnesses.py writes
+# the witness files.  The kinds "cup2" and "clb" are the two rules on the
+# ternary strip (2, 3, ..., 3, 2).
+UPPER_BOUND_MODULES = (
+    [("witness_n3_p8.json", "Small3", "small"),
+     ("witness_n4_p24.json", "Small4", "small"),
+     ("witness_n4_p32.json", "Small4P32", "small"),
+     ("witness_n5_p96.json", "Absorber5", "absorber"),
+     ("witness_n6_p288.json", "Absorber6", "absorber"),
+     ("witness_n7_p864.json", "Absorber7", "absorber"),
+     ("witness_n8_p2592.json", "Absorber8", "absorber")]
+    + [("strip_cup2_n%d.json" % n, "StripCup2_%d" % n, "cup2") for n in range(4, 11)]
+    + [("strip_clb_n%d.json" % n, "StripClb%d" % n, "clb") for n in range(5, 11)])
+# The counterexample modules, for the summary: (witness file, module, namespace).
+COUNTEREXAMPLE_MODULES = [("witness_n9_p7776.json", "N9Counterexample", "N9"),
+                          ("witness_n10_p23328.json", "N10Counterexample", "N10")]
 
 TACTIC = {"kernel": "decide +kernel", "native": "native_decide"}
 LEAF_MAX = 64  # configurations per theorem of the pass, with the default --prefix
@@ -172,7 +203,7 @@ def build(d, ms, rules):
     bad = [c for c in allc if c not in good]
     for c in bad:
         longest(c)
-    H = max(h.values())
+    H = max(h.values(), default=0)  # default: no configuration off the cycle
     big = H + 1
     rank = {c: (big if c in good else H - h[c]) for c in allc}
 
@@ -339,24 +370,47 @@ def emit_pass(ms, depth):
     return "\n".join(out)
 
 
-TEMPLATE = r'''/-
-  TokenRing.@@MODULE@@
-
+# The parts of the template that depend on whether the witness refutes
+# ClaimedLowerBound (n >= 9 and product below 4 * 3^(n-2)).
+INTRO_REFUTES = '''\
   A valid self-stabilizing system on `n = @@N@@` sites that refutes
   `ClaimedLowerBound`, the lower bound `listProd ms ≥ 4 * 3 ^ (n - 2)` for
   `n ≥ 9`.
 
-  Alphabet sizes `ms@@T@@ = @@MS@@`, product @@PRODUCT@@ < @@BOUND@@ = 4 * 3 ^ @@NM2@@.
+  Alphabet sizes `ms@@T@@ = @@MS@@`, product @@PRODUCT@@ < @@BOUND@@ = 4 * 3 ^ @@NM2@@.'''
+
+INTRO_VALID = '''\
+  A valid self-stabilizing system on `n = @@N@@` sites.
+
+  Alphabet sizes `ms@@T@@ = @@MS@@`, product @@PRODUCT@@@@RELATION@@.'''
+
+STATEMENT_REFUTES = '''
+    * `claimedLowerBound_false : ¬ ClaimedLowerBound`'''
+
+THEOREM_REFUTES = '''
+/-- The lower bound claimed in paper2 fails at `n = @@N@@`:
+    `listProd ms@@T@@ = @@PRODUCT@@ < @@BOUND@@ = 4 * 3 ^ (@@N@@ - 2)`. -/
+theorem claimedLowerBound_false : ¬ ClaimedLowerBound := by
+  intro h
+  unfold ClaimedLowerBound at h
+  have h1 : listProd ms@@T@@ ≥ 4 * 3 ^ (@@N@@ - 2) :=
+    h @@N@@ (by decide) ms@@T@@ ms@@T@@_length hasValidSystem_ms@@T@@
+  exact absurd h1 (by decide)
+'''
+
+TEMPLATE = r'''/-
+  TokenRing.@@MODULE@@
+
+@@INTRO@@
   Good cycle of length @@L@@.
 
   Main statements:
     * `n@@T@@_valid : IsValidSelfStabilizingSystem gc@@T@@ ms@@T@@ det@@T@@`
     * `M@@T@@_le_@@PRODUCT@@ :
-        ∃ ms, ms.length = @@N@@ ∧ HasValidSystem ms ∧ listProd ms = @@PRODUCT@@`
-    * `claimedLowerBound_false : ¬ ClaimedLowerBound`
+        ∃ ms, ms.length = @@N@@ ∧ HasValidSystem ms ∧ listProd ms = @@PRODUCT@@`@@STATEMENT_REFUTES@@
 
   GENERATED FILE.  Data source: `@@SRC@@`.
-  Generator: `probes/satlab/gen_lean_counterexample.py` (@@OPTIONS@@).
+  Generator: `satlab/gen_lean_counterexample.py` (@@OPTIONS@@).
   Do not edit by hand; change the generator and run it again.
 
   Shape of the proof.
@@ -387,12 +441,23 @@ import TokenRing.Model
 set_option Elab.async false
 
 namespace TokenRing
-namespace N@@T@@
+namespace @@NAMESPACE@@
 
 -- Checks over the cycle configurations and over the rule table.
 local macro "small_check" : tactic => `(tactic| @@SMALL@@)
 -- The pass over all configurations.
 local macro "big_check" : tactic => `(tactic| @@BIG@@)
+
+-- `decide (x ∈ l)` takes a proof of `LawfulBEq`.  The proof that Lean 4.36
+-- finds for `Nat` (`Std.LawfulBEqOrd.lawfulBEq` with `Nat.instLawfulEqOrd`)
+-- depends on `Classical.choice`.  The two instances below are proved from
+-- `DecidableEq` and take precedence, so that the checks of this file depend
+-- on `propext` and `Quot.sound` only.
+local instance (priority := high) lawfulBEqNat : LawfulBEq Nat where
+  eq_of_beq := of_decide_eq_true
+  rfl := of_decide_eq_self_eq_true _
+local instance (priority := high) lawfulBEqListNat : LawfulBEq (List Nat) :=
+  List.instLawfulBEq
 
 /-! ## Data (generated from the witness file) -/
 
@@ -595,7 +660,7 @@ theorem ruleInRange@@T@@ : RuleInRange gc@@T@@.n ms@@T@@ det@@T@@ := by
   have q4 := List.all_eq_true.mp q3 _ (List.mem_range.mpr hr)
   exact of_decide_eq_true q4
 
-/-! ## The counterexample -/
+/-! ## @@HEADING@@ -/
 
 /-- The witness is a valid self-stabilizing system. -/
 theorem n@@T@@_valid : IsValidSelfStabilizingSystem gc@@T@@ ms@@T@@ det@@T@@ := by
@@ -611,32 +676,25 @@ theorem hasValidSystem_ms@@T@@ : HasValidSystem ms@@T@@ := by
 theorem M@@T@@_le_@@PRODUCT@@ :
     ∃ ms : List Nat, ms.length = @@N@@ ∧ HasValidSystem ms ∧ listProd ms = @@PRODUCT@@ :=
   ⟨ms@@T@@, ms@@T@@_length, hasValidSystem_ms@@T@@, ms@@T@@_prod⟩
-
-/-- The lower bound stated in v1.0 of the paper fails at `n = @@N@@`:
-    `listProd ms@@T@@ = @@PRODUCT@@ < @@BOUND@@ = 4 * 3 ^ (@@N@@ - 2)`. -/
-theorem claimedLowerBound_false : ¬ ClaimedLowerBound := by
-  intro h
-  unfold ClaimedLowerBound at h
-  have h1 : listProd ms@@T@@ ≥ 4 * 3 ^ (@@N@@ - 2) :=
-    h @@N@@ (by decide) ms@@T@@ ms@@T@@_length hasValidSystem_ms@@T@@
-  exact absurd h1 (by decide)
-
+@@THEOREM_REFUTES@@
 #print axioms n@@T@@_valid
-#print axioms M@@T@@_le_@@PRODUCT@@
-#print axioms claimedLowerBound_false
+#print axioms M@@T@@_le_@@PRODUCT@@@@AXIOMS_REFUTES@@
 
-end N@@T@@
+end @@NAMESPACE@@
 end TokenRing
 '''
 
 
-def generate(src, out, tag, small, big, prefix):
+def generate(src, out, tag, small, big, prefix, namespace=None):
     d, ms, rules = load(src)
     n = len(ms)
     configs, movers, tbl, rank, rk_big, st = build(d, ms, rules)
     bound = 4 * 3 ** (n - 2)
-    assert n >= 9 and st["P"] < bound, "the witness does not refute ClaimedLowerBound"
+    # ClaimedLowerBound is a statement about n >= 9, so only a witness with
+    # n >= 9 and product below the bound refutes it.
+    refutes = n >= 9 and st["P"] < bound
     tag = tag or str(n)
+    namespace = namespace or "N" + tag
     if prefix is None:
         prefix = split_depth(ms, LEAF_MAX)
     assert 0 <= prefix < n
@@ -654,6 +712,13 @@ def generate(src, out, tag, small, big, prefix):
         rel = os.path.basename(src)
     text = TEMPLATE
     for key, val in [
+        ("@@INTRO@@", INTRO_REFUTES if refutes else INTRO_VALID),
+        ("@@STATEMENT_REFUTES@@", STATEMENT_REFUTES if refutes else ""),
+        ("@@THEOREM_REFUTES@@", THEOREM_REFUTES if refutes else ""),
+        ("@@AXIOMS_REFUTES@@", "\n#print axioms claimedLowerBound_false" if refutes else ""),
+        ("@@HEADING@@", "The counterexample" if refutes else "The system"),
+        ("@@RELATION@@", " = 4 * 3 ^ %d" % (n - 2) if st["P"] == bound else ""),
+        ("@@NAMESPACE@@", namespace),
         ("@@PASS@@", emit_pass(ms, prefix)),
         ("@@CYC@@", ",\n".join("  " + lean_list(c) for c in configs)),
         ("@@MOV@@", lean_list(movers)),
@@ -671,7 +736,8 @@ def generate(src, out, tag, small, big, prefix):
         ("@@L@@", str(st["L"])),
         ("@@SRC@@", rel.replace(os.sep, "/")),
         ("@@MODULE@@", os.path.splitext(os.path.basename(out))[0]),
-        ("@@OPTIONS@@", "tag %s, small %s, big %s, prefix %d" % (tag, small, big, prefix)),
+        ("@@OPTIONS@@", ("" if namespace == "N" + tag else "namespace %s, " % namespace)
+         + "tag %s, small %s, big %s, prefix %d" % (tag, small, big, prefix)),
         ("@@CHUNKNOTE@@", chunknote),
         ("@@SMALL@@", TACTIC[small]),
         ("@@BIG@@", TACTIC[big]),
@@ -686,13 +752,275 @@ def generate(src, out, tag, small, big, prefix):
     print("wrote", os.path.normpath(out), "(%d bytes)" % len(text.encode("utf-8")))
 
 
+# ---------------------------------------------------------------- summary module
+
+SUMMARY_HEAD = '''/-
+  TokenRing.UpperBounds
+
+  The valid systems of this project, collected as existence statements.  Each
+  statement fixes the number of sites `n` and the product `P`:
+
+      ∃ ms : List Nat, ms.length = n ∧ HasValidSystem ms ∧ listProd ms = P
+
+  `HasValidSystem ms` is `∃ gc det, IsValidSelfStabilizingSystem gc ms det`
+  (`TokenRing/Model.lean`).  That predicate contains `gc.n = ms.length`, so the
+  system has `n` sites, and it contains `Liveness`.
+
+    * `upper_bound_3`, ..., `upper_bound_10`: for each `n` the least product
+      among the systems of this project (8, 24, 96, 288, 864, 2592, 7776,
+      23328).  `upper_bounds` is their conjunction.
+    * `strip_4`, ..., `strip_10`: the product `4 * 3 ^ (n - 2)`, from the CUP-2
+      rule on the ternary strip `[2, 3, ..., 3, 2]`.  `strip_all` states them
+      for all `n` with `4 ≤ n ≤ 10`; `strip_sizes_4`, ..., `strip_sizes_10`
+      name the alphabet sizes.
+    * `n4_product_32`: the system on `[2, 2, 2, 4]`.
+
+  `TokenRing/UpperBoundsClb.lean` proves the statements `strip_5`, ...,
+  `strip_10` a second time, from the CLB rule on the same alphabet sizes.
+
+  Not formalised: the least product over all valid systems on `n` sites (M_n)
+  and every lower bound on it.  A theorem here says that a valid system with
+  the stated number of sites and product exists.  Each one is proved from the
+  existence theorem of the imported module named in its comment.
+
+  GENERATED FILE.  Generator: `satlab/gen_lean_counterexample.py --upper-bounds`.
+  Do not edit by hand; change the generator and run it again.
+-/
+'''
+
+CHALLENGE_HEAD = '''/-
+  TokenRing.Challenge
+
+  The statements that `lake comparator` judges, each with `sorry` for its
+  proof.  This file imports `TokenRing.Model` and nothing else.  It holds no
+  witness data and no proof.  The root module `TokenRing` does not import it,
+  so `lake build` and `lake check` leave it out.
+
+  `comparator.json` names this module as the challenge, the root module
+  `TokenRing` as the solution, and the @@COUNT@@ theorems below.
+  `lake comparator` accepts the solution if each of these theorems has in the
+  solution the statement that it has here, depends on no axiom other than
+  `propext` and `Quot.sound`, and is accepted by the kernel.  It also checks
+  that every declaration used in a statement is the same on both sides.  Here
+  these declarations are the definitions of `TokenRing/Model.lean`, which
+  both sides import, and declarations of Lean's core library.
+
+    * `UpperBounds.upper_bound_3`, ..., `UpperBounds.upper_bound_10`: some
+      valid system on `n` sites has the stated product.
+    * `UpperBounds.strip_4`, ..., `UpperBounds.strip_10`: some valid system
+      on `n` sites has product `4 * 3 ^ (n - 2)`.
+    * `UpperBounds.strip_clb_5`, ..., `UpperBounds.strip_clb_10`: the
+      statements of `strip_5`, ..., `strip_10` again.  The solution proves
+      them from a second rule.
+    * `N9.claimedLowerBound_false`, `N10.claimedLowerBound_false`: the lower
+      bound claimed in paper2 is false.  The solution proves this from the
+      system on 9 sites and again from the system on 10 sites.
+
+  GENERATED FILE.  Generator: `satlab/gen_lean_counterexample.py --upper-bounds`.
+  Each statement has the text that it has in `UpperBounds.lean`,
+  `UpperBoundsClb.lean` or the counterexample modules.
+  Do not edit by hand; change the generator and run it again.
+-/
+'''
+
+
+def put(path, text):
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    print("wrote", os.path.normpath(path), "(%d bytes)" % len(text.encode("utf-8")))
+
+
+def emit_summary(out):
+    """Write the two summary modules, the challenge module and comparator.json.
+    Every theorem of the summary modules is an existence statement with the
+    number of sites and the product fixed, proved from the existence theorem of
+    one witness module."""
+    rows = ([(w, m, m, kind) for w, m, kind in UPPER_BOUND_MODULES]
+            + [(w, m, ns, "counterexample") for w, m, ns in COUNTEREXAMPLE_MODULES])
+    es = []
+    for witness, module, namespace, kind in rows:
+        d, ms, _ = load(os.path.join(WITNESS_DIR, witness))
+        n, P = len(ms), d["product"]
+        es.append({"n": n, "ms": ms, "P": P, "module": module, "kind": kind,
+                   "namespace": namespace,
+                   "exists": "%s.M%d_le_%d" % (namespace, n, P),
+                   "sizes": "%s.hasValidSystem_ms%d" % (namespace, n)})
+    best = {}
+    for e in es:
+        if e["n"] not in best or e["P"] < best[e["n"]]["P"]:
+            best[e["n"]] = e
+    cup2 = {e["n"]: e for e in es if e["kind"] == "cup2"}
+    clb = {e["n"]: e for e in es if e["kind"] == "clb"}
+    rest = [e for e in es if e["kind"] not in ("cup2", "clb") and best[e["n"]] is not e]
+    # SUMMARY_HEAD names these ranges and values.
+    assert sorted(best) == list(range(3, 11))
+    assert [best[n]["P"] for n in sorted(best)] == [8, 24, 96, 288, 864, 2592, 7776, 23328]
+    assert sorted(cup2) == list(range(4, 11)) and sorted(clb) == list(range(5, 11))
+    assert [(e["n"], e["P"]) for e in rest] == [(4, 32)]
+    for e in list(cup2.values()) + list(clb.values()):
+        assert e["ms"] == tuple([2] + [3] * (e["n"] - 2) + [2])
+        assert e["P"] == 4 * 3 ** (e["n"] - 2)
+
+    def exists(n, p):
+        return ("∃ ms : List Nat, ms.length = %s ∧ HasValidSystem ms ∧ listProd ms = %s"
+                % (n, p))
+
+    names, body = [], []
+    stmts = {}  # theorem name -> statement; the challenge module takes its statements here
+
+    def direct(name, doc, stmt, proof):
+        names.append(name)
+        stmts[name] = stmt
+        body.append("/-- %s -/\ntheorem %s :\n    %s :=\n  %s\n" % (doc, name, stmt, proof))
+
+    def strip(name, rule, e):
+        n = e["n"]
+        names.append(name)
+        stmts[name] = exists(n, "4 * 3 ^ (%d - 2)" % n)
+        body.append(
+            "/-- `n = %d`: the %s rule on `%s`, product %d = 4 * 3 ^ %d (`TokenRing.%s`). -/\n"
+            "theorem %s :\n    %s := by\n"
+            "  obtain ⟨ms, hlen, hvalid, hprod⟩ := %s\n"
+            "  exact ⟨ms, hlen, hvalid, hprod.trans (by decide)⟩\n"
+            % (n, rule, lean_list(e["ms"]), e["P"], n - 2, e["module"],
+               name, stmts[name], e["exists"]))
+
+    body.append("/-! ## For each number of sites, the least product among the systems here -/\n")
+    for n in sorted(best):
+        e = best[n]
+        direct("upper_bound_%d" % n,
+               "`n = %d`: alphabet sizes `%s`, product %d (`TokenRing.%s`)."
+               % (n, lean_list(e["ms"]), e["P"], e["module"]),
+               exists(n, e["P"]), e["exists"])
+    refs = ["upper_bound_%d" % n for n in sorted(best)]
+    direct("upper_bounds",
+           "The statements `upper_bound_3`, ..., `upper_bound_10` together.",
+           " ∧\n    ".join("(%s)" % exists(n, best[n]["P"]) for n in sorted(best)),
+           "⟨" + ",\n    ".join(", ".join(refs[i:i + 4]) for i in range(0, len(refs), 4)) + "⟩")
+
+    body.append("/-! ## The ternary strip `[2, 3, ..., 3, 2]`: product `4 * 3 ^ (n - 2)` -/\n")
+    for n in sorted(cup2):
+        strip("strip_%d" % n, "CUP-2", cup2[n])
+    names.append("strip_all")
+    body.append(
+        "/-- The statements `strip_4`, ..., `strip_10` as one statement about `n`. -/\n"
+        "theorem strip_all (n : Nat) (hlo : 4 ≤ n) (hhi : n ≤ 10) :\n    %s := by\n"
+        "  have h : %s := by omega\n"
+        "  rcases h with %s\n%s\n"
+        % (exists("n", "4 * 3 ^ (n - 2)"),
+           " ∨ ".join("n = %d" % n for n in sorted(cup2)),
+           " | ".join(["rfl"] * len(cup2)),
+           "\n".join("  · exact strip_%d" % n for n in sorted(cup2))))
+    for n in sorted(cup2):
+        direct("strip_sizes_%d" % n,
+               "The alphabet sizes of the ternary strip on %d sites admit a valid system "
+               "(`TokenRing.%s`)." % (n, cup2[n]["module"]),
+               "HasValidSystem %s" % lean_list(cup2[n]["ms"]), cup2[n]["sizes"])
+
+    body.append("/-! ## A further system -/\n")
+    for e in rest:
+        direct("n%d_product_%d" % (e["n"], e["P"]),
+               "`n = %d`: alphabet sizes `%s`, product %d (`TokenRing.%s`)."
+               % (e["n"], lean_list(e["ms"]), e["P"], e["module"]),
+               exists(e["n"], e["P"]), e["exists"])
+
+    def write(path, head, imports):
+        text = (head
+                + "\n" + "\n".join("import TokenRing.%s" % e["module"] for e in imports)
+                + "\n\n-- Check this file on one thread, like the witness modules.\n"
+                  "set_option Elab.async false\n"
+                + "\nnamespace TokenRing\nnamespace UpperBounds\n\n"
+                + "\n".join(body)
+                + "\n" + "\n".join("#print axioms %s" % nm for nm in names)
+                + "\n\nend UpperBounds\nend TokenRing\n")
+        put(path, text)
+
+    write(out, SUMMARY_HEAD, [e for e in es if e["kind"] != "clb"])
+
+    # The CLB rule proves the strip statements a second time.  They go to a
+    # module of their own, so that UpperBounds.lean imports one witness module
+    # for each of its statements.
+    clb_head = '''/-
+  TokenRing.UpperBoundsClb
+
+  The statements `strip_5`, ..., `strip_10` of `TokenRing/UpperBounds.lean` a
+  second time, proved from the CLB rule on the ternary strip
+  `[2, 3, ..., 3, 2]`:
+
+      ∃ ms : List Nat, ms.length = n ∧ HasValidSystem ms ∧ listProd ms = 4 * 3 ^ (n - 2)
+
+  The theorems are `strip_clb_5`, ..., `strip_clb_10`, in the namespace
+  `TokenRing.UpperBounds`.  They are in a module of their own, so that
+  `UpperBounds.lean` imports one witness module for each of its statements.
+
+  GENERATED FILE.  Generator: `satlab/gen_lean_counterexample.py --upper-bounds`.
+  Do not edit by hand; change the generator and run it again.
+-/
+'''
+    names.clear()
+    body.clear()
+    body.append("/-! ## The CLB rule on the ternary strip `[2, 3, ..., 3, 2]` -/\n")
+    for n in sorted(clb):
+        strip("strip_clb_%d" % n, "CLB", clb[n])
+    write(os.path.join(os.path.dirname(out), "UpperBoundsClb.lean"), clb_head,
+          [clb[n] for n in sorted(clb)])
+
+    # The challenge for `lake comparator`: the judged theorems, each with the
+    # statement that it has in the solution and with `sorry` for its proof.
+    refuted = "¬ ClaimedLowerBound"
+    assert "theorem claimedLowerBound_false : %s := by\n" % refuted in THEOREM_REFUTES
+    counter = [e for e in es if e["kind"] == "counterexample"]
+    for e in counter:  # generate() emits claimedLowerBound_false under this condition
+        assert e["n"] >= 9 and e["P"] < 4 * 3 ** (e["n"] - 2)
+    sections = [
+        ("For each number of sites, the least product among the systems of this project",
+         ["upper_bound_%d" % n for n in sorted(best)]),
+        ("The ternary strip `[2, 3, ..., 3, 2]`: product `4 * 3 ^ (n - 2)`",
+         ["strip_%d" % n for n in sorted(cup2)]),
+        ("The strip statements for `n = 5, ..., 10` again, under the names of the CLB proofs",
+         ["strip_clb_%d" % n for n in sorted(clb)]),
+    ]
+    judged = [nm for _, nms in sections for nm in nms]
+    falses = ["%s.claimedLowerBound_false" % e["namespace"] for e in counter]
+
+    def sorried(name, stmt):
+        return "theorem %s :\n    %s :=\n  sorry\n" % (name, stmt)
+
+    text = (CHALLENGE_HEAD.replace("@@COUNT@@", str(len(judged) + len(falses)))
+            + "\nimport TokenRing.Model\n\nnamespace TokenRing\nnamespace UpperBounds\n\n"
+            + "\n".join("/-! ## %s -/\n\n%s"
+                        % (title, "\n".join(sorried(nm, stmts[nm]) for nm in nms))
+                        for title, nms in sections)
+            + "\nend UpperBounds\n\n/-! ## The lower bound claimed in paper2 is false -/\n\n"
+            + "\n".join(sorried(nm, refuted) for nm in falses)
+            + "\nend TokenRing\n")
+    put(os.path.join(os.path.dirname(out), "Challenge.lean"), text)
+
+    # The configuration of `lake comparator`, at its default location.
+    config = {
+        "challenge_module": "TokenRing.Challenge",
+        "solution_module": "TokenRing",
+        "theorem_names": (["TokenRing.UpperBounds." + nm for nm in judged]
+                          + ["TokenRing." + nm for nm in falses]),
+        "permitted_axioms": ["propext", "Quot.sound"],
+    }
+    put(os.path.join(os.path.dirname(out), os.pardir, "comparator.json"),
+        json.dumps(config, indent=2) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--upper-bounds", action="store_true",
+                    help="regenerate the modules of UPPER_BOUND_MODULES, the summary "
+                         "modules UpperBounds.lean and UpperBoundsClb.lean, the challenge "
+                         "module Challenge.lean and comparator.json")
+    ap.add_argument("--namespace",
+                    help="namespace of the Lean file inside TokenRing (default: N<tag>)")
     ap.add_argument("--witness",
                     help="witness JSON file; without it, the default witnesses in "
-                         "../../witnesses are processed")
+                         "witnesses/ are processed")
     ap.add_argument("--out",
-                    help="output .lean file (default: lean/TokenRing/TokenRing/"
+                    help="output .lean file (default: lean-counterexample/TokenRing/"
                          "N<tag>Counterexample.lean)")
     ap.add_argument("--tag",
                     help="suffix of the names in the Lean file: ms<tag>, gc<tag>, det<tag>, "
@@ -706,20 +1034,39 @@ def main():
                          "theorem per value combination (0: a single theorem); default: "
                          "the smallest split with at most %d configurations per theorem"
                          % LEAF_MAX)
+    ap.add_argument("--out-dir",
+                    help="without --witness: write the modules to DIR/TokenRing/ and "
+                         "comparator.json to DIR, instead of lean-counterexample/")
     a = ap.parse_args()
 
+    lean_dir = LEAN_DIR
+    if a.out_dir:
+        if a.witness is not None:
+            ap.error("--out-dir takes no --witness (use --out)")
+        lean_dir = os.path.join(os.path.abspath(a.out_dir), "TokenRing")
+        os.makedirs(lean_dir, exist_ok=True)
+
     if a.witness is None:
-        if a.out or a.tag:
-            ap.error("--out and --tag need --witness")
-        jobs = [(os.path.join(WITNESS_DIR, w), None, None) for w in DEFAULT_WITNESSES]
+        if a.out or a.tag or a.namespace:
+            ap.error("--out, --tag and --namespace need --witness")
+        if a.upper_bounds:
+            jobs = [(os.path.join(WITNESS_DIR, w), os.path.join(lean_dir, m + ".lean"), None, m)
+                    for w, m, _ in UPPER_BOUND_MODULES]
+        else:
+            jobs = [(os.path.join(WITNESS_DIR, w), None, None, None)
+                    for w in DEFAULT_WITNESSES]
     else:
-        jobs = [(a.witness, a.out, a.tag)]
-    for src, out, tag in jobs:
+        if a.upper_bounds:
+            ap.error("--upper-bounds takes no --witness")
+        jobs = [(a.witness, a.out, a.tag, a.namespace)]
+    for src, out, tag, namespace in jobs:
         if tag is None:
             tag = str(len(load(src)[1]))
         if out is None:
-            out = os.path.join(LEAN_DIR, "N%sCounterexample.lean" % tag)
-        generate(src, out, tag, a.small, a.big, a.prefix)
+            out = os.path.join(lean_dir, "N%sCounterexample.lean" % tag)
+        generate(src, out, tag, a.small, a.big, a.prefix, namespace)
+    if a.upper_bounds:
+        emit_summary(os.path.join(lean_dir, "UpperBounds.lean"))
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare both tables' CΦ 6-tuple graphs and find SCCs."""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import T_bot, T_low, T_high, T_top, T_mid as T_mid_new
 from collections import defaultdict, deque
 

@@ -172,3 +172,26 @@ only sorted vectors were run, so no n = 6 multiset is excluded by the runs in
 section 4. The sweep announced there as "running in background" is reported in
 the paper as UNSAT on {2^4, 3, 4} (about 2170 s) and UNKNOWN on the other five
 vectors; its run log is not archived.
+
+## Addendum, 2026-11-29 (v1.2)
+
+1. Section 4 justifies the second sym-break constraint (processor 0 is the
+   mover at the origin) by a cyclic rotation of the processor indices. That
+   justification is wrong: a rotation is not a symmetry of a state vector that
+   is not constant, and five of the six n = 5 vectors are not constant. The
+   constraint is sound for another reason. Every directed cycle of the
+   configuration graph consists of good configurations and moves every
+   processor (fairness), so processor 0 moves at some good configuration; a
+   renaming of the states of each processor sends that configuration to the
+   origin and the new value of processor 0 to 1. The verdicts are unaffected.
+2. "Knuth-relaxed convention" in this memo means the central daemon without the
+   connectedness property. The model of the 1985 seminar report also lets any
+   nonempty subset of the processors that can move do so in one step (report
+   p. 67). A system valid in that model is relaxed-valid in the sense of this
+   memo, so the UNSAT results here also hold for the 1985 model; the SAT
+   result on (2,2,2,3,4) does not transfer.
+3. The solver output of the runs in Sections 2 and 5 was not archived. The six
+   n = 5 runs, the control and four n = 6 runs (products 64, 96, 128, 144)
+   were repeated on 2026-11-29 with z3 4.16.0; the output is
+   `probes/audit_v1.2/encoding/z3_relaxed.out`. All verdicts agree with the
+   tables above.

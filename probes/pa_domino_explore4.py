@@ -10,7 +10,7 @@ Strategy: Use the verifier infrastructure to enumerate actual sweep cycles
 at n=9 with 3 consecutive binary, and trace where EC occurs.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 # Actually let me work with small n first to understand.
 # At n=5 with ms=(2,2,2,3,3), let's enumerate sweep cycles and find EC.

@@ -1,0 +1,51 @@
+currency_table.py
+input cycles_97_cache.json sha256[:16] = 02fd3f820ee06ddd
+records: 97 (valid 10, candidate 87); classes {'at_clb': 6, 'at_smallN': 4, 'sub': 78, 'sub_n9table7': 9}
+cycles that fail the check (closed, one mover per step as recorded, distinct configurations): 0
+largest |recomputed - currencies_97.csv| per column: {'kappa_mover': 0.0, 'kappa_total': 0.0, 'H_pos_sum': 5e-07, 'H_joint': 4.9e-07, 'prod': 0.0, 'log2_prod': 0.0}
+cache against corpus_canonical.json on (n, ordered state vector, L): 96 of 97 records agree
+   only in corpus_canonical.json: (8, (2, 2, 2, 2, 2, 3, 3, 5), 46)
+   only in cycles_97_cache.json : (8, (2, 2, 2, 2, 3, 3, 2, 5), 22)
+records with T_mu != L: 30 of 97; by (class, n): {('sub', 5): 5, ('sub', 6): 1, ('sub', 7): 1, ('sub', 8): 23}; T_mu = L/2 on all of them: True
+
+records per n (valid, candidate): {5: (2, 8), 6: (2, 7), 7: (2, 4), 8: (2, 59), 9: (1, 9), 10: (1, 0)}
+
+Table over n = 5..9.  ">" = valid above candidate, "<" = valid below candidate.
+quantity     AUC       AUC(valid   strict n: [n and direction]        CV (k)       stored summary: mean_auc, strict, CV
+             (per-n dir)  above)
+log2 prod m  1.0000    1.0000      5: 5> 6> 7> 8> 9>                  0.0299 (1)   1.0000, 5, 0.0299
+prod m       1.0000    1.0000      5: 5> 6> 7> 8> 9>                  1.0481 (2)   1.0000, 5, 1.0481
+H_pos_sum    0.8823    0.8823      3: 5> 6> 7>                        0.0257 (1)   0.8823, 3, 0.0257
+H_joint      0.8663    0.6663      2: 7> 9<                           0.0293 (0)   0.8663, 2, 0.0293
+L            0.7839    0.5839      2: 7> 9<                           0.2283 (1)   0.7839, 2, 0.2283
+T_mu         0.8214    0.6214      2: 7> 9<                           0.2283 (1)   not in the stored summary
+kappa_total  0.7817    0.5817      2: 7> 9<                           0.1139 (1)   0.7817, 2, 0.1139
+kappa_mover  0.6974    0.5686      2: 7> 9<                           0.1276 (1)   0.6974, 2, 0.1276
+
+Per-n direction and AUC_n (AUC_n in the direction shown):
+log2 prod m  n=5 > 1.0000  n=6 > 1.0000  n=7 > 1.0000  n=8 > 1.0000  n=9 > 1.0000
+prod m       n=5 > 1.0000  n=6 > 1.0000  n=7 > 1.0000  n=8 > 1.0000  n=9 > 1.0000
+H_pos_sum    n=5 > 1.0000  n=6 > 1.0000  n=7 > 1.0000  n=8 > 0.8559  n=9 > 0.5556
+H_joint      n=5 > 0.8750  n=6 > 0.6429  n=7 > 1.0000  n=8 > 0.8136  n=9 < 1.0000
+L            n=5 > 0.5938  n=6 > 0.5714  n=7 > 1.0000  n=8 > 0.7542  n=9 < 1.0000
+T_mu         n=5 > 0.7812  n=6 > 0.5714  n=7 > 1.0000  n=8 > 0.7542  n=9 < 1.0000
+kappa_total  n=5 > 0.6250  n=6 > 0.5714  n=7 > 1.0000  n=8 > 0.7119  n=9 < 1.0000
+kappa_mover  n=5 > 0.5938  n=6 > 0.5714  n=7 > 1.0000  n=8 < 0.3220  n=9 < 1.0000
+
+n = 9: the valid record (2, 3, 3, 3, 3, 3, 3, 3, 2) (class at_clb, product 8748) and the nine candidate records (product [7776])
+quantity     strip     nine candidates, sorted                                                      candidates below / equal / above the strip
+H_pos_sum    12.0800   10.0774 10.1503 10.1503 10.4674 11.9932 12.1532 12.2960 12.3703 12.5332      5 / 0 / 4
+H_joint      5.5606    5.7138 5.7847 5.7847 5.9201 6.0688 6.1095 6.1124 6.1307 6.1691               0 / 0 / 9
+L            25        39 44 47 47 47 51 53 53 53                                                   0 / 0 / 9
+T_mu         25        39 44 47 47 47 51 53 53 53                                                   0 / 0 / 9
+kappa_total  75        107 119 119 120 123 127 129 130 133                                          0 / 0 / 9
+kappa_mover  25        39 43 43 43 44 45 45 46 47                                                   0 / 0 / 9
+candidate multisets at n = 9: {(2, 2, 2, 3, 3, 3, 3, 3, 4): 5, (2, 2, 2, 2, 3, 3, 3, 3, 6): 4}
+
+log2(prod m)/n on the 10 valid records: min 1.3170, max 1.4680, mean 1.4010
+   at_smallN n=5 1.3170  at_smallN n=6 1.3617  at_smallN n=7 1.3936  at_smallN n=8 1.4175  at_clb n=5 1.3510  at_clb n=6 1.3900  at_clb n=7 1.4178  at_clb n=8 1.4387  at_clb n=9 1.4550  at_clb n=10 1.4680
+valid records, (class, n, L, T_mu): [('at_smallN', 5, 18, 18), ('at_smallN', 6, 35, 35), ('at_smallN', 7, 52, 52), ('at_smallN', 8, 55, 55), ('at_clb', 5, 13, 13), ('at_clb', 6, 16, 16), ('at_clb', 7, 19, 19), ('at_clb', 8, 22, 22), ('at_clb', 9, 25, 25), ('at_clb', 10, 28, 28)]
+
+witnesses/witness_n9_p7776.json: ms (2, 2, 3, 4, 3, 3, 3, 3, 2), product 7776
+   walk from cycle_start: one privileged site at every step: True; L = 64 (stored cycle_length 64)
+   firing counts per site [2, 6, 14, 16, 6, 6, 7, 5, 2], sum 64, gcd 1; least period of the mover sequence T_mu = 64

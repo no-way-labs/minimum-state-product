@@ -36,9 +36,9 @@ import numpy as np
 from scipy.optimize import linprog
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLAUDE_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "..", "claude"))
+PROBES_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "probes"))
 DOCS_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "..", "docs"))
-sys.path.insert(0, CLAUDE_DIR)
+sys.path.insert(0, PROBES_DIR)
 sys.path.insert(0, DOCS_DIR)
 
 from verifier import verify_system  # type: ignore

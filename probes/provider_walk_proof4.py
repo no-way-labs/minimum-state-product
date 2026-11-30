@@ -2,7 +2,7 @@
 Fast provider check at n=5 only, restricted cycle lengths.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def check_provider(word, ms, n):

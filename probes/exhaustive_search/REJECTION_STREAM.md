@@ -137,7 +137,7 @@ completion, together with a proof that the enumeration misses none:
 Step 2 is not complete as implemented. `driver.py` and `exhaustive.c` cap
 the length of a candidate cycle at max(3n, 2P/n), where P is the product of
 the state counts: 12 for (2,2,2,2) and 15 for (2,2,2,2,2). The cap is not
-among the pruning rules of Appendix C and has no soundness argument. The
+among the pruning rules of Appendix B and has no soundness argument. The
 stored streams therefore cover the candidate cycles within the cap only.
 
 ## Pruning rules (proof-critical vs. optimisation)

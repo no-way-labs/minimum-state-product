@@ -1,0 +1,26 @@
+rule tables on (2,2,2,2) with exactly one privileged processor at every configuration: 272
+cycle structure of the move graph (length, every processor moves) -> number of tables:
+   [(2, False), (2, False)]  64
+   [(2, False), (2, False), (2, False), (2, False)]  160
+   [(2, False), (2, False), (2, False), (2, False), (2, False), (2, False), (2, False), (2, False)]  32
+   [(4, False), (4, False), (4, False), (4, False)]  8
+   [(8, True), (8, True)]  8
+tables with two cycles of 8 configurations: 8
+  accepted by the own check of the relaxed convention: 8
+  accepted by verify_relaxed with two cycles (docs/m5rel/relaxed_verifier.py): 8
+  accepted by verify_system (docs/verifier.py, connected convention): 0
+tables of the whole family accepted by verify_system: 0
+tables whose cycle through 0000 is the cycle of the 1985 notes: 1
+selected table (processor: triples (left,own,right) at which it changes its value):
+   P0: [(0, 0, 0), (1, 1, 1)]
+   P1: [(0, 1, 1), (1, 0, 0)]
+   P2: [(0, 1, 1), (1, 0, 0)]
+   P3: [(0, 1, 0), (1, 0, 1)]
+   cycle:  0000 1000 1100 1110 1111 0111 0011 0001
+   movers: 0 1 2 3 0 1 2 3
+   cycle:  0010 1010 1011 1001 1101 0101 0100 0110
+   movers: 0 3 2 1 0 3 2 1
+stored file gray_two_cycles_n4.json equals the selected table: True
+stored table: verify_relaxed valid=True with 2 cycles of lengths [8, 8]; verify_system valid=False
+RESULT: PASS
+exit status: 0

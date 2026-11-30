@@ -152,7 +152,7 @@ print("="*60)
 
 # Use the project's verifier
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 try:
     from verifier import verify_system as vs_orig
     print("  Loaded project verifier")

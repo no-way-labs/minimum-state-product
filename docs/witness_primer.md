@@ -1,5 +1,5 @@
 ---
-title: "Witness Primer — State-Product Records for Self-Stabilizing Token Rings"
+title: "Witness Primer: State-Product Records for Self-Stabilizing Token Rings"
 author: "K Alexander A-M"
 date: "April 2026"
 geometry: margin=1in
@@ -14,6 +14,8 @@ fontsize: 11pt
 > (2) The values at `n = 6, 7, 8` are upper bounds only. The exhaustive
 > search that v1.0 cited for their lower bounds was never run. The exact
 > values are `M_3 = 8`, `M_4 = 24` and `M_5 = 96`.
+> (v1.2, 2026-11-30: `M_6 = 288` is now proved with computation; the values
+> at `n = 7, 8` remain upper bounds only.)
 > Sections 3.1, 3.5, 4, 5, 6, 7.1 and 8 were corrected on that date. The
 > other sections are unchanged.
 
@@ -53,12 +55,12 @@ A witness is a concrete, verified valid system:
    (liveness, mutual exclusion, closure, convergence, fairness).
 
 The witness certifies `M_n ≤ ∏ m_i`. A lower bound must rule out *every*
-smaller product — every `ms` with `∏ m_i` below the target, under every
+smaller product, that is, every `ms` with `∏ m_i` below the target, under every
 possible choice of transition tables.
 
 To verify a candidate system by computer you enumerate the configuration
-space (size `∏ m_i`) and check each property. Enumeration is feasible
-through roughly `n ≈ 18` at the products exhibited below. The Python
+space (size `∏ m_i`) and check each property. The largest enumeration
+rerun for v1.2 is at `n = 16` (19,131,876 configurations, §5.4). The Python
 verifier used throughout this project is
 `probes/verifier.py` (function `verify_system(ms, fs)`);
 accompanying scripts `verify_witnesses.py`, `clb_verify_8748.py`, and
@@ -73,7 +75,7 @@ forms a single cycle (the **good cycle**) under the central daemon. The
 five properties together say: every bad configuration converges to the
 good cycle in finitely many steps, and every processor moves within one
 lap around the cycle. The good cycle is the combinatorial heart of a
-witness — its length, mover pattern, and shape determine most of the
+witness; its length, mover pattern, and shape determine most of the
 construction's flavour.
 
 ---
@@ -107,7 +109,8 @@ For `n ∈ {5, 6, 7, 8}` the best known upper bound is
 It is realized by the "3-binary + 1-quaternary + ternary fill" family
 below. At `n = 5` the bound is exact: `M_5 = 96`, and the lower bound
 comes from a complete SAT search
-(`probes/satlab/verify_small_n_lower_bounds.py`). At `n = 6, 7, 8` no
+(`probes/satlab/verify_small_n_lower_bounds.py`). At `n = 6` the matching
+lower bound is proved with computation in v1.2 (`M_6 = 288`); at `n = 7, 8` no
 matching lower bound is proved. v1.0 stated all four values as exact.
 
 | `n` | product | factorization | status |
@@ -117,10 +120,15 @@ matching lower bound is proved. v1.0 stated all four values as exact.
 | 7 | 864  | `2^3 · 3^3 · 4` | upper bound |
 | 8 | 2592 | `2^3 · 3^4 · 4` | upper bound |
 
-Small cases outside this primer's scope: `M_3 = 8` and `M_4 = 16` via
-Gray-code constructions (p2.md §4.1); under central-daemon fairness,
-`M_4 = 24` is exact with witness `ms = (2, 2, 2, 3)`, formalized in
-Lean as `M_4_eq_24` (`LeanMn/SmallN/Theorem.lean`). A looser
+Small cases outside this primer's scope: `M_3 = 8` (Gray code, p2.md
+§4.1). At `n = 4` the value depends on the model. The 1985 notes drop
+the requirement that the good configurations form one cycle, and in
+that model the product 16 on `(2, 2, 2, 2)` is attained by a system
+with two good cycles of 8 configurations
+(`probes/audit_v1.2/upper/gray_two_cycles_n4.py`). In the model of this
+primer (one good cycle), `M_4 = 24` with witness `ms = (2, 2, 2, 3)`;
+the Lean statement is `M_4_eq_24` (`LeanMn/SmallN/Theorem.lean`), for
+the predicate `valid` described in `lean/KNOWN_ISSUES.md`. A looser
 `(2, 2, 2, 4)` witness at product 32 also exists (stored as
 `witness_n4` in `verify_witnesses.py`, and as `w4System` in
 `LeanMn/SmallN/Defs.lean`).
@@ -171,7 +179,7 @@ Empirically measured good-cycle lengths `L` for the witnesses above:
 
 No closed-form description of `L(n)` is known in this regime. The
 cycle length and mover pattern change qualitatively from one `n` to the
-next — there is no single parameterized family that generates all four.
+next, and there is no single parameterized family that generates all four.
 Each witness is, in effect, a hand-solved combinatorial puzzle
 consistent with the shared skeleton above.
 
@@ -201,7 +209,7 @@ a wave to propagate across them unidirectionally (the 1985 seminar's
 "quasi-unidirectionality" argument, p2.md §4.2); the quaternary at
 distance 2 from the block is exactly the state budget needed to let
 the wave re-enter the block after traversing the ternary ring. The
-fourth state of the quaternary is not "wasted" — removing it (dropping
+fourth state of the quaternary is not "wasted": removing it (dropping
 to ternary) breaks the good cycle at every tested placement.
 
 v1.0 added here that the pattern fails at `n = 9`. That is false: the
@@ -218,11 +226,19 @@ theorem upper_bound_small (n : Nat) (h5 : 5 ≤ n) (h8 : n ≤ 8) :
     ∃ sys : System, valid sys ∧ stateProduct sys.rs = 32 * 3 ^ (n - 4)
 ```
 
-in `LeanMn/UpperBound/Theorem.lean`, closing `M_n ≤ 32 · 3^{n-4}` for
-every `n ∈ {5, 6, 7, 8}`. Validity is proved per-n by an explicit good
-cycle plus a bad-configuration rank function that strictly decreases on
-every bad step; the rank tables are sealed by `native_decide +revert`.
-No axioms beyond Lean's kernel.
+in `LeanMn/UpperBound/Theorem.lean`. The statement does not mention the
+number of processors of `sys`, and the predicate `valid` has no liveness
+clause, so the statement is weaker than `M_n ≤ 32 · 3^{n-4}`
+(`lean/KNOWN_ISSUES.md`). The systems of the proof have `n` processors.
+The statements with the ring size and all six properties are in the
+separate project `lean-counterexample/`. Validity is proved per-n by an
+explicit good cycle plus a bad-configuration rank function that strictly
+decreases on every bad step; the rank tables are checked by
+`native_decide +revert`. The theorem depends on the axioms `propext`,
+`Classical.choice`, `Quot.sound`, `Lean.ofReduceBool` and
+`Lean.trustCompiler`. The last two come from `native_decide`, which
+trusts the Lean compiler for the evaluation
+(`probes/audit_v1.2/upper/leanmn_statements.out`).
 
 ---
 
@@ -291,7 +307,7 @@ present. It says nothing about this family:
 ## 5.1 The ternary-strip state vector
 
 For every tested `n` (Lean for `n ∈ {4, …, 10}`, Python for
-`n ∈ {5, …, 18}`), a valid system exists at
+`n ∈ {5, …, 16}`; §5.4), a valid system exists at
 
     ms = (2, 3, 3, …, 3, 2)
 
@@ -299,10 +315,10 @@ with product `2 · 3^{n-2} · 2 = 4 · 3^{n-2}`. We call this the
 **ternary-strip** state vector. Two distinct rule tables on this
 state vector are relevant:
 
-- **CLB** ("canonical large-n") — more compact good cycle
+- **CLB** ("canonical large-n"): more compact good cycle
   (`n² − 2n + 8` good configurations); Python-verified for
-  `n ∈ {5, …, 18}`. Described in §5.2–§5.4.
-- **CUP-2** — same state vector, different rule table (87 entries,
+  `n ∈ {5, …, 16}`. Described in §5.2–§5.4.
+- **CUP-2**: same state vector, different rule table (87 entries,
   n-independent); good cycle has `(n+2)(n+3)/2 − 5` configurations;
   Lean-formalized for `n ∈ {4, …, 10}` via per-n rank certificates.
   See §5.6.
@@ -313,7 +329,7 @@ yield the same upper bound `M_n ≤ 4 · 3^{n-2}`.
 The shape is minimal: binary processors at the two endpoints `P_0` and
 `P_{n-1}`, ternary fill everywhere in between. There is no quaternary,
 no consecutive binary, no buffer structure. The construction is
-uniform in `n` — one recipe covers every ring size.
+uniform in `n`: one recipe covers every ring size.
 
 ## 5.2 The good cycle is a bounce
 
@@ -327,7 +343,7 @@ with length `3n - 2`. One full lap fires each of the binary endpoints
 twice and each of the `n - 2` ternary interior positions three times, closing
 after `3n - 2` steps. More concretely, after three complete laps the
 composed permutation on states returns every processor to its initial
-value — so the bounce closes at period `3n - 2`, not `n - 1` or `2n - 2`.
+value, so the bounce closes at period `3n - 2`, not `n - 1` or `2n - 2`.
 
 Cycle statistics:
 
@@ -370,11 +386,19 @@ certificate suitable for Lean.
 
 ## 5.4 Verification at larger `n`
 
-The CLB construction has been Python-verified for `n ∈ {5, …, 18}`,
-covering up to 172M configurations at the largest tested `n`. In every
-tested case the five Dijkstra properties hold, giving empirically
+The CLB construction was verified in Python for `n ∈ {5, …, 16}` in
+the reruns for v1.2: `n = 5, …, 14` with `verify_system`
+(`probes/audit_v1.2/upper/clb_rerun_5_14.out`) and `n = 15, 16` with the
+checks inside `probes/clb_fast_generalize.py`
+(`probes/audit_v1.2/upper/clb_fast_generalize_15_16.out`), up to
+19,131,876 configurations at `n = 16`. In every rerun the system is
+valid, which gives, by computation,
 
-    M_n ≤ 4 · 3^{n-2} for all n ∈ {5, …, 18}.
+    M_n ≤ 4 · 3^{n-2} for all n ∈ {5, …, 16}.
+
+For `n = 17` and `n = 18` the only record is the table of
+`exploration_logs/exploration_log_clb.md` (runs of 499 s and 1470 s,
+both reported valid). These two runs were not repeated for v1.2.
 
 The Lean formalization uses the sibling CUP-2 rule table (§5.6) on the
 same state vector and certifies the same bound for `n ∈ {4, …, 10}`.
@@ -383,13 +407,13 @@ cites Dijkstra's 1974 classical `M_n ≤ 3^n` construction (p2.md §2,
 "Solution 3") as the fallback universal bound.
 
 At `n ∈ {5, …, 10}` the `4·3^{n-2}` bound is not the best known:
-`32 · 3^{n-4}` is realized (§3, §4). For `11 ≤ n ≤ 18` it is the best
-explicit upper bound. It is not conjectured to be sharp for any `n`.
+`32 · 3^{n-4}` is realized (§3, §4). For `11 ≤ n ≤ 16` it is the best
+explicit upper bound verified by a rerun. It is not conjectured to be sharp for any `n`.
 
 ## 5.5 Historical looser construction (Sol 3 v1)
 
 One further related construction is worth naming briefly: **Sol 3 v1**,
-with `ms = (2, 3, 3, …, 3)` — one binary at an endpoint, ternary
+with `ms = (2, 3, 3, …, 3)`, with one binary at an endpoint, ternary
 elsewhere. Product `2 · 3^{n-1}`. Valid for `n ≥ 3`; gives
 `M_n ≤ 2 · 3^{n-1}`, looser than `4 · 3^{n-2}` by a factor `3/2`.
 Historical interest only: it is the simplest valid non-uniform family
@@ -432,8 +456,9 @@ table is in `LeanMn/Tables.lean`; the good cycle is in
 `LeanMn/Cycle.lean`; the per-n rank certificates (`cup2Converges4`
 through `cup2Converges10`) live in `LeanMn/SmallN/Cup2Convergence.lean`
 and are auto-generated by
-`probes/gen_cup2_ranks.py`. No axioms beyond Lean's
-kernel. For `n ≥ 11` there is no Lean upper-bound theorem; the paper
+`probes/gen_cup2_ranks.py`. The axioms are those of
+`upper_bound_small` (§4), and the two limits of that statement (no ring
+size, no liveness clause) apply. For `n ≥ 11` there is no Lean upper-bound theorem; the paper
 cites Dijkstra's 1974 classical `M_n ≤ 3^n` construction.
 
 ---
@@ -461,7 +486,9 @@ questions from p2.md §3.
 ## 6.2 Structural features the LB must respect
 
 - Three consecutive binary processors are **compatible** with a valid
-  system at every `n ∈ {5, …, 10}`. Any argument that blocks three
+  system at `n = 5, 6, 7, 9, 10` (the systems of §3 and §4; at `n = 8`
+  the binary processors of the stored system are at positions 0, 1, 6).
+  Any argument that blocks three
   consecutive binaries proves too much.
 - A single quaternary processor separated from a binary block is the
   "extra state budget" that carries this family. An LB that ignores
@@ -486,7 +513,7 @@ A lower bound at threshold `T` must rule out every finite candidate
    configurations can satisfy mutual exclusion + closure + fairness at
    any `ms` with `∏ m_i < T`. A good cycle, if it exists, has a rich
    combinatorial structure (mover pattern, privileged-at-each-step
-   invariant, closure of the transition table on the cycle) — the LB
+   invariant, closure of the transition table on the cycle), and the LB
    argues that this structure is inconsistent at sub-threshold
    products.
 2. **Bad-configuration obstruction.** Show that at sub-threshold `ms`,
@@ -522,20 +549,23 @@ any prior work.
 
 ## 7.1 Python verification (all ranges)
 
-- `probes/verifier.py` — generic verifier. `verify_system(ms, fs)`
+- `probes/verifier.py`: generic verifier. `verify_system(ms, fs)`
   checks all five Dijkstra properties from a state vector and a list of
   transition functions.
-- `docs/verify_witnesses.py` — small-n witnesses (n=4..8).
-  Prints each property's status for each stored witness.
-- `probes/clb_witness_8748.py` — builds the `n = 9`
+- `docs/verify_witnesses.py`: small-n witnesses (n=4..8).
+  Prints one `PASS` line for each stored witness.
+- `probes/clb_witness_8748.py`: builds the `n = 9`
   ternary-strip CLB witness from the bounce cycle plus good-targeting
   completion plus liveness fixes.
-- `probes/clb_verify_8748.py` — dedicated verification
+- `probes/clb_verify_8748.py`: dedicated verification
   pass on the `n = 9` CLB witness (71 good configs, 8677 bad configs,
   fairness by firing-sequence check).
-- `probes/clb_inherent_cycles.py` — sweeps the
-  ternary-strip CLB construction for `n` up to 18 and confirms validity.
-- `probes/gen_cup2_ranks.py` — generates the per-n
+- `probes/audit_v1.2/upper/clb_rerun.py`: builds the ternary-strip CLB
+  system for a range of `n` and checks it with `verify_system`
+  (recorded for `n = 5, …, 14`).
+- `probes/clb_fast_generalize.py`: the same construction with its own
+  checks, on numpy arrays (recorded for `n = 15, 16`; needs numpy).
+- `probes/gen_cup2_ranks.py`: generates the per-n
   CUP-2 rank certificates consumed by Lean.
 
 ```
@@ -543,10 +573,13 @@ cd <repo-root>
 python3 docs/verify_witnesses.py           # n = 4..8 (small-n + w4opt)
 python3 probes/satlab/verify_new_witnesses.py   # n = 9, 10 (product 32·3^(n-4))
 python3 probes/clb_verify_8748.py          # n = 9 (CLB, product 8748)
-python3 probes/clb_inherent_cycles.py      # n = 5..18 (CLB sweep)
+python3 probes/audit_v1.2/upper/clb_rerun.py 5 14   # n = 5..14 (CLB)
+python3 probes/clb_fast_generalize.py 15 16         # n = 15, 16 (CLB, needs numpy)
 ```
 
-Every script should print `PASS` / `Valid: True` and no diagnostics.
+The first two scripts print `PASS` for every system and exit with
+status 0. The recorded outputs of the last three commands are in
+`probes/audit_v1.2/upper/`.
 
 ## 7.2 Lean verification (n ≤ 10)
 
@@ -566,9 +599,12 @@ lake build LeanMn.UpperBound    # UB-reachable build, zero sorry
 lake build LeanMn.Main          # full re-exports
 ```
 
-The UB-reachable files contain no `sorry` and no axioms beyond Lean's
-kernel plus `native_decide` on finite-state rank tables. Build output
-prints no diagnostics on success.
+The UB-reachable files contain no `sorry`. Their theorems depend on
+the axioms `propext`, `Classical.choice`, `Quot.sound`,
+`Lean.ofReduceBool` and `Lean.trustCompiler`; the last two come from
+`native_decide` on the finite rank tables. In `lean/`, the command
+`lake build` without a target builds nothing; name the target as above
+(`lean/KNOWN_ISSUES.md`).
 
 ---
 
@@ -576,21 +612,23 @@ prints no diagnostics on success.
 
 | `n` range | construction | `ms` shape | product | tight? | Lean-certified |
 |---|---|---|---|---|---|
-| `n = 3` | Gray code | `(2, 2, 2)` | 8 | yes, exact | no (out of scope) |
-| `n = 4` (central-daemon) | endpoint-binary + ternary | `(2, 2, 2, 3)` | 24 | yes, exact | yes — `M_4_eq_24` |
-| `n = 4` (Gray code, weak fairness) | Gray code | `(2, 2, 2, 2)` | 16 | yes, exact | no (different model) |
+| `n = 3` | Gray code | `(2, 2, 2)` | 8 | yes, exact | upper bound: `upper_bound_3` in `lean-counterexample/` |
+| `n = 4` (central-daemon) | endpoint-binary + ternary | `(2, 2, 2, 3)` | 24 | yes, exact | yes: `M_4_eq_24` (predicate without liveness) |
+| `n = 4` (model without connectedness: several good cycles allowed) | two cycles of 8 configurations, one of them the Gray-code cycle of the 1985 notes | `(2, 2, 2, 2)` | 16 | yes in that model (no vector has a smaller product) | no (different model) |
 | `n = 5` | 3 binary + 1 quaternary + ternary | `(2, 2, 2, 3, 4)` | 96 | yes, exact | yes: `upper_bound_small` (upper bound) |
-| `n = 6, 7, 8` | 3 binary + 1 quaternary + ternary | `{2^3, 4, 3^{n-4}}` (various placements) | `32 · 3^{n-4}` | upper bound only | yes: `upper_bound_small` |
+| `n = 6` | 3 binary + 1 quaternary + ternary | `(2, 2, 2, 4, 3, 3)` | 288 | yes, exact (v1.2, proved with computation) | yes: `upper_bound_small` (upper bound) |
+| `n = 7, 8` | 3 binary + 1 quaternary + ternary | `{2^3, 4, 3^{n-4}}` (various placements) | `32 · 3^{n-4}` | upper bound only | yes: `upper_bound_small` |
 | `n = 9, 10` | 3 binary + 1 quaternary + ternary | `(2, 2, 3, 4, 3, 3, 3, 3, 2)`, `(2, 2, 3, 4, 3, 3, 3, 3, 3, 2)` | 7776, 23328 | upper bound only | yes: `lean-counterexample/` (kernel-checked) |
 | `n ∈ {4, …, 10}` | endpoint-binary ternary strip (CUP-2) | `(2, 3, …, 3, 2)` | `4 · 3^{n-2}` | no (weaker than the rows above) | yes: `upper_bound_cert` |
-| `n ∈ {11, …, 18}` | endpoint-binary ternary strip (CLB) | `(2, 3, …, 3, 2)` | `4 · 3^{n-2}` | best known, not known to be tight | no, Python-verified only |
-| `n ≥ 19` | Dijkstra 1974 (classical) | uniform 3-state | `3^n` | loose | no — paper citation only |
+| `n ∈ {11, …, 16}` | endpoint-binary ternary strip (CLB) | `(2, 3, …, 3, 2)` | `4 · 3^{n-2}` | best known, not known to be tight | no, Python-verified only |
+| `n = 17, 18` | the same | `(2, 3, …, 3, 2)` | `4 · 3^{n-2}` | best known, not known to be tight | no; log record only, not rerun for v1.2 |
+| `n ≥ 19` | Dijkstra 1974 (classical) | uniform 3-state | `3^n` | loose | no, paper citation only |
 
-Lean-formalized theorems (all sorry-free, no axioms beyond kernel + `native_decide` on finite rank tables):
+Lean theorems of `lean/LeanMn` (no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`, `Lean.ofReduceBool`, `Lean.trustCompiler`; predicate `valid` without liveness clause, see `lean/KNOWN_ISSUES.md`):
 
-- `upper_bound_small` — `M_n ≤ 32 · 3^{n-4}` for `n ∈ {5..8}`
-- `upper_bound_cert` — `M_n ≤ 4 · 3^{n-2}` for `n ∈ {4..10}`
-- `M_4_eq_24` — exact `M_4 = 24`
+- `upper_bound_small`: a system with `valid` and product `32 · 3^{n-4}` exists, for `n ∈ {5..8}` (the statement does not fix the ring size)
+- `upper_bound_cert`: the same with product `4 · 3^{n-2}`, for `n ∈ {4..10}`
+- `M_4_eq_24`: a system on 4 processors with `valid` and product 24 exists, and none with a smaller product
 - `TokenRing.N9.M9_le_7776` and `TokenRing.N10.M10_le_23328`: `M_9 ≤ 7776`
   and `M_10 ≤ 23328`, in the separate project `lean-counterexample/` (no
   Mathlib, `decide +kernel`, no `native_decide`)

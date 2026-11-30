@@ -5,7 +5,7 @@ Only check L = 2n+1 (minimum L with some fc >= 3).
 At L = 2n+1 with all fc >= 2 and sum = 2n+1, exactly one proc has fc = 3.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def fast_check_n5():

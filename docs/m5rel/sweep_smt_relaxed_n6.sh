@@ -1,6 +1,6 @@
 #!/bin/bash
 # Full n=6 sub-threshold SMT sweep with sym-break.
-# Run from the repo root (STAGE).
+# Run from the repository root.
 cd "$(dirname "$0")/../.." || exit 1
 for ms in 2,2,2,2,2,6 2,2,2,2,3,4 2,2,2,2,2,7 2,2,2,2,3,5 2,2,2,2,2,8 2,2,2,2,4,4; do
     echo "==== $ms ===="

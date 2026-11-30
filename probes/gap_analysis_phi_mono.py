@@ -5,7 +5,7 @@ If yes: we can use Φ_full as a drop-in replacement for FutureFc.
 If no: we need three-level decomposition (TP + Φ_full + DAG).
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from collections import Counter
 

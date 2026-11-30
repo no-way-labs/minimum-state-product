@@ -2,7 +2,7 @@
 """Strengthening #6 — relaxed-convention verifier (multi-cycle).
 
 Implements `verify_relaxed(ms, fs)` which differs from the paper's
-Dijkstra-connected `verify_system` (see `claude/verifier.py`) by dropping
+Dijkstra-connected `verify_system` (see `docs/verifier.py`) by dropping
 property (6) legitimate-state connectedness. Concretely:
 
   • Connected convention: legitimate-state set is strongly connected ⇒
@@ -29,7 +29,7 @@ CLI:
     python3 relaxed_verifier.py                  # runs self-tests
     python3 relaxed_verifier.py --verify-stored  # runs relaxed verifier
                                                  # on the 5 stored witnesses
-                                                 # (w4, w4opt, w5, w6, w7, w8)
+                                                 # (w4opt, w5, w6, w7, w8)
                                                  # to confirm connected ⇒ relaxed
 """
 
@@ -41,9 +41,7 @@ from collections import defaultdict
 from typing import List, Tuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLAUDE_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "..", "claude"))
-DOCS_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "..", "docs"))
-sys.path.insert(0, CLAUDE_DIR)
+DOCS_DIR = os.path.abspath(os.path.join(HERE, ".."))  # docs/: verifier.py, verify_witnesses.py
 sys.path.insert(0, DOCS_DIR)
 
 from verifier import all_configs, privileged_set, apply_move, verify_system  # type: ignore

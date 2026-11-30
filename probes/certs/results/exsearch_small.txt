@@ -1,0 +1,4 @@
+RESULT NONE m=2,2,2,2 prune=1 base=0 all=0 fixed=0 nodes=21152 leaves=0 valid=0 cpu=0.02
+RESULT NONE m=2,2,2,2 prune=1 base=1 all=0 fixed=0 nodes=326 leaves=0 valid=0 cpu=0.00
+RESULT NONE m=2,2,2,2,2 prune=1 base=0 all=0 fixed=0 nodes=139895 leaves=0 valid=0 cpu=0.19
+RESULT NONE m=2,2,2,2,2 prune=1 base=1 all=0 fixed=0 nodes=505 leaves=0 valid=0 cpu=0.00

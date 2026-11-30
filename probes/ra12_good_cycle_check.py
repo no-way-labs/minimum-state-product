@@ -65,7 +65,7 @@ Use the verifier!
 """
 
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 # Import the core verifier
 import importlib.util

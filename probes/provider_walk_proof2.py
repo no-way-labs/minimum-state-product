@@ -14,7 +14,7 @@ TernaryPhases: for each proc t, we need a pair (a, s) where:
 Let me manually trace this.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 n = 5
 ms = [2, 3, 2, 3, 2]

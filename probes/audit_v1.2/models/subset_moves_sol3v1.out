@@ -1,0 +1,30 @@
+subset_moves_sol3v1.py   python 3.15.0   time limit for one n: 180 s
+
+Controls (this script against check_subset of models_1985.py)
+Dijkstra 3-state, n=3      m=3,3,3 product 27 | subset moves: valid=True; cyclic components 1, sizes [12], with several privileged 0, unfair 0; 27 configurations, 33 steps, at most 2 privileged | models_1985: valid=True | expected True: agree
+Dijkstra 3-state, n=4      m=3,3,3,3 product 81 | subset moves: valid=True; cyclic components 1, sizes [18], with several privileged 0, unfair 0; 81 configurations, 207 steps, at most 3 privileged | models_1985: valid=True | expected True: agree
+Dijkstra 3-state, n=5      m=3,3,3,3,3 product 243 | subset moves: valid=True; cyclic components 1, sizes [24], with several privileged 0, unfair 0; 243 configurations, 1101 steps, at most 4 privileged | models_1985: valid=True | expected True: agree
+Dijkstra 3-state, n=6      m=3,3,3,3,3,3 product 729 | subset moves: valid=True; cyclic components 1, sizes [30], with several privileged 0, unfair 0; 729 configurations, 5343 steps, at most 5 privileged | models_1985: valid=True | expected True: agree
+Dijkstra 3-state, n=7      m=3,3,3,3,3,3,3 product 2187 | subset moves: valid=True; cyclic components 1, sizes [36], with several privileged 0, unfair 0; 2187 configurations, 25509 steps, at most 6 privileged | models_1985: valid=True | expected True: agree
+Dijkstra 3-state, n=8      m=3,3,3,3,3,3,3,3 product 6561 | subset moves: valid=True; cyclic components 1, sizes [42], with several privileged 0, unfair 0; 6561 configurations, 119895 steps, at most 7 privileged | models_1985: valid=True | expected True: agree
+two 8-cycles on (2,2,2,2)  m=2,2,2,2 product 16 | subset moves: valid=True; cyclic components 2, sizes [8, 8], with several privileged 0, unfair 0; 16 configurations, 16 steps, at most 1 privileged | models_1985: valid=True | expected True: agree
+witness_n4opt              m=2,2,2,3 product 24 | subset moves: valid=False; cyclic components 2, sizes [2, 16], with several privileged 1, unfair 0; 24 configurations, 72 steps, at most 4 privileged | models_1985: valid=False | expected False: agree
+witness_n5                 m=2,2,2,3,4 product 96 | subset moves: valid=False; cyclic components 2, sizes [18, 52], with several privileged 1, unfair 0; 96 configurations, 554 steps, at most 5 privileged | models_1985: valid=False | expected False: agree
+controls as expected: True
+
+Family (2,3,...,3), rules of probes/verify_sol3v1_extended.py
+n=3 product 18 | central daemon, (1) to (6): valid=True, good cycle [7] | subset moves: valid=True; cyclic components 1, sizes [7], with several privileged 0, unfair 0; 18 configurations, 28 steps, at most 2 privileged | models_1985: subset valid=True, central valid=True: agree   [0 s]
+n=4 product 54 | central daemon, (1) to (6): valid=True, good cycle [10] | subset moves: valid=True; cyclic components 1, sizes [10], with several privileged 0, unfair 0; 54 configurations, 170 steps, at most 3 privileged | models_1985: subset valid=True, central valid=True: agree   [0 s]
+n=5 product 162 | central daemon, (1) to (6): valid=True, good cycle [13] | subset moves: valid=True; cyclic components 1, sizes [13], with several privileged 0, unfair 0; 162 configurations, 890 steps, at most 5 privileged | models_1985: subset valid=True, central valid=True: agree   [0 s]
+n=6 product 486 | central daemon, (1) to (6): valid=True, good cycle [16] | subset moves: valid=True; cyclic components 1, sizes [16], with several privileged 0, unfair 0; 486 configurations, 4254 steps, at most 5 privileged | models_1985: subset valid=True, central valid=True: agree   [0 s]
+n=7 product 1458 | central daemon, (1) to (6): valid=True, good cycle [19] | subset moves: valid=True; cyclic components 1, sizes [19], with several privileged 0, unfair 0; 1458 configurations, 20162 steps, at most 6 privileged | models_1985: subset valid=True, central valid=True: agree   [0 s]
+n=8 product 4374 | central daemon, (1) to (6): valid=True, good cycle [22] | subset moves: valid=True; cyclic components 1, sizes [22], with several privileged 0, unfair 0; 4374 configurations, 94366 steps, at most 8 privileged | models_1985: subset valid=True, central valid=True: agree   [0 s]
+n=9 product 13122 | central daemon, (1) to (6): valid=True, good cycle [25] | subset moves: valid=True; cyclic components 1, sizes [25], with several privileged 0, unfair 0; 13122 configurations, 437170 steps, at most 8 privileged | models_1985: subset valid=True, central valid=True: agree   [0 s]
+n=10 product 39366 | central daemon, (1) to (6): valid=True, good cycle [28] | subset moves: valid=True; cyclic components 1, sizes [28], with several privileged 0, unfair 0; 39366 configurations, 2014542 steps, at most 9 privileged   [1 s]
+n=11 product 118098 | central daemon, (1) to (6): valid=True, good cycle [31] | subset moves: valid=True; cyclic components 1, sizes [31], with several privileged 0, unfair 0; 118098 configurations, 9251266 steps, at most 11 privileged   [3 s]
+n=12 product 354294 | central daemon, (1) to (6): valid=True, good cycle [34] | subset moves: valid=True; cyclic components 1, sizes [34], with several privileged 0, unfair 0; 354294 configurations, 42384446 steps, at most 11 privileged   [13 s]
+n=13 product 1062882 | central daemon, (1) to (6): valid=True, good cycle [37] | subset moves: valid=True; cyclic components 1, sizes [37], with several privileged 0, unfair 0; 1062882 configurations, 193891538 steps, at most 12 privileged   [57 s]
+n=14 product 3188646: not finished within 180 s; no verdict for this n; stop
+
+valid under subset moves for n in [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+all comparisons agree: True

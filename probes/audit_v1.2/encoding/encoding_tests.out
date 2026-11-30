@@ -1,0 +1,29 @@
+encoding_tests.py   kissat 4.0.4, python 3.15.0
+[n3] valid rule families on (2,2,2) in n3_valid.txt: 1196
+[n3] B=3 root=0: rule families with a model 300; brute-force families (valid, 000 on the cycle, root moves at 000) 300; equal=True; subset=True
+[n3] B=3 root=1: rule families with a model 300; brute-force families (valid, 000 on the cycle, root moves at 000) 300; equal=True; subset=True
+[n3] B=3 root=2: rule families with a model 300; brute-force families (valid, 000 on the cycle, root moves at 000) 300; equal=True; subset=True
+[n3] B=2 root=0: rule families with a model 0; brute-force families (valid, 000 on the cycle, root moves at 000) 300; equal=False; subset=True
+[n3] B=2 root=1: rule families with a model 0; brute-force families (valid, 000 on the cycle, root moves at 000) 300; equal=False; subset=True
+[n3] B=2 root=2: rule families with a model 0; brute-force families (valid, 000 on the cycle, root moves at 000) 300; equal=False; subset=True
+[n3] B=1 root=0: rule families with a model 0; brute-force families (valid, 000 on the cycle, root moves at 000) 300; equal=False; subset=True
+[n3] B=1 root=1: rule families with a model 0; brute-force families (valid, 000 on the cycle, root moves at 000) 300; equal=False; subset=True
+[n3] B=1 root=2: rule families with a model 0; brute-force families (valid, 000 on the cycle, root moves at 000) 300; equal=False; subset=True
+--- part n3 done in 10 s
+[fixed] decide (2, 2, 3) SATISFIABLE verified True cycle length 7
+[fixed] decide (2, 3, 3) SATISFIABLE verified True cycle length 8
+[fixed] decide (3, 3, 3) SATISFIABLE verified True cycle length 6
+[fixed] decide (3, 2, 4) SATISFIABLE verified True cycle length 12
+[fixed] decide (2, 2, 2, 3) SATISFIABLE verified True cycle length 16
+[fixed] decide (2, 3, 2, 3) SATISFIABLE verified True cycle length 16
+[fixed] decide (2, 2, 2, 4) SATISFIABLE verified True cycle length 16
+[fixed] ('bad configuration with one privileged site as base', 'expected False', 'CNF False') 31
+[fixed] ('one-entry mutation', 'expected False', 'CNF False') 183
+[fixed] ('one-entry mutation', 'expected True', 'CNF True') 67
+[fixed] ('reflection and rotation by one site keep validity', True) 9
+[fixed] ('relabelled valid system, root = mover', 'expected True', 'CNF True') 45
+[fixed] ('same system, wrong root', 'expected False', 'CNF False') 45
+[fixed] systems: 9
+[fixed] instances with all rule variables fixed: 371
+[fixed] disagreements between the CNF and the independent check: 0 []
+--- part fixed done in 6 s

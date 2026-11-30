@@ -18,7 +18,7 @@ from math import prod
 import sys
 import time
 
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from verifier import verify_system
 
 def build_cycle(word, ms, n, trans=None):

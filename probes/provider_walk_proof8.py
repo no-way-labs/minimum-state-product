@@ -149,7 +149,7 @@ Actually, a reversal can be at ANY position, including at a binary proc itself.
 Let me verify this argument computationally.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def find_reversals(word, n):

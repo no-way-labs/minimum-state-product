@@ -4,7 +4,7 @@ Check 8-tuple (c[0..3], c[n-4..n-1]) CΦ boundary-changing DAG.
 State space: 2 * 3^6 * 2 = 2916 (for n >= 10).
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from collections import defaultdict, deque
 

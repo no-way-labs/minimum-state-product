@@ -45,12 +45,13 @@ from collections import OrderedDict
 from itertools import product as iproduct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLAUDE_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "..", "claude"))
-DOCS_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "..", "docs"))
-LEAN_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", "lean"))
+# Repository root: this file is docs/parity/parity_runner.py.
+PROBES_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "probes"))
+DOCS_DIR = os.path.abspath(os.path.join(HERE, "..", "..", "docs"))
+LEAN_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "lean"))
 LEAN_SMALLN_DEFS = os.path.join(LEAN_ROOT, "LeanMn", "SmallN", "Defs.lean")
 
-sys.path.insert(0, CLAUDE_DIR)
+sys.path.insert(0, PROBES_DIR)
 sys.path.insert(0, DOCS_DIR)
 
 from verifier import verify_system  # type: ignore
@@ -237,11 +238,11 @@ WITNESSES = [
     {"name": "w5",    "n": 5, "lean_prefix": "w5",    "py_fn": "witness_n5",
      "note": "M_5=96 sharp"},
     {"name": "w6",    "n": 6, "lean_prefix": "w6",    "py_fn": "witness_n6",
-     "note": "M_6=288 sharp"},
+     "note": "product 288; upper bound M_6 <= 288"},
     {"name": "w7",    "n": 7, "lean_prefix": "w7",    "py_fn": "witness_n7",
-     "note": "M_7=864 sharp"},
+     "note": "product 864; upper bound M_7 <= 864"},
     {"name": "w8",    "n": 8, "lean_prefix": "w8",    "py_fn": "witness_n8",
-     "note": "M_8=2592 sharp"},
+     "note": "product 2592; upper bound M_8 <= 2592"},
 ]
 
 
@@ -366,7 +367,7 @@ def parse_lean_toplevel_match(fn_name: str) -> dict:
 
 def run_cup2_tables_parity() -> dict:
     """Compare Lean's 5 universal tables to Python's T_bot/T_low/T_mid/T_high/T_top."""
-    sys.path.insert(0, CLAUDE_DIR)
+    sys.path.insert(0, PROBES_DIR)
     import cup2_theorem as cup2  # type: ignore
 
     lean_names = {
@@ -437,7 +438,7 @@ def run_cup2_tables_parity() -> dict:
 def run_cup2_per_n(n_range=range(4, 11)) -> dict:
     """For each n, build CUP-2 system via cup2_theorem.build_system(n), run
     verify_system; assert valid."""
-    sys.path.insert(0, CLAUDE_DIR)
+    sys.path.insert(0, PROBES_DIR)
     import cup2_theorem as cup2  # type: ignore
 
     rows = []

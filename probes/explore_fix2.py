@@ -15,7 +15,7 @@ For this to work, we need:
 If fc CAN increase on boundary-changing steps, we need a different approach.
 """
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from collections import defaultdict, deque
 

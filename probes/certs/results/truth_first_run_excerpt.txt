@@ -1,0 +1,42 @@
+{
+ "m": [
+  2,
+  2,
+  2
+ ],
+ "M3 pruned: valid systems": 1196,
+ "M3 pruned: nodes": 6167,
+ "with 0^n on the cycle": 900,
+ "with 0^n on the cycle and site 0 firing there to 1": 300,
+ "M3 noprune: rule families checked": 16777216,
+ "checks": {
+  "all listed systems valid (defcheck)": true,
+  "M3 noprune set == M3 pruned set": true,
+  "M3 --base set == systems with 0^n on the cycle": true,
+  "M2 free/tc model set == expected set": true,
+  "M2 min/unary model set == expected set": true,
+  "M2 zero/tc model set == expected set": true,
+  "M2 zero/unary model set == expected set": true,
+  "M1 model set == pinned set": true
+ }
+}
+{
+ "m": [
+  2,
+  2,
+  3
+ ],
+ "M3 pruned: valid systems": 36886980,
+ "M3 pruned: nodes": 69179695,
+ "with 0^n on the cycle": 20155664,
+ "with 0^n on the cycle and site 0 firing there to 1": 6175240,
+ "checks": {
+  "all listed systems valid (defcheck)": true,
+  "M3 --base set == systems with 0^n on the cycle": true,
+  "M2 accepts 200 sampled valid systems (all entries fixed)": true,
+  "first 200 M2 free/tc models are in the M3 set": true,
+  "first 200 M2 zero/unary models have 0^n on the cycle and are in the M3 set": true,
+  "first 200 M1 models are in the pinned set": true,
+  "M1 accepts 200 sampled pinned systems (all entries fixed)": true
+ }
+}

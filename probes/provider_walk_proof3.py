@@ -4,7 +4,7 @@ Comprehensive provider existence verification with CORRECT phase finder.
 Check all zero-winding walks with the right properties have a provider.
 """
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 
 def check_provider_correct(word, ms, n):

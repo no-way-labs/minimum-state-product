@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recompute the CΦ 6-tuple DAG edges with correctly-converged Φ_full."""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'claude'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '.'))
 from cup2_theorem import build_system
 from collections import defaultdict, deque
 

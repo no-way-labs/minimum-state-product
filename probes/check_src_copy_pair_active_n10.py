@@ -9,7 +9,7 @@ does src also always have a deep copy-pair?
 import sys
 from itertools import product
 
-sys.path.insert(0, "claude")
+sys.path.insert(0, "probes")
 from active_non617_scan_fast import (
     build_system,
     good_cycle_configs,

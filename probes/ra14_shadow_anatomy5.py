@@ -357,7 +357,7 @@ The system-level cycle might be DIFFERENT from the word-level offset orbit.
 # The good cycle determines forced entries. Free entries are up to the designer.
 
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 from verifier import verify_system
 
 def build_n9_system(good, word, ms, n, free_policy='inc'):

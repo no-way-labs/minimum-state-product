@@ -1,0 +1,41 @@
+multiset (2, 2, 2, 2, 3, 3, 3, 3, 6) | orderings up to rotation and reflection: 38 | corpus records on this multiset: 4 | limit 15 s per ordering, L_max 54
+  [ 1/38] (2, 2, 2, 2, 3, 3, 3, 3, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [ 2/38] (2, 2, 2, 2, 3, 3, 3, 6, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [ 3/38] (2, 2, 2, 2, 3, 3, 6, 3, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [ 4/38] (2, 2, 2, 3, 2, 3, 3, 3, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [ 5/38] (2, 2, 2, 3, 2, 3, 3, 6, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [ 6/38] (2, 2, 2, 3, 2, 3, 6, 3, 3) -> cycle of length 53 in 3.1 s | corpus record: True | identical to the corpus cycle: True
+  [ 7/38] (2, 2, 2, 3, 2, 6, 3, 3, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [ 8/38] (2, 2, 2, 3, 3, 2, 3, 3, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [ 9/38] (2, 2, 2, 3, 3, 2, 3, 6, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [10/38] (2, 2, 2, 3, 3, 2, 6, 3, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [11/38] (2, 2, 2, 3, 3, 3, 2, 3, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [12/38] (2, 2, 2, 3, 3, 3, 2, 6, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [13/38] (2, 2, 2, 3, 3, 3, 3, 2, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [14/38] (2, 2, 3, 2, 2, 3, 3, 3, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [15/38] (2, 2, 3, 2, 2, 3, 3, 6, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [16/38] (2, 2, 3, 2, 3, 2, 3, 3, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [17/38] (2, 2, 3, 2, 3, 2, 3, 6, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [18/38] (2, 2, 3, 2, 3, 2, 6, 3, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [19/38] (2, 2, 3, 2, 3, 3, 2, 3, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [20/38] (2, 2, 3, 2, 3, 3, 2, 6, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [21/38] (2, 2, 3, 2, 3, 3, 3, 2, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [22/38] (2, 2, 3, 2, 3, 3, 6, 2, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [23/38] (2, 2, 3, 2, 3, 6, 2, 3, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [24/38] (2, 2, 3, 2, 3, 6, 3, 2, 3) -> cycle of length 53 in 2.6 s | corpus record: True | identical to the corpus cycle: True
+  [25/38] (2, 2, 3, 2, 6, 2, 3, 3, 3) -> cycle of length 39 in 7.6 s | corpus record: True | identical to the corpus cycle: True
+  [26/38] (2, 2, 3, 2, 6, 3, 2, 3, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [27/38] (2, 2, 3, 3, 2, 2, 3, 3, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [28/38] (2, 2, 3, 3, 2, 2, 3, 6, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [29/38] (2, 2, 3, 3, 2, 3, 2, 3, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [30/38] (2, 2, 3, 3, 2, 3, 2, 6, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [31/38] (2, 2, 3, 3, 2, 3, 3, 2, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [32/38] (2, 2, 3, 3, 2, 6, 2, 3, 3) -> no cycle within the limit (15.0 s) | corpus record: False
+  [33/38] (2, 2, 3, 3, 3, 2, 2, 3, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [34/38] (2, 2, 3, 3, 3, 2, 3, 2, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [35/38] (2, 2, 3, 3, 3, 3, 2, 2, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [36/38] (2, 3, 2, 3, 2, 3, 2, 3, 6) -> cycle of length 53 in 8.6 s | corpus record: True | identical to the corpus cycle: True
+  [37/38] (2, 3, 2, 3, 2, 3, 3, 2, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+  [38/38] (2, 3, 2, 3, 3, 2, 3, 2, 6) -> no cycle within the limit (15.0 s) | corpus record: False
+orderings with a cycle within the limit: 4 of 38; total 532 s
+these orderings are exactly the corpus orderings of this multiset: True

@@ -8,7 +8,7 @@ Let me use the verifier to get its good cycle and analyze it.
 """
 
 import sys
-sys.path.insert(0, './claude')
+sys.path.insert(0, './probes')
 
 # Try to import verifier
 try:
