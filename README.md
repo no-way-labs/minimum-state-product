@@ -6,7 +6,10 @@ Companion artifact for the paper
 **"Minimum State Products on Dijkstra's Token Ring: Small-n Values and
 the Upper Bound 32·3^(n-4) through n = 10."**
 
-Zenodo archive DOI: [10.5281/zenodo.19744463](https://doi.org/10.5281/zenodo.19744463)
+Zenodo archive DOI for v1.1: [10.5281/zenodo.24667729](https://doi.org/10.5281/zenodo.24667729).
+The badge DOI [10.5281/zenodo.19744462](https://doi.org/10.5281/zenodo.19744462)
+resolves to the latest version. The superseded v1.0 archive is
+[10.5281/zenodo.19744463](https://doi.org/10.5281/zenodo.19744463).
 
 ## Correction (v1.1)
 

@@ -7,8 +7,8 @@ authors:
     given-names: Keston
     affiliation: "No Way Labs"
 version: "1.1"
-# date-released: <fill at archive-mint time>
-# doi: <fill at archive-mint time — Zenodo DOI>
+date-released: "2026-11-30"
+doi: "10.5281/zenodo.24667729"
 license: MIT
 repository-code: "https://github.com/no-way-labs/minimum-state-product"
 abstract: >-
