@@ -11,7 +11,9 @@ n = 10."
 
 This is version 1.2 (corrected). The badge DOI
 [10.5281/zenodo.19744462](https://doi.org/10.5281/zenodo.19744462)
-resolves to the latest version. The Zenodo record of v1.1 is
+resolves to the latest version. The Zenodo record of v1.2 is
+[10.5281/zenodo.24691249](https://doi.org/10.5281/zenodo.24691249), the
+record of v1.1 is
 [10.5281/zenodo.24667729](https://doi.org/10.5281/zenodo.24667729), and the
 superseded v1.0 record is
 [10.5281/zenodo.19744463](https://doi.org/10.5281/zenodo.19744463).
@@ -721,5 +723,4 @@ expected output per that file, and the actual output.
 ## Citation
 
 See `CITATION.cff`. The concept DOI 10.5281/zenodo.19744462 resolves to the
-latest version; the DOI of the v1.2 record is assigned when the release is
-archived.
+latest version; the DOI of the v1.2 record is 10.5281/zenodo.24691249.
